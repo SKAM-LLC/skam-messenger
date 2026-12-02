@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKAM Wallet and Shared Pot Terms</title>
+<meta name="robots" content="index,follow">
+<style>
+:root{color-scheme:light dark;--bg:#fbfbfa;--fg:#1c1d1f;--muted:#5d6066;--line:#e3e3e0;--accent:#1f7a5a}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--fg:#e9eaec;--muted:#a3a6ad;--line:#2a2c30;--accent:#7fd3ae}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2rem 1rem 4rem}
+nav{display:flex;gap:1rem;margin-bottom:1.5rem}nav a{color:var(--accent)}
+h1,h2,h3,h4{line-height:1.25;text-wrap:balance}h2{margin-top:2rem;border-top:1px solid var(--line);padding-top:1.25rem}
+a{color:var(--accent)}code{font-size:.9em}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}
+section+section{margin-top:3rem;border-top:2px solid var(--line);padding-top:1rem}
+</style>
+</head>
+<body><main>
+<h2>SKAM Wallet and Shared Pot Terms</h2>
+<p>Effective December 2, 2026. Version 2026-12-02.1. These terms supplement the Terms of Service and prevail over them for the wallet and shared pots (section 1). They replace the short wallet and shared pot terms of version 2026-11-30.1.</p>
+<h3>1. About these terms</h3>
+<p>These Wallet and Shared Pot Terms («Wallet Terms») govern the wallet built into SKAM and shared pots. They are an agreement between you and the operator, LIMITED LIABILITY COMPANY "S.K.A.M - Digital" (LLC "S.K.A.M"; in Ukrainian ТОВ «П.З.П.М - цифровий»), identification code (EDRPOU) 46568802, Kyiv, Ukraine.</p>
+<p>The app shows a summary of these terms, with a link to this full text, and asks you to accept them before you first use the wallet, and again each time you create or join a shared pot. When we change them, the app asks you to accept the new version before you next open the wallet. Your acceptance (the version and the time) is recorded on your phone; after a reinstall or on another phone the app asks again.</p>
+<p>The <a href="terms.html">Terms of Service</a> apply to the wallet in everything these Wallet Terms do not cover. Where the two differ on the wallet or shared pots, these Wallet Terms prevail. The <a href="privacy.html">Privacy Policy</a> describes the data involved.</p>
+<h3>2. What the wallet is, and what the operator does not do</h3>
+<p>The SKAM wallet is self-custody software that runs on your phone. You alone control its keys and the assets on your addresses.</p>
+<p>The operator does not hold, receive or transfer your assets, does not sign or send transactions for you, and cannot move, freeze, reverse or recover them. SKAM does not buy, sell or exchange cryptocurrency, does not exchange it for money, does not lend it, pays no interest or yield, and gives no investment, legal or tax advice. Your balance is not a deposit and is not insured. These statements describe how the wallet works; they are not a promise about how any law classifies it.</p>
+<h3>3. How the wallet works</h3>
+<p>The wallet runs on Android 11 or later. Its keys are created on your phone with the Trust Wallet Core library and kept there, encrypted inside the app's protected storage. Each transfer is put together and signed on your phone, after you confirm it with your SKAM PIN or fingerprint (checked only on your phone and never sent to the operator), and your phone sends it itself to public blockchain services: TronGrid (TRON), PublicNode (Ethereum), Blockstream and mempool.space (Bitcoin). The same services give the app your balances and history, and CoinGecko gives prices, shown in euros.</p>
+<p>The wallet does not ask for the PIN or fingerprint again within a minute of the last check: a transfer you confirm in that minute is signed without a new request. The padlock at the top of the wallet locks it at once; the next action then asks for the PIN or fingerprint again.</p>
+<p>The operator's server takes no part in this: it has no access to your keys, does not receive, check, delay or change your transfers, and cannot stop one. Gift records and shared-pot messages travel between phones as end-to-end encrypted chat messages, which the server only relays.</p>
+<h3>4. Your recovery phrase</h3>
+<p>Accounts created since November 22, 2026 have one 12-word recovery phrase for the account and the wallet. Older accounts create their wallet separately, with its own 24-word phrase: restoring such an account does not restore its wallet; only the wallet phrase does. You can also restore a wallet from an existing BIP-39 phrase (12 to 24 words, with an optional passphrase). Up to 19 more wallets can be made from the same phrase. The phrase follows the common BIP-39 standard, so it also opens your assets in other compatible wallets.</p>
+<p>The phrase is the only way to restore the wallet. Write it down and keep it apart from the phone. Anyone who has it controls everything in the wallet. If you lose it and your phone, your assets are lost for good: the operator does not have the phrase and cannot restore it.</p>
+<h3>5. Networks and assets</h3>
+<p>The wallet holds Bitcoin (BTC), Ether (ETH), USDT and USDC on Ethereum, and TRX and USDT on TRON. Send each asset only on its own network: an asset sent to an address of another network, or on a network that does not support it, is usually lost. The app checks that an address has the right format for the network, but it cannot tell whether the address belongs to the person you mean.</p>
+<p>Test versions of the app can also show test coins and shared pots on the TRON Nile test network. Test tokens (tTRX, tUSDT) are free, have no monetary value, cannot be exchanged for real assets, and are kept apart from your balance.</p>
+<h3>6. Transfers and fees</h3>
+<p>Before you confirm a transfer, the app shows the asset, the network, the address, the amount, the network fee and the total that will be debited, and warns when the fee is high. The confirm button stays off while your balance cannot cover the transfer and its fee. Check everything: once your phone has sent a transfer, the operator cannot cancel or change it, and once the network has confirmed it, nobody can reverse it.</p>
+<p>Each network charges its own fee; the operator charges none. The app proposes the fee from the network's current conditions. On Ethereum and Bitcoin you can choose a higher or a custom fee within the app's limits; on TRON the fee (energy and bandwidth, and the cost of activating a new address) is calculated and cannot be changed. A quoted fee is valid for a short time and is checked again before signing. While a transfer on a network is still unconfirmed, the app does not start another on that network.</p>
+<p>A transfer passes through three states. <strong>Not sent:</strong> congestion or an outage of a network or of a service in section 3 can stop the app from sending it; then nothing has left the wallet. <strong>Sent, waiting:</strong> the network has received it but has not yet included it in a block; how long that takes, and whether it is confirmed or dropped, depends on the network and the fee, and the app cannot cancel or replace it. <strong>Confirmed:</strong> it is recorded on the blockchain and final, whatever happens to the app afterwards.</p>
+<h3>7. Gifts</h3>
+<p>A gift is an ordinary transfer from your wallet to the receiving address a contact has shared with you. You enter the amount in US dollars (the wallet's balances are shown in euros). The app converts it into the coin at CoinGecko's US-dollar price at that moment, no older than five minutes, rounding down to the coin's smallest unit, and shows the amount of the coin and the network fee before you confirm. The recipient gets that amount of the coin; its value in dollars or euros can change afterwards. Once confirmed by the network, a gift cannot be reversed. When you create a wallet, receiving gifts in USDT on TRON is turned on: your receiving address is sent, end-to-end encrypted, only to the contacts you added. You can turn gifts off, or choose coins, in the wallet settings. A record of each gift (coin, amount, address) is kept only in your end-to-end encrypted chat and on the blockchain. The operator's server relays that chat message like any other, with the usual delivery records the Privacy Policy describes, and cannot see the gift, its amount or the address.</p>
+<h3>8. Shared pots</h3>
+<p>Where the app offers them, shared pots are addresses on the TRON Nile test network that several members of a group control together. They hold only test tokens with no monetary value.</p>
+<ul>
+<li>A member of a group of at least three people can create a pot from the group's panel: they choose 2 to 4 other members and how many of all members (2 or more, fewer than all) must approve each payment. Once the pot is activated, the app cannot change the members or that number.</li>
+<li>Activating a pot needs test TRX from the creator's wallet: the network's activation fee and a reserve of 30 test TRX placed on the pot's address; the amount is shown before the creator confirms. A payment from the pot pays its network fee from the test TRX on the pot's own address, whichever member's phone sends it; when that runs low, the pot has to be topped up with test TRX before it can pay. Deposit only after the pot shows «Pot ready».</li>
+<li>Each member takes part with a key from their own wallet phrase. There is no shared phrase. Any member can propose a payment; it lapses after 6 hours unless enough members support it, and support cannot be withdrawn. When enough members have supported it, the payment is sent, automatically if needed, and a member who refuses cannot stop it.</li>
+<li>Leaving the group or deleting the account does not remove a member's rights in the pot. A member who loses their wallet phrase can no longer approve; if fewer members than the required number keep their phrases, nobody can move what is in the pot.</li>
+<li>The pot backup the app offers is a file with the pot's signed public record (its members, joins, proposals and deposits). It holds no keys: to act in the pot again you also need the wallet phrase you joined with.</li>
+</ul>
+<h3>9. External wallets</h3>
+<p>The current version of SKAM does not connect external wallets. App versions up to 2.0.118 can connect one through WalletConnect (Reown): there you confirm every operation in that external wallet, its own terms apply, and the operator does not see or control it. These versions are being retired: once the next update is available, the server stops accepting them and the app asks you to update.</p>
+<h3>10. Your phone and scams</h3>
+<p>Keep a screen lock on your phone, install apps only from trusted sources and keep the system updated. Never share your recovery phrase, codes or backup passwords, and never type them on a website or give them to anyone who asks, including someone who claims to be SKAM support: we never ask for them. Anyone who has your phrase controls your assets.</p>
+<h3>11. Lawful use</h3>
+<p>Use the wallet only lawfully. Do not use it for money laundering, terrorist financing, fraud, the proceeds of crime or to evade sanctions, and not for transactions with sanctioned persons or regions. You are responsible for your own tax and reporting obligations. The operator may restrict or remove wallet features where the law requires it, and may restrict an account that breaks these terms as the Terms of Service describe; this does not give the operator any control over your assets on the blockchain.</p>
+<h3>12. Other companies' services and assets</h3>
+<p>Blockchains, the public services the app uses to read them and send transactions, and price data providers are run by others, not by the operator. They may be slow, unavailable or wrong; prices are shown for information only. Stablecoins such as USDT and USDC are issued by third parties (Tether, Circle), who can freeze addresses, change their tokens' rules or stop redeeming them. The operator does not control, endorse or guarantee any asset, its value, liquidity or redemption.</p>
+<h3>13. Risks</h3>
+<p>Using digital assets carries risks: prices can fall sharply, transfers cannot be reversed, networks can fail or change, laws can change, and software, including other companies' software the wallet relies on, can have errors. Use the wallet only with assets you can afford to lose.</p>
+<h3>14. Liability</h3>
+<p>The operator is responsible for providing the wallet software as these terms describe. It is not responsible for losses caused by things outside its control: a lost or disclosed recovery phrase or backup password, a transfer you confirmed to a wrong address or network, a compromised phone, the failure of a blockchain or of other companies' services, or the actions of token issuers. Otherwise, to the extent the law allows, the operator is not liable for indirect losses or for a fall in the value of digital assets. Nothing in these terms excludes or limits liability that the law does not allow to be excluded or limited, including for intent or gross negligence, or your rights as a consumer under the law of your country.</p>
+<h3>15. Changes and availability</h3>
+<p>Supported networks, assets and features may change or be discontinued; we announce material changes in the app first. Your assets are on the blockchain, not in SKAM: with your recovery phrase you can always reach them in another compatible wallet, even if SKAM or its wallet is no longer available.</p>
+<h3>16. Law and contact</h3>
+<p>These terms are governed by the law of Ukraine, and disputes are resolved as section 10 of the Terms of Service describes; if you are a consumer, you keep the mandatory protection of the law of your country. Questions: support@skammessenger.com.</p>
+<p><small>Registered office: 10 Zroshuvalna St., building 1, apt. 22, Kyiv 02099, Ukraine.</small></p>
+</main></body>
+</html>

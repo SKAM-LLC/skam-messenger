@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM шыфруе перапіску проста на тэлефоне. Рэгістрацыі няма — патрэбна толькі імя.</string>
+    <string name="entry2_create">Стварыць акаўнт</string>
+    <string name="entry2_have">У мяне ўжо ёсць акаўнт</string>
+    <string name="entry2_name_title">Як вас завуць?</string>
+    <string name="entry2_name_hint">Імя</string>
+    <string name="entry2_agree">Я згодны з %1$s і %2$s</string>
+    <string name="entry2_terms_link">умовамі выкарыстання</string>
+    <string name="entry2_privacy_link">палітыкай прыватнасці</string>
+    <string name="entry2_name_empty">Увядзіце імя</string>
+    <string name="entry2_agree_needed">Спачатку прыміце ўмовы</string>
+    <string name="entry2_lock_title">Уключыце блакіроўку экрана</string>
+    <string name="entry2_lock_text">Інакш любы, хто возьме тэлефон, адкрые SKAM і прачытае перапіску.</string>
+    <string name="entry2_lock_settings">Адкрыць налады</string>
+    <string name="entry2_lock_skip">Працягнуць без блакіроўкі</string>
+    <string name="entry2_ret_title">Уваход у акаўнт</string>
+    <string name="entry2_ret_sub">Як вернем яго на гэты тэлефон?</string>
+    <string name="entry2_ret_words">Па фразе аднаўлення</string>
+    <string name="entry2_ret_words_sub">12 або 24 словы, якія вы запісалі</string>
+    <string name="entry2_ret_link">З іншага тэлефона</string>
+    <string name="entry2_ret_link_sub">Калі SKAM адкрыты на старым — па QR-кодзе</string>
+    <string name="entry2_ret_note">Няма ні фразы, ні старога тэлефона? Тады акаўнт не вярнуць: яго ключоў няма нават у нас.</string>
+    <string name="entry2_ret_new">Стварыць новы акаўнт</string>
+    <string name="entry2_make_new_s">Ключы застаюцца на гэтым тэлефоне.</string>
+    <string name="entry2_make_words_s">Ключы вылічаюцца з фразы проста на тэлефоне.</string>
+    <string name="entry2_make_link_t">Пераносім акаўнт…</string>
+    <string name="entry2_make_link_s">Ключы ідуць з тэлефона на тэлефон зашыфраванымі.</string>
+    <string name="entry2_skip">Прапусціць</string>
+    <string name="entry2_next">Далей</string>
+    <string name="entry2_write">Запісаць фразу</string>
+    <string name="entry2_tut1_t">Прыватны</string>
+    <string name="entry2_tut1_x">Паведамленні, званкі і файлы шыфруюцца на вашым тэлефоне. Прачытаць іх можа толькі субяседнік — нават мы не можам.</string>
+    <string name="entry2_tut_server">бачыць сервер</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Убачымся ў 8?</item>
+        <item>Код ад дзвярэй 4127</item>
+        <item>Буду праз 10 хвілін</item>
+    </string-array>
+    <string name="entry2_tut2_t">Аўтаномны</string>
+    <string name="entry2_tut2_x">Няма інтэрнэту? Паведамленні пойдуць гэтак жа зашыфраванымі праз Wi-Fi і Bluetooth.</string>
+    <string name="entry2_tut2_hint">Уключыце загадзя ў профілі кантакта.</string>
+    <string name="entry2_tut3_t">Толькі ваш</string>
+    <string name="entry2_tut3_x">Ключы ад акаўнта захоўваюцца толькі на гэтым тэлефоне. Перанесці акаўнт можна па QR-кодзе са старога тэлефона, а без яго — толькі па фразе аднаўлення. Запішыце яе.</string>
+    <string name="entry2_phrase_t">Фраза аднаўлення</string>
+    <string name="entry2_phrase_s">Словы па парадку. Запішыце іх на паперы — гэта фраза і акаўнта, і кашалька.</string>
+    <string name="entry2_phrase_show">Паказаць словы</string>
+    <string name="entry2_phrase_wrote">Я запісаў</string>
+    <string name="entry2_check_t">Праверым запіс</string>
+    <string name="entry2_check_s">Выберыце словы пад гэтымі нумарамі.</string>
+    <string name="entry2_check_wrong">Слова №%1$d іншае. Звярайцеся да запісу.</string>
+    <string name="entry2_check_done">Гатова</string>
+    <string name="entry2_pin_t">Абараніце ўваход</string>
+    <string name="entry2_pin_x">Зараз SKAM адкрываецца без кода — яго ахоўвае толькі блакіроўка экрана тэлефона. З ПІН-кодам чужыя рукі не адкрыюць вашы чаты, а фраза аднаўлення і кашалёк адкрываюцца толькі з ім.</string>
+    <string name="entry2_pin_hint">Уключыць можна і потым: Налады → Бяспека.</string>
+    <string name="entry2_pin_go">Задаць ПІН-код</string>
+    <string name="entry2_pin_finger">ПІН-код і адбітак</string>
+    <string name="entry2_pin_later">Пазней</string>
+    <string name="entry2_done_new">Сардэчна запрашаем!</string>
+    <string name="entry2_done_back">З вяртаннем!</string>
+    <string name="entry2_done_open">Адкрыць чаты</string>
+    <string name="entry2_words_s">Увядзіце словы фразы па парадку: 12 у новых акаўнтаў, 24 у створаных раней. Яны правяраюцца на гэтым тэлефоне і нікуды не адпраўляюцца.</string>
+    <string name="entry2_words_go">Увайсці</string>
+    <string name="entry2_words_count">Уведзена %1$d з %2$d</string>
+    <string name="entry2_words_need">Патрэбна слоў: %1$d, зараз %2$d.</string>
+    <string name="entry2_words_unknown">Слова №%1$d няма ў спісе слоў фразы. Праверце напісанне.</string>
+    <string name="entry2_words_checksum">Фраза не сыходзіцца: праверце словы і іх парадак.</string>
+    <string name="entry2_link_ttl">Код дзейнічае 5 хвілін</string>
+    <string name="entry2_words_12">12 слоў</string>
+    <string name="entry2_words_24">24 словы</string>
+    <string name="entry2_phrase_s24">24 словы па парадку. Запішыце іх на паперы.</string>
+    <string name="entry2_words_checksum12">Словы не сыходзяцца: праверце кожнае і іх парадак. Калі ў вашай фразе 24 словы, абярыце «24 словы».</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Выдаленне акаўнта на сайце. Код: %1$s. Калі гэта не вы, нічога не рабіце: без кода акаўнт не выдаляць.</string>
+    <string name="system_delete_ended">Гэты код выдалення больш не дзейнічае.</string>
+    <string name="system_preview_delete">Код для выдалення акаўнта</string>
+    <string name="sec_away">Выдаліць, калі мяне няма</string>
+    <string name="sec_away_1">1 месяц</string>
+    <string name="sec_away_3">3 месяцы</string>
+    <string name="sec_away_6">6 месяцаў</string>
+</resources>

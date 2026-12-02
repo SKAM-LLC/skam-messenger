@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Eliminació del compte al lloc web. Codi: %1$s. Si no has estat tu, no facis res: sense el codi el compte no s\'elimina.</string>
+    <string name="system_delete_ended">Aquest codi d\'eliminació ja no és vàlid.</string>
+    <string name="system_preview_delete">Codi per eliminar el compte</string>
+    <string name="sec_away">Elimina si no hi soc</string>
+    <string name="sec_away_1">1 mes</string>
+    <string name="sec_away_3">3 mesos</string>
+    <string name="sec_away_6">6 mesos</string>
+</resources>

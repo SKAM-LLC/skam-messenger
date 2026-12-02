@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Suits</string>
+    <string name="chats_nade_flash_name">Pimestusgranaat</string>
+    <string name="chats_nade_he_name">Lõhkegranaat</string>
+    <string name="chats_nade_smoke_hint">peidab sõnumid suitsu taha</string>
+    <string name="chats_nade_flash_hint">pimestab kõik, kes vestlust vaatavad</string>
+    <string name="chats_nade_he_hint">lööb suvalise sõnumi õhku</string>
+    <string name="panel_nades">Granaadid</string>
+    <string name="nades_on">Granaadid selles rühmas</string>
+    <string name="nades_how_often">Kui tihti igaüks tohib visata</string>
+    <string name="nades_own">Teie enda aeg…</string>
+    <string name="nades_own_value">Teie enda: %s</string>
+    <string name="nades_own_title">Üks kord iga</string>
+    <string name="nades_own_bad">5 sekundist 24 tunnini</string>
+    <string name="nades_h">t</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d t</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Kes tohib visata</string>
+    <string name="nades_who_note">Omanik ja administraatorid alati. Liikmed: need, kellele lubate.</string>
+    <string name="nades_nobody">Omanik ja administraatorid alati. Teisi liikmeid veel pole.</string>
+    <string name="nades_note">Granaadid on rühmavestluses käsud /smoke, /flash ja /he. Kuni need on välja lülitatud, ei saa neid keegi visata.</string>
+    <string name="group_nade_allow">Luba granaadid</string>
+    <string name="group_nade_deny">Peata granaadid</string>
+    <string name="chats_nade_off">Granaadid on selles rühmas välja lülitatud</string>
+    <string name="chats_nade_not_yours">Teil pole selles rühmas luba granaate visata</string>
+    <string name="chats_nade_wait">Järgmine granaat: %s</string>
+</resources>

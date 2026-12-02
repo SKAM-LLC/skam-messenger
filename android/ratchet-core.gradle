@@ -1,0 +1,63 @@
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+
+// libskam_ratchet.so: the vodozemac Olm adapter (android/native/skam-ratchet), built by
+// scripts/build-skam-ratchet.sh from the pinned crate. The four binaries are committed
+// together with provenance.json; the build refuses to package a library whose hash,
+// ABI set, dependency pin or crate feature set differs from the recorded one.
+// Features: precomputed-tables (curve25519 speed) and experimental-session-config, which is
+// what exposes Megolm SessionConfig::version_2 (full 32-byte MAC) in vodozemac 0.11.1. Olm
+// stays version 1 by explicit construction in the adapter. Any change here is a review item.
+def ratchetFeatures = ['precomputed-tables', 'experimental-session-config']
+def ratchetDir = rootProject.file('native/skam-ratchet')
+def ratchetManifest = new File(ratchetDir, 'provenance.json')
+def ratchetLock = new File(ratchetDir, 'Cargo.lock')
+def ratchetLibs = new File(ratchetDir, 'libs')
+def ratchetAbis = ['arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'] as Set
+def ratchetSha256 = { File file ->
+    def digest = MessageDigest.getInstance('SHA-256')
+    file.withInputStream { stream ->
+        byte[] buffer = new byte[65536]
+        int count
+        while ((count = stream.read(buffer)) > 0) digest.update(buffer, 0, count)
+    }
+    digest.digest().encodeHex().toString()
+}
+
+def verifyRatchet = tasks.register('verifyRatchetArtifacts') {
+    inputs.file(ratchetManifest)
+    inputs.file(ratchetLock)
+    inputs.files(fileTree(ratchetLibs))
+    def marker = layout.buildDirectory.file('ratchet/verified.txt')
+    outputs.file(marker)
+    doLast {
+        def provenance = new JsonSlurper().parse(ratchetManifest)
+        if (provenance.crate != 'skam-ratchet' || provenance.vodozemac.version != '0.11.1' ||
+                provenance.vodozemac.sha256 != '9e322119358132f5fa8e529de9ed9af4cd67ae71ffc6f12c133f75d5c4ec9637' ||
+                provenance.vodozemacFeatures != ratchetFeatures ||
+                provenance.api != 24 || provenance.libraries.keySet() != ratchetAbis) {
+            throw new GradleException('Unexpected skam-ratchet provenance, feature set or ABI set')
+        }
+        // Match sha_text in the native build script: CRLF and LF have one canonical digest.
+        def lockBytes = ratchetLock.getText('UTF-8').replace('\r', '').getBytes('UTF-8')
+        def lockSha256 = MessageDigest.getInstance('SHA-256').digest(lockBytes).encodeHex().toString()
+        if (lockSha256 != provenance.cargoLockSha256) {
+            throw new GradleException('skam-ratchet Cargo.lock checksum mismatch; rebuild with scripts/build-skam-ratchet.sh')
+        }
+        def actual = fileTree(ratchetLibs).matching { include '**/*.so' }.files
+        if (actual.size() != ratchetAbis.size()) throw new GradleException('Missing or extra skam-ratchet libraries')
+        ratchetAbis.each { abi ->
+            def binary = new File(ratchetLibs, "${abi}/libskam_ratchet.so")
+            if (!binary.isFile() || java.nio.file.Files.isSymbolicLink(binary.toPath()) ||
+                    ratchetSha256(binary) != provenance.libraries[abi]) {
+                throw new GradleException("skam-ratchet checksum mismatch for ${abi}; rebuild with scripts/build-skam-ratchet.sh")
+            }
+        }
+        def output = marker.get().asFile
+        output.parentFile.mkdirs()
+        output.text = provenance.cargoLockSha256 + '\n'
+    }
+}
+
+android.sourceSets.main.jniLibs.srcDirs += ratchetLibs
+tasks.named('preBuild') { dependsOn(verifyRatchet) }

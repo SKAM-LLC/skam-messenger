@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Dym</string>
+    <string name="chats_nade_flash_name">Granat błyskowy</string>
+    <string name="chats_nade_he_name">Granat odłamkowy</string>
+    <string name="chats_nade_smoke_hint">ukrywa wiadomości w dymie</string>
+    <string name="chats_nade_flash_hint">oślepia wszystkich, którzy patrzą na czat</string>
+    <string name="chats_nade_he_hint">wysadza losową wiadomość</string>
+    <string name="panel_nades">Granaty</string>
+    <string name="nades_on">Granaty w tej grupie</string>
+    <string name="nades_how_often">Jak często każdy może rzucać</string>
+    <string name="nades_own">Własny czas…</string>
+    <string name="nades_own_value">Własny: %s</string>
+    <string name="nades_own_title">Raz na</string>
+    <string name="nades_own_bad">Od 5 sekund do 24 godzin</string>
+    <string name="nades_h">godz.</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d godz.</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Kto może rzucać</string>
+    <string name="nades_who_note">Właściciel i administratorzy zawsze. Członkowie: ci, którym pozwolisz.</string>
+    <string name="nades_nobody">Właściciel i administratorzy zawsze. Nie ma jeszcze innych członków.</string>
+    <string name="nades_note">Granaty to polecenia /smoke, /flash i /he na czacie grupy. Gdy są wyłączone, nikt nie może ich rzucać.</string>
+    <string name="group_nade_allow">Zezwól na granaty</string>
+    <string name="group_nade_deny">Wyłącz granaty</string>
+    <string name="chats_nade_off">Granaty są wyłączone w tej grupie</string>
+    <string name="chats_nade_not_yours">Nie możesz rzucać granatów w tej grupie</string>
+    <string name="chats_nade_wait">Następny granat za %s</string>
+</resources>

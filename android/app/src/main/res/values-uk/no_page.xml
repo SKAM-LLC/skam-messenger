@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chats_reply_to">У відповідь %1$s</string>
+    <string name="chats_reply_to_self">У відповідь собі</string>
+    <string name="doc_deletion_on_site">Надіслати запит на видалення на сайті</string>
+    <string name="doc_unavailable">Цього документа немає в застосунку. Відкрийте app.skammessenger.com.</string>
+    <string name="forward_search_hint">Шукати…</string>
+    <string name="no_page_copy_failed">Не вдалося показати копію. Спробуйте ще раз.</string>
+    <string name="no_page_create_failed">Не вдалося почати створення акаунта. Відкрийте SKAM знову.</string>
+    <string name="no_page_delete_failed">Не вдалося відкрити стирання. Спробуйте ще раз.</string>
+    <string name="no_page_deleted_text">Цей акаунт видалено. Відкрити його більше не можна.</string>
+    <string name="no_page_deleted_title">Акаунт видалено</string>
+    <string name="no_page_frame_offline">Немає звʼязку. Рамка не змінилася.</string>
+    <string name="no_page_no">Ні</string>
+    <string name="no_page_offline">Немає зʼєднання із сервером. Перевірте інтернет і спробуйте ще раз</string>
+    <string name="no_page_phrase_failed">Не вдалося відкрити фразу відновлення</string>
+    <string name="no_page_report_data">Що збирається:\n• версія SKAM, версія Android і модель телефона;\n• розмір екрана й часовий пояс;\n• чи був звʼязок і чи йшов дзвінок у момент помилки;\n• технічний журнал застосунку й місце, де він упав.\n\nЩо не збирається ніколи:\n• тексти повідомлень, фото, голосові й файли;\n• імена, ніки й контакти;\n• ключі, фраза відновлення, коди й ПІН. Замість ключів у журналі — короткий відбиток, за яким їх не відновити.\n\nНавіщо: лише щоб знаходити й виправляти помилки. Звіт зберігається 30 днів і нікому не передається.\n\nВідкликати згоду можна будь-коли: «Налаштування → Допомога».</string>
+    <string name="no_page_reports_title">Даєте згоду на збір помилок застосунку?</string>
+    <string name="no_page_restore_again">Введіть фразу ще раз.</string>
+    <string name="no_page_restore_failed">Не вдалося почати відновлення. Відкрийте SKAM знову.</string>
+    <string name="no_page_restore_phone">Увійти з іншого телефона</string>
+    <string name="no_page_restore_window_failed">Не вдалося відкрити вікно для фрази</string>
+    <string name="no_page_restore_words">Ввести фразу</string>
+    <string name="no_page_revoked_unconfirmed">Сервер не приймає цей телефон, але підтвердити, що його вимкнено, не вдалося. Спробуйте пізніше.</string>
+    <string name="no_page_setup_stopped">Створення акаунта перервано. Відкрийте SKAM знову.</string>
+    <string name="no_page_sign_out_failed">Не вдалося вийти. Спробуйте ще раз.</string>
+    <string name="no_page_start_failed">Не вдалося відкрити SKAM. Повторіть.</string>
+    <string name="no_page_suspended_kept">Листування на цьому телефоні не видалено.</string>
+    <string name="no_page_suspended_text">Акаунт заблоковано адміністрацією SKAM. Доки блокування не зніметься, цей акаунт не може входити, писати й дзвонити.</string>
+    <string name="no_page_suspended_title">Акаунт заблоковано</string>
+    <string name="no_page_terms_accept">Прийняти й продовжити</string>
+    <string name="no_page_terms_title">Перед використанням SKAM</string>
+    <string name="no_page_update_play">Відкрити Google Play</string>
+    <string name="no_page_update_text">Ця версія SKAM більше не підключається до сервера. Акаунт і листування залишаються на телефоні — оновлення встановлюється поверх застосунку.</string>
+    <string name="no_page_update_title">Оновіть застосунок</string>
+    <string name="no_page_voice_failed">Не вдалося увійти в голосовий канал. Спробуйте ще раз.</string>
+    <string name="sec_device_forget">Прибрати зі списку</string>
+    <string name="sec_sign_out_here">Вийти на цьому телефоні</string>
+    <string name="no_page_restore_not_found">Акаунт із такими словами не знайдено. Перевірте кожне слово й спробуйте ще раз.</string>
+    <string name="no_page_restore_offline">Не вдалося перевірити фразу: немає зв\'язку із сервером. Спробуйте ще раз.</string>
+    <string name="entry_prep_offline">Немає зв\'язку із сервером SKAM. Перевірте інтернет — SKAM повторить сам.</string>
+    <string name="entry_prep_close_app">Закрити SKAM</string>
+    <string name="wallet_still_closing">Гаманець ще закривається — секунду…</string>
+</resources>

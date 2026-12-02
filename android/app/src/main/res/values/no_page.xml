@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Native screens with no page («Без WebView», QA): what they say when a step failed, and what they show instead of the page. -->
+<resources>
+    <string name="no_page_phrase_failed">Could not open the recovery phrase</string>
+    <string name="no_page_copy_failed">Could not show the copy. Try again.</string>
+    <string name="no_page_offline">No connection to the server. Check the internet and try again</string>
+    <string name="no_page_delete_failed">Could not open the deletion. Try again.</string>
+    <string name="no_page_frame_offline">No connection. The frame did not change.</string>
+    <string name="no_page_voice_failed">Could not enter the voice channel. Try again.</string>
+    <string name="no_page_report_data">What is collected:\n• the SKAM version, the Android version and the phone model;\n• the screen size and the time zone;\n• whether there was a connection and a call at the moment of the error;\n• the app\'s technical log and where it failed.\n\nWhat is never collected:\n• the texts of messages, photos, voice messages and files;\n• names, usernames and contacts;\n• keys, the recovery phrase, codes and PINs. Instead of keys the log has a short print that cannot bring them back.\n\nWhy: only to find and fix errors. A report is kept for 30 days and given to no one.\n\nThe consent can be withdrawn at any time: Settings → Help.</string>
+    <string name="no_page_terms_title">Before using SKAM</string>
+    <string name="no_page_terms_accept">Accept and continue</string>
+    <string name="no_page_update_title">Update the app</string>
+    <string name="no_page_update_text">This version of SKAM no longer connects to the server. The account and messages stay on the phone — the update installs over the app.</string>
+    <string name="no_page_update_play">Open Google Play</string>
+    <string name="no_page_suspended_title">Account blocked</string>
+    <string name="no_page_suspended_text">Account blocked by the SKAM team. Until the block is lifted, this account cannot sign in, message or call.</string>
+    <string name="no_page_suspended_kept">The messages on this phone were not deleted.</string>
+    <string name="no_page_reports_title">Do you agree to send app error reports?</string>
+    <string name="no_page_no">No</string>
+    <string name="no_page_restore_words">Enter phrase</string>
+    <string name="no_page_restore_phone">Sign in from another phone</string>
+    <string name="no_page_restore_window_failed">Could not open the phrase window</string>
+    <string name="no_page_restore_again">Enter the phrase again.</string>
+    <string name="no_page_restore_failed">Could not start recovery. Open SKAM again.</string>
+    <string name="no_page_restore_not_found">No account uses these words. Check every word and try again.</string>
+    <string name="no_page_restore_offline">Could not check the phrase: no connection to the server. Try again.</string>
+    <string name="no_page_create_failed">Could not start creating the account. Open SKAM again.</string>
+    <!-- No page to give the start to; SKAM starts again only when asked. -->
+    <string name="no_page_start_failed">SKAM could not open. Try again.</string>
+    <!-- The documents shown natively; the deletion request form stays on the site. -->
+    <string name="doc_unavailable">This document is not in the app. Open app.skammessenger.com.</string>
+    <string name="doc_deletion_on_site">Send a deletion request on the website</string>
+    <string name="no_page_setup_stopped">Account creation stopped. Open SKAM again.</string>
+    <string name="no_page_deleted_title">Account deleted</string>
+    <string name="no_page_deleted_text">This account was deleted and can no longer be opened.</string>
+    <!-- Leaving this phone only (the account stays on the server and the other phones). -->
+    <string name="sec_sign_out_here">Sign out on this phone</string>
+    <string name="no_page_sign_out_failed">Could not sign out. Try again.</string>
+    <string name="no_page_revoked_unconfirmed">The server does not accept this phone, but it could not be confirmed that it was removed. Try again later.</string>
+    <!-- A removed phone's record taken off the devices list (its bin). -->
+    <string name="sec_device_forget">Remove from the list</string>
+    <!-- The reply banner's heading over the quote, and the forward sheet's search. -->
+    <string name="chats_reply_to">Reply to %1$s</string>
+    <string name="chats_reply_to_self">Reply to yourself</string>
+    <string name="forward_search_hint">Search…</string>
+    <string name="entry_prep_offline">No connection to the SKAM server. Check the internet: SKAM tries again by itself.</string>
+    <string name="entry_prep_close_app">Close SKAM</string>
+    <string name="wallet_still_closing">The wallet is still closing — a moment…</string>
+</resources>

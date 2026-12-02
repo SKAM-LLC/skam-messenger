@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Fum</string>
+    <string name="chats_nade_flash_name">Granada cegadora</string>
+    <string name="chats_nade_he_name">Granada explosiva</string>
+    <string name="chats_nade_smoke_hint">amaga els missatges amb fum</string>
+    <string name="chats_nade_flash_hint">encega tothom qui mira el xat</string>
+    <string name="chats_nade_he_hint">fa explotar un missatge a l’atzar</string>
+    <string name="panel_nades">Granades</string>
+    <string name="nades_on">Granades en aquest grup</string>
+    <string name="nades_how_often">Amb quina freqüència pot llançar cadascú</string>
+    <string name="nades_own">Un temps propi…</string>
+    <string name="nades_own_value">Propi: %s</string>
+    <string name="nades_own_title">Una vegada cada</string>
+    <string name="nades_own_bad">De 5 segons a 24 hores</string>
+    <string name="nades_h">h</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d h</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Qui pot llançar</string>
+    <string name="nades_who_note">El propietari i els administradors sempre. Membres: els que permeteu.</string>
+    <string name="nades_nobody">El propietari i els administradors sempre. Encara no hi ha altres membres.</string>
+    <string name="nades_note">Les granades són les ordres /smoke, /flash i /he al xat del grup. Mentre estiguin desactivades, ningú no en pot llançar.</string>
+    <string name="group_nade_allow">Permet les granades</string>
+    <string name="group_nade_deny">Atura les granades</string>
+    <string name="chats_nade_off">Les granades estan desactivades en aquest grup</string>
+    <string name="chats_nade_not_yours">No podeu llançar granades en aquest grup</string>
+    <string name="chats_nade_wait">Propera granada d’aquí a %s</string>
+</resources>

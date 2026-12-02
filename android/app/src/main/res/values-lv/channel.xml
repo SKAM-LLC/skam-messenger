@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="channel_members">
+        <item quantity="zero">%1$s dalībnieku</item>
+        <item quantity="one">%1$s dalībnieks</item>
+        <item quantity="other">%1$s dalībnieki</item>
+    </plurals>
+    <string name="channel_join">Pievienoties</string>
+    <string name="channel_notify_on">Ieslēgt paziņojumus</string>
+    <string name="channel_notify_off">Izslēgt paziņojumus</string>
+    <string name="channel_leave">Pamest kanālu</string>
+    <string name="channel_leave_title">Pamest kanālu?</string>
+    <string name="channel_leave_text">Tas pazudīs no jūsu tērzēšanām. Lai atgrieztos, meklējiet SKAM tērzēšanās.</string>
+    <string name="channel_failed">Neizdevās. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+    <string name="channel_replay">Atkārtot animāciju</string>
+    <string name="channel_menu">Kanāla izvēlne</string>
+    <string name="channel_news_notices">SKAM jaunumi</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Контакт» in a chat (chats/ContactShare.kt). -->
+<resources>
+    <string name="chats_attach_contact">Contact</string>
+    <string name="chats_contact">Contact</string>
+    <string name="chats_contact_none">No contacts yet</string>
+    <string name="chats_contact_failed">This contact cannot be shared</string>
+</resources>

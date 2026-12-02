@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Coming back into an account its owner signed out of (NativeSignInScreen). -->
+<resources>
+    <string name="entry_signin_title">Вход в аккаунт</string>
+    <string name="entry_signin_text">Вы вышли из этого аккаунта. Чтобы войти снова, введите пароль SKAM — тот, что вы задали при создании аккаунта.</string>
+    <string name="entry_signin_button">Войти</string>
+    <string name="entry_signin_delete">Удалить аккаунт</string>
+    <string name="entry_signin_again">Можно попробовать снова.</string>
+</resources>

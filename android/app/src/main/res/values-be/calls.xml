@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Уваходны званок</string>
+    <string name="call_encrypted">SKAM · скразное шыфраванне</string>
+    <string name="call_decline_description">Адхіліць званок</string>
+    <string name="call_decline">Адхіліць</string>
+    <string name="call_accept_description">Адказаць на званок</string>
+    <string name="call_accept">Адказаць</string>
+    <string name="call_channel_incoming">Уваходныя званкі</string>
+    <string name="call_channel_background">Уваходныя званкі ў фоне</string>
+    <string name="call_channel_description">Уваходныя званкі ў SKAM</string>
+    <string name="call_channel_sound">Мелодыя ўваходнага званка ў SKAM</string>
+    <string name="call_notification_title">SKAM · Уваходны званок</string>
+    <string name="call_notification_open">Націсніце, каб адкрыць</string>
+    <string name="call_notification_return">Націсніце, каб вярнуцца да званка</string>
+    <string name="call_channel">Званкі</string>
+    <string name="call_peer">Кантакт</string>
+    <string name="call_active_title">Званок: %1$s</string>
+    <string name="msg_channel">Паведамленні</string>
+    <string name="msg_new">Новае паведамленне</string>
+    <string name="msg_new_many">Новыя паведамленні</string>
+    <string name="msg_new_from">%1$s: новае паведамленне</string>
+    <string name="msg_new_many_from">%1$s: новыя паведамленні</string>
+    <string name="msg_group">Паведамленне ў групе</string>
+    <string name="msg_from_new_peer">Ад новага кантакта</string>
+    <string name="msg_open_to_check">Адкрыйце SKAM, каб праверыць паведамленні</string>
+    <string name="share_photo">Падзяліцца фота</string>
+    <string name="biometric_enter_code">Увядзіце код</string>
+    <string name="wallet_open_title">Адкрыць кашалёк</string>
+</resources>

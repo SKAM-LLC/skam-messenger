@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design B's deletion on the V2 erase screen (NativeAccountEraseScreen). -->
+<resources>
+    <string name="entry_delete_ask">Delete the account «%1$s»?</string>
+    <string name="entry_delete_irreversible">This cannot be undone.</string>
+    <string name="entry_delete_cons_server">Your profile, messages and files on the server will be deleted</string>
+    <string name="entry_delete_cons_groups">Groups you created will close</string>
+    <string name="entry_delete_cons_phrase">The phrase will no longer bring this account back</string>
+    <string name="entry_delete_cons_sessions">All sessions will end</string>
+    <string name="entry_delete_small_print">Copies kept by the people you talked to cannot be deleted. This account\'s wallet is erased from the phone: the money stays on the blockchain and comes back only with the wallet phrase.</string>
+    <string name="entry_delete_small_print_play">Copies kept by the people you talked to cannot be deleted.</string>
+    <string name="entry_delete_forever">Delete forever</string>
+    <string name="entry_delete_running">Deleting «%1$s»</string>
+    <string name="entry_delete_keep_open">Do not close the app</string>
+    <string name="entry_delete_step_server">Deleting the profile and messages on the server</string>
+    <string name="entry_delete_step_sessions">Ending all sessions</string>
+    <string name="entry_delete_step_phone">Erasing the keys from this phone</string>
+    <string name="entry_delete_done">Account deleted</string>
+    <string name="entry_delete_done_both">From the server and this phone</string>
+    <string name="entry_delete_done_phone">From this phone</string>
+</resources>

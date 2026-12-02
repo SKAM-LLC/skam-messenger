@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug-only overlay: loopback cleartext for the on-device suites that talk to a server on the PC (see res/xml/network_security_config.xml). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:networkSecurityConfig="@xml/network_security_config">
+        <activity android:name=".history.NativeEntryAuditActivity" android:exported="false"
+            android:taskAffinity="${applicationId}.native_entry_audit"
+            android:excludeFromRecents="true" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name=".wallet.NativeWalletIpcQualificationActivity" android:exported="false"
+            android:process=":wallet" android:launchMode="singleTask" android:taskAffinity="${applicationId}.wallet_ipc_qualification"
+            android:excludeFromRecents="true" android:theme="@style/AppTheme.NoActionBar" />
+        <!-- Links without the internet: the PC drives the direct link in tests (adb shell am broadcast). -->
+        <receiver android:name=".link.LinkProbeReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="skam.link.START" /><action android:name="skam.link.RAW" /><action android:name="skam.link.SEND" />
+                <action android:name="skam.link.STATUS" /><action android:name="skam.link.STOP" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

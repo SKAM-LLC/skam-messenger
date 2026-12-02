@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_failed">Das hat nicht geklappt. Prüfen Sie die Verbindung und versuchen Sie es erneut.</string>
+    <string name="channel_join">Beitreten</string>
+    <string name="channel_leave">Kanal verlassen</string>
+    <string name="channel_leave_text">Der Kanal verschwindet aus Ihren Chats. Um zurückzukehren, suchen Sie in den Chats nach SKAM.</string>
+    <string name="channel_leave_title">Kanal verlassen?</string>
+    <plurals name="channel_members">
+        <item quantity="one">%1$s Mitglied</item>
+        <item quantity="other">%1$s Mitglieder</item>
+    </plurals>
+    <string name="channel_menu">Kanalmenü</string>
+    <string name="channel_news_notices">SKAM-Neuigkeiten</string>
+    <string name="channel_notify_off">Benachrichtigungen ausschalten</string>
+    <string name="channel_notify_on">Benachrichtigungen einschalten</string>
+    <string name="channel_replay">Animation wiederholen</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nps_lock_now">Сразу</string>
+    <string name="nps_lock_30">Через 30 секунд</string>
+    <string name="nps_lock_60">Через минуту</string>
+    <string name="nps_lock_300">Через 5 минут</string>
+    <string name="nps_pin_new">Придумайте ПИН-код</string>
+    <string name="nps_pin_note">От 4 до 6 цифр.</string>
+    <string name="nps_pin_repeat">Повторите ПИН-код</string>
+    <string name="nps_pin_mismatch">Коды не совпали. Придумайте заново</string>
+    <string name="nps_pin_on">ПИН-код включён</string>
+    <string name="nps_code_unfit">Этот код не подходит. Придумайте другой</string>
+    <string name="nps_failed">Не удалось сохранить</string>
+    <string name="nps_pin_current">Введите текущий ПИН-код</string>
+    <string name="nps_pin_off">Теперь SKAM открывается без кода</string>
+    <string name="nps_wrong_code">Неверный текущий код</string>
+    <string name="nps_off_failed">Не удалось выключить код</string>
+    <string name="nps_pin_new_one">Придумайте новый ПИН-код</string>
+    <string name="nps_same_code">Новый код совпадает с текущим</string>
+    <string name="nps_pin_repeat_new">Повторите новый ПИН-код</string>
+    <string name="nps_code_changed">Код изменён. Откройте SKAM новым кодом</string>
+    <string name="nps_finger_on">Вход по отпечатку включён</string>
+    <string name="nps_finger_off">Вход по отпечатку выключен</string>
+    <string name="nps_hide_later">Сейчас скрыть этот аккаунт нельзя</string>
+    <string name="nps_wallet_pin_title">Нужен ПИН-код</string>
+    <string name="nps_wallet_pin_text">Кошелёк открывается только с ПИН-кодом SKAM. Включите его — кошелёк откроется сам.</string>
+    <string name="nps_phrase_pin_text">Фраза восстановления показывается только с ПИН-кодом SKAM. Включите его — фраза откроется сама.</string>
+    <string name="nps_wallet_pin_go">Включить ПИН-код</string>
+    <string name="nps_hide_need_pin">Сначала включите ПИН-код для этого аккаунта</string>
+    <string name="nps_hide_wait">Слишком много попыток. Подождите и попробуйте снова.</string>
+    <string name="nps_hide_check_failed">Не удалось проверить код</string>
+    <string name="nps_hide_wrong_pin">Неверный ПИН-код</string>
+    <string name="nps_hide_failed">Не удалось скрыть аккаунт</string>
+    <string name="nps_hide_secret">Придумайте секретный код</string>
+    <string name="nps_hide_secret_note">Столько же цифр, сколько в ПИН-коде. Он должен отличаться от текущего кода.</string>
+    <string name="nps_hide_secret_short">Нужно столько же цифр, сколько в ПИН-коде</string>
+    <string name="nps_hide_secret_same">Секретный код совпадает с текущим</string>
+    <string name="nps_hide_secret_repeat">Повторите секретный код</string>
+    <string name="nps_hide_wipe_title">Аварийное удаление</string>
+    <string name="nps_hide_wipe_text">Если на экране блокировки 5 раз подряд ввести неверный код, скрытый аккаунт и его кошельки удалятся с телефона и с сервера. Отменить это нельзя.</string>
+    <string name="nps_hide_wipe_on">Включить</string>
+    <string name="nps_hide_wipe_off">Не включать</string>
+    <string name="nps_hide_going">Скрываю…</string>
+    <!-- Владелец 22.11: «Быстрый приём (24 ч)». -->
+    <string name="background_intake_channel">Получение сообщений</string>
+    <string name="background_intake_notice">Получение сообщений…</string>
+    <string name="background_intake_title">Быстрый приём (24 ч)</string>
+    <string name="background_intake_summary">Сообщения приходят и при закрытом SKAM, 24 часа после входа. Пока это включено, принятые сообщения защищает блокировка телефона, а не код SKAM.</string>
+</resources>

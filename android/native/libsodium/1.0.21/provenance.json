@@ -1,0 +1,25 @@
+{
+  "source": {
+    "version": "1.0.21",
+    "url": "https://download.libsodium.org/libsodium/releases/libsodium-1.0.21.tar.gz",
+    "sha256": "9e4285c7a419e82dedb0be63a72eea357d6943bc3e28e6735bf600dd4883feaf",
+    "minisignVerified": true
+  },
+  "ndk": {
+    "version": "r30",
+    "url": "https://dl.google.com/android/repository/android-ndk-r30-linux.zip",
+    "publishedSha1": "5107f898313790e449e87eee2183d9a20602dee9",
+    "sha256": "753611f410d002cfcd3f3dc2ef49aad532089d3180b436c060a90bf0fcb64df2"
+  },
+  "api": 24,
+  "sourceDateEpoch": 1767714258,
+  "jobs": 1,
+  "libraries": {
+    "arm64-v8a": "84128756ff3bb750878a90b844dffa4e0cc7669efd8989c01b41abcb41874120",
+    "armeabi-v7a": "a2fb95e049d2e58f30399dae1843a321b441ec636a7879efc0576faba06c568b",
+    "x86": "04c708a60fcfe94141967eed241e37f6af899db1e9ed75afad2238b691f94395",
+    "x86_64": "e386dfff8470a35db4fdbfe4a38e84456b27b467059eec538d35c8109f92e7d0"
+  },
+  "buildArchiveSha256": "1454b801c970487be27fb6252f950bfee7c7d612512b6a8a6a04712a18c3c34f",
+  "executedRecipeSha256": "7c47caf4e81583b0c43e495c7d1e6f514761f10482ee459556869b6d5775235f"
+}

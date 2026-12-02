@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Fumogena</string>
+    <string name="chats_nade_flash_name">Granata stordente</string>
+    <string name="chats_nade_he_name">Granata esplosiva</string>
+    <string name="chats_nade_smoke_hint">nasconde i messaggi nel fumo</string>
+    <string name="chats_nade_flash_hint">acceca tutti quelli che guardano la chat</string>
+    <string name="chats_nade_he_hint">fa esplodere un messaggio a caso</string>
+    <string name="panel_nades">Granate</string>
+    <string name="nades_on">Granate in questo gruppo</string>
+    <string name="nades_how_often">Ogni quanto può lanciare ciascuno</string>
+    <string name="nades_own">Un tempo personalizzato…</string>
+    <string name="nades_own_value">Personalizzato: %s</string>
+    <string name="nades_own_title">Una volta ogni</string>
+    <string name="nades_own_bad">Da 5 secondi a 24 ore</string>
+    <string name="nades_h">h</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d h</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Chi può lanciare</string>
+    <string name="nades_who_note">Sempre il proprietario e gli amministratori. I membri: quelli che consente.</string>
+    <string name="nades_nobody">Sempre il proprietario e gli amministratori. Non ci sono ancora altri membri.</string>
+    <string name="nades_note">Le granate sono i comandi /smoke, /flash e /he nella chat del gruppo. Finché sono disattivate, nessuno può lanciarle.</string>
+    <string name="group_nade_allow">Consenti le granate</string>
+    <string name="group_nade_deny">Vieta le granate</string>
+    <string name="chats_nade_off">Le granate sono disattivate in questo gruppo</string>
+    <string name="chats_nade_not_yours">Non può lanciare granate in questo gruppo</string>
+    <string name="chats_nade_wait">Prossima granata tra %s</string>
+</resources>

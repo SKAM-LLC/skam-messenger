@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Дим</string>
+    <string name="chats_nade_flash_name">Флешка</string>
+    <string name="chats_nade_he_name">Граната</string>
+    <string name="chats_nade_smoke_hint">закриває повідомлення димом</string>
+    <string name="chats_nade_flash_hint">засліплює всіх, хто дивиться чат</string>
+    <string name="chats_nade_he_hint">рве випадкове повідомлення</string>
+    <string name="panel_nades">Гранати</string>
+    <string name="nades_on">Гранати в групі</string>
+    <string name="nades_how_often">Як часто кожен може кидати</string>
+    <string name="nades_own">Свій час…</string>
+    <string name="nades_own_value">Свій час: %s</string>
+    <string name="nades_own_title">Раз на</string>
+    <string name="nades_own_bad">Від 5 секунд до 24 годин</string>
+    <string name="nades_h">год</string>
+    <string name="nades_m">хв</string>
+    <string name="nades_s">с</string>
+    <string name="nades_hour">%d год</string>
+    <string name="nades_min">%d хв</string>
+    <string name="nades_sec">%d с</string>
+    <string name="nades_who">Хто може кидати</string>
+    <string name="nades_who_note">Власник і адміни — завжди. Учасники — ті, кому ви дозволите.</string>
+    <string name="nades_nobody">Власник і адміни — завжди. Інших учасників поки немає.</string>
+    <string name="nades_note">Гранати — це команди /дим, /флешка і /граната в чаті групи. Поки вони вимкнені, кинути їх не можна.</string>
+    <string name="group_nade_allow">Дозволити гранати</string>
+    <string name="group_nade_deny">Заборонити гранати</string>
+    <string name="chats_nade_off">У цій групі гранати вимкнено</string>
+    <string name="chats_nade_not_yours">Вам не дозволили кидати гранати в цій групі</string>
+    <string name="chats_nade_wait">Наступна граната через %s</string>
+</resources>

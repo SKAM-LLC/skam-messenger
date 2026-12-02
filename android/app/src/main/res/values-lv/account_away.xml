@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Konta dzēšana tīmekļa vietnē. Kods: %1$s. Ja tas nebijāt jūs, neko nedariet: bez koda konts netiks dzēsts.</string>
+    <string name="system_delete_ended">Šis dzēšanas kods vairs nedarbojas.</string>
+    <string name="system_preview_delete">Kods konta dzēšanai</string>
+    <string name="sec_away">Dzēst, ja manis nav</string>
+    <string name="sec_away_1">1 mēnesis</string>
+    <string name="sec_away_3">3 mēneši</string>
+    <string name="sec_away_6">6 mēneši</string>
+</resources>

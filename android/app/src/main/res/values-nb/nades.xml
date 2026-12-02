@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Røyk</string>
+    <string name="chats_nade_flash_name">Blendgranat</string>
+    <string name="chats_nade_he_name">Håndgranat</string>
+    <string name="chats_nade_smoke_hint">skjuler meldingene i røyk</string>
+    <string name="chats_nade_flash_hint">blender alle som ser på chatten</string>
+    <string name="chats_nade_he_hint">sprenger en tilfeldig melding</string>
+    <string name="panel_nades">Granater</string>
+    <string name="nades_on">Granater i denne gruppen</string>
+    <string name="nades_how_often">Hvor ofte hver enkelt kan kaste</string>
+    <string name="nades_own">Din egen tid…</string>
+    <string name="nades_own_value">Din egen: %s</string>
+    <string name="nades_own_title">Hver</string>
+    <string name="nades_own_bad">Fra 5 sekunder til 24 timer</string>
+    <string name="nades_h">t</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d t</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Hvem kan kaste</string>
+    <string name="nades_who_note">Eieren og administratorene alltid. Medlemmer: de du tillater.</string>
+    <string name="nades_nobody">Eieren og administratorene alltid. Det er ingen andre medlemmer ennå.</string>
+    <string name="nades_note">Granater er kommandoene /smoke, /flash og /he i gruppechatten. Mens de er slått av, kan ingen kaste dem.</string>
+    <string name="group_nade_allow">Tillat granater</string>
+    <string name="group_nade_deny">Stopp granater</string>
+    <string name="chats_nade_off">Granater er slått av i denne gruppen</string>
+    <string name="chats_nade_not_yours">Du har ikke lov til å kaste granater i denne gruppen</string>
+    <string name="chats_nade_wait">Neste granat om %s</string>
+</resources>

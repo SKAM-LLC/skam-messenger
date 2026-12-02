@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="channel_members">
+        <item quantity="one">%1$s lid</item>
+        <item quantity="other">%1$s leden</item>
+    </plurals>
+    <string name="channel_join">Deelnemen</string>
+    <string name="channel_notify_on">Meldingen aanzetten</string>
+    <string name="channel_notify_off">Meldingen uitzetten</string>
+    <string name="channel_leave">Kanaal verlaten</string>
+    <string name="channel_leave_title">Kanaal verlaten?</string>
+    <string name="channel_leave_text">Het verdwijnt uit je chats. Zoek in de chats naar SKAM om terug te komen.</string>
+    <string name="channel_failed">Dat is niet gelukt. Controleer de verbinding en probeer het opnieuw.</string>
+    <string name="channel_replay">Animatie opnieuw afspelen</string>
+    <string name="channel_menu">Kanaalmenu</string>
+    <string name="channel_news_notices">SKAM-nieuws</string>
+</resources>

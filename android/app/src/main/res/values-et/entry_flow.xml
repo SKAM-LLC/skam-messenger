@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM krüpteerib teie vestlused otse teie telefonis. Registreerimist pole: vaja on ainult nime.</string>
+    <string name="entry2_create">Loo konto</string>
+    <string name="entry2_have">Mul on juba konto</string>
+    <string name="entry2_name_title">Mis on teie nimi?</string>
+    <string name="entry2_name_hint">Nimi</string>
+    <string name="entry2_agree">Nõustun tingimustega: %1$s ja %2$s</string>
+    <string name="entry2_terms_link">Kasutustingimused</string>
+    <string name="entry2_privacy_link">Privaatsuspoliitika</string>
+    <string name="entry2_name_empty">Sisestage nimi</string>
+    <string name="entry2_agree_needed">Nõustuge esmalt tingimustega</string>
+    <string name="entry2_lock_title">Lülitage sisse ekraanilukk</string>
+    <string name="entry2_lock_text">Muidu avab igaüks, kes telefoni kätte võtab, SKAMi ja loeb teie vestlusi.</string>
+    <string name="entry2_lock_settings">Ava seaded</string>
+    <string name="entry2_lock_skip">Jätka ilma lukuta</string>
+    <string name="entry2_ret_title">Logige oma kontole sisse</string>
+    <string name="entry2_ret_sub">Kuidas me selle sellesse telefoni toome?</string>
+    <string name="entry2_ret_words">Taastefraasiga</string>
+    <string name="entry2_ret_words_sub">12 või 24 sõna, mille üles kirjutasite</string>
+    <string name="entry2_ret_link">Teisest telefonist</string>
+    <string name="entry2_ret_link_sub">Kui SKAM on vanas telefonis avatud, selle QR-koodiga</string>
+    <string name="entry2_ret_note">Ei fraasi ega vana telefoni? Siis konto tagasi ei tule: isegi meil pole selle võtmeid.</string>
+    <string name="entry2_ret_new">Loo uus konto</string>
+    <string name="entry2_make_new_s">Võtmed jäävad sellesse telefoni.</string>
+    <string name="entry2_make_words_s">Võtmed arvutatakse fraasist otse telefonis.</string>
+    <string name="entry2_make_link_t">Konto ülekandmine…</string>
+    <string name="entry2_make_link_s">Võtmed liiguvad telefonist telefoni krüpteeritult.</string>
+    <string name="entry2_skip">Jäta vahele</string>
+    <string name="entry2_next">Edasi</string>
+    <string name="entry2_write">Kirjuta fraas üles</string>
+    <string name="entry2_tut1_t">Privaatne</string>
+    <string name="entry2_tut1_x">Sõnumid, kõned ja failid krüpteeritakse teie telefonis. Neid saab lugeda ainult see, kellega räägite. Isegi meie mitte.</string>
+    <string name="entry2_tut_server">server näeb</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Näeme kaheksa ajal?</item>
+        <item>Ukse kood on 4127</item>
+        <item>Olen kohal 10 minuti pärast</item>
+    </string-array>
+    <string name="entry2_tut2_t">Ilma võrguta</string>
+    <string name="entry2_tut2_x">Internetti pole? Sõnumid liiguvad Wi-Fi ja Bluetoothi kaudu, sama krüpteeritult.</string>
+    <string name="entry2_tut2_hint">Lülitage see eelnevalt sisse kontakti profiilis.</string>
+    <string name="entry2_tut3_t">Ainult teie oma</string>
+    <string name="entry2_tut3_x">Konto võtmeid hoitakse ainult selles telefonis. Konto liigub vanast telefonist QR-koodiga; ilma selleta ainult taastefraasiga. Kirjutage see üles.</string>
+    <string name="entry2_phrase_t">Taastefraas</string>
+    <string name="entry2_phrase_s">Sõnad järjekorras. Kirjutage need paberile — see on nii konto kui ka selle rahakoti fraas.</string>
+    <string name="entry2_phrase_show">Näita sõnu</string>
+    <string name="entry2_phrase_wrote">Kirjutasin üles</string>
+    <string name="entry2_check_t">Kontrollime</string>
+    <string name="entry2_check_s">Valige sõnad nende numbrite alt.</string>
+    <string name="entry2_check_wrong">Sõna nr %1$d on teine. Kontrollige oma märkmeid.</string>
+    <string name="entry2_check_done">Valmis</string>
+    <string name="entry2_pin_t">Kaitske sissepääsu</string>
+    <string name="entry2_pin_x">SKAM avaneb praegu ilma koodita — seda kaitseb ainult telefoni ekraanilukk. PIN-koodiga ei ava teie vestlusi keegi teine ning taastefraas ja rahakott avanevad ainult sellega.</string>
+    <string name="entry2_pin_hint">Saate selle sisse lülitada ka hiljem: Seaded → Turvalisus.</string>
+    <string name="entry2_pin_go">Määra PIN-kood</string>
+    <string name="entry2_pin_finger">PIN-kood ja sõrmejälg</string>
+    <string name="entry2_pin_later">Hiljem</string>
+    <string name="entry2_done_new">Tere tulemast!</string>
+    <string name="entry2_done_back">Tere tulemast tagasi!</string>
+    <string name="entry2_done_open">Ava vestlused</string>
+    <string name="entry2_words_s">Sisestage fraasi sõnad järjekorras: 12 uuematel kontodel, 24 varem loodutel. Neid kontrollitakse selles telefonis ja ei saadeta kuhugi.</string>
+    <string name="entry2_words_go">Logi sisse</string>
+    <string name="entry2_words_count">Sisestatud %1$d / %2$d</string>
+    <string name="entry2_words_need">Vaja on %1$d sõna, praegu on %2$d.</string>
+    <string name="entry2_words_unknown">Sõna nr %1$d pole fraasi sõnaloendis. Kontrollige õigekirja.</string>
+    <string name="entry2_words_checksum">Fraas ei klapi: kontrollige sõnu ja nende järjekorda.</string>
+    <string name="entry2_link_ttl">Kood kehtib 5 minutit</string>
+    <string name="entry2_words_12">12 sõna</string>
+    <string name="entry2_words_24">24 sõna</string>
+    <string name="entry2_phrase_s24">24 sõna järjekorras. Kirjutage need paberile.</string>
+    <string name="entry2_words_checksum12">Sõnad ei klapi: kontrollige igaüht ja nende järjekorda. Kui teie fraasis on 24 sõna, valige «24 sõna».</string>
+</resources>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spaces v2: the texts of the canvas «SKAM — Пространства». -->
+<resources>
+    <string name="sp_loading">Loading spaces</string>
+    <string name="sp_gone">This space is no longer yours.</string>
+    <string name="sp_empty_title">Your own team in SKAM</string>
+    <string name="sp_empty_text">Channels, voice, roles and payouts in one place. Invite people who are already in your contacts.</string>
+    <string name="sp_empty_hint">If you are invited, the space will appear here</string>
+    <string name="sp_close">Close</string>
+    <string name="sp_step">%1$d of %2$d</string>
+    <string name="sp_letter_note">No photo yet — a letter will do</string>
+    <string name="sp_name_note">Visible to all members. You can change it later.</string>
+    <string name="sp_next">Next</string>
+    <string name="sp_next_n">Next · %1$d</string>
+    <string name="sp_skip">Skip</string>
+    <string name="sp_search_contacts">Search contacts</string>
+    <string name="sp_in_skam">Contacts in SKAM</string>
+    <string name="sp_unpick">Remove: %1$s</string>
+    <string name="sp_nobody_title">Nobody to invite</string>
+    <string name="sp_nobody_text">No SKAM people in your contacts yet. Add them later in the space\'s Members.</string>
+    <string name="sp_general_channel">general</string>
+    <string name="sp_general_sub">A text channel for everyone</string>
+    <string name="sp_invited">Invitations sent</string>
+    <string name="sp_e2e">End-to-end encryption</string>
+    <string name="sp_e2e_sub">The server cannot see messages or voice</string>
+    <string name="sp_channel">Channel</string>
+    <string name="sp_open">Open</string>
+    <string name="sp_menu_of">Menu of space %1$s</string>
+    <string name="sp_you_in">you are in «%1$s»</string>
+    <string name="sp_you_role">Your role: %1$s</string>
+    <string name="sp_fold">Section</string>
+    <string name="sp_no_fold">No section</string>
+    <string name="sp_fold_open">expanded</string>
+    <string name="sp_fold_shut">collapsed, %1$s</string>
+    <string name="sp_fold_pick_a11y">Section: %1$s. Change</string>
+    <string name="sp_add_to_fold">Add a channel to section %1$s</string>
+    <string name="sp_no_channels">No channel is open to you yet.</string>
+    <string name="sp_text_channel_a11y">Channel %1$s</string>
+    <string name="sp_voice_channel_a11y">Voice channel %1$s</string>
+    <string name="sp_read_only">Read only</string>
+    <string name="sp_listen_later">Speaking on request is still in the works: for now only speakers can join</string>
+    <string name="sp_invite">Invite</string>
+    <string name="sp_rename">Rename</string>
+    <string name="sp_rename_space">Space name</string>
+    <string name="sp_rename_fold">Section name</string>
+    <string name="sp_rename_channel">Channel name</string>
+    <string name="sp_kind_text">Text</string>
+    <string name="sp_kind_voice">Voice</string>
+    <string name="sp_voice_limit">Up to 8 people at once</string>
+    <string name="sp_who_sees">Who sees it</string>
+    <string name="sp_all_members">All members</string>
+    <string name="sp_only_roles">Only some roles</string>
+    <string name="sp_pick_role">Choose at least one role</string>
+    <string name="sp_channel_made">Channel «%1$s» created</string>
+    <string name="sp_new_fold">New section</string>
+    <string name="sp_fold_name">Section name</string>
+    <string name="sp_fold_note">For example «Sales» or «Design». A section folds, and a role can be hidden from all of it.</string>
+    <string name="sp_fold_needed">Enter a section name</string>
+    <string name="sp_fold_made">Section «%1$s» created</string>
+    <string name="sp_too_many_folds">No more sections can be added</string>
+    <string name="sp_fold_remove">Delete section</string>
+    <string name="sp_fold_remove_q">Delete section «%1$s»?</string>
+    <string name="sp_fold_remove_text">Its channels stay, above the sections. Whoever saw them keeps seeing them.</string>
+    <string name="sp_remove_short">Delete</string>
+    <string name="sp_move_to_fold">Move to section</string>
+    <string name="sp_channel_remove">Remove from space</string>
+    <string name="sp_channel_remove_q">Remove channel «%1$s»?</string>
+    <string name="sp_channel_remove_text">The channel leaves the space. Its group and messages stay with you.</string>
+    <string name="sp_reach_everyone">At least one channel must be visible to all members: the space\'s changes reach them through it.</string>
+    <string name="sp_rights_later">Saved. Rights in some channels will apply with the next change.</string>
+    <string name="sp_write">Message</string>
+    <string name="sp_role">Role</string>
+    <string name="sp_change">Change</string>
+    <string name="sp_change_role">Change role</string>
+    <string name="sp_only_you">Only you see this</string>
+    <string name="sp_remove_q">Remove %1$s?</string>
+    <string name="sp_remove_text">They stop seeing the channels and new messages. No more payouts are planned for them. Their past messages stay.</string>
+    <string name="sp_removed">%1$s is no longer in the space</string>
+    <string name="sp_role_of">Role: %1$s</string>
+    <string name="sp_role_set">%1$s is now «%2$s»</string>
+    <string name="sp_too_many_people">The space already has the most members it can</string>
+    <string name="sp_with_role">With role</string>
+    <string name="sp_add_n">Add · %1$d</string>
+    <string name="sp_roles_note">A role opens channels and gives rights. Each member has one role.</string>
+    <string name="sp_sees_of">sees %1$d of %2$d</string>
+    <string name="sp_salary_private">Only you see the salaries and shares in roles. Members only see role names.</string>
+    <string name="sp_too_many_roles">No more roles can be added</string>
+    <string name="sp_done">Done</string>
+    <string name="sp_role_color">Role colour</string>
+    <string name="sp_role_channels">Channels · what the role sees and may do</string>
+    <string name="sp_lv_hide">Hidden</string>
+    <string name="sp_lv_read">Reads</string>
+    <string name="sp_lv_write">Writes</string>
+    <string name="sp_lv_listen">Listens</string>
+    <string name="sp_lv_speak">Speaks</string>
+    <string name="sp_as_channel">Per channel</string>
+    <string name="sp_whole_fold">Section «%1$s»</string>
+    <string name="sp_role_sees_none">the role does not see them</string>
+    <string name="sp_levels_note">«Reads»: sees and reacts, but does not write. «Listens»: no microphone; raising a hand comes in the next update.</string>
+    <string name="sp_messages">Messages</string>
+    <string name="sp_p_delete_any">Delete others\' messages</string>
+    <string name="sp_p_delete_any_hint">like an admin in a group chat</string>
+    <string name="sp_p_restrict">Restrict members</string>
+    <string name="sp_p_restrict_hint">stop someone writing in a channel</string>
+    <string name="sp_pay_private">Pay · only you see this</string>
+    <string name="sp_base_pay">Salary</string>
+    <string name="sp_base_pay_sub">per month, for each member with the role</string>
+    <string name="sp_with_this_role">With this role · %1$d</string>
+    <string name="sp_role_remove">Delete role</string>
+    <string name="sp_role_remove_q">Delete role «%1$s»?</string>
+    <string name="sp_role_remove_text">Its members get the role «%1$s». Channels closed to them stay closed.</string>
+    <string name="sp_role_removed">Role deleted</string>
+    <string name="sp_role_saved">Role saved</string>
+    <string name="sp_leave_title">Leave without saving?</string>
+    <string name="sp_leave_text">The role\'s changes will not be saved.</string>
+    <string name="sp_leave">Discard</string>
+    <plurals name="sp_people">
+        <item quantity="one">%1$d member</item>
+        <item quantity="other">%1$d members</item>
+    </plurals>
+    <plurals name="sp_channels_n">
+        <item quantity="one">%1$d channel</item>
+        <item quantity="other">%1$d channels</item>
+    </plurals>
+    <string-array name="sp_color_names">
+        <item>Mint</item>
+        <item>Blue</item>
+        <item>Amber</item>
+        <item>Lilac</item>
+        <item>Coral</item>
+        <item>Turquoise</item>
+        <item>Grey</item>
+    </string-array>
+</resources>

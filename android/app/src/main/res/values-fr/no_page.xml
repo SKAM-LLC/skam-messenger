@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chats_reply_to">Répondre à %1$s</string>
+    <string name="chats_reply_to_self">Répondre à soi-même</string>
+    <string name="doc_deletion_on_site">Envoyer une demande de suppression sur le site</string>
+    <string name="doc_unavailable">Ce document n’est pas dans l’application. Ouvrez app.skammessenger.com.</string>
+    <string name="forward_search_hint">Rechercher…</string>
+    <string name="no_page_copy_failed">Impossible d’afficher la copie. Réessayez.</string>
+    <string name="no_page_create_failed">Impossible de lancer la création du compte. Rouvrez SKAM.</string>
+    <string name="no_page_delete_failed">Impossible d’ouvrir la suppression. Réessayez.</string>
+    <string name="no_page_deleted_text">Ce compte a été supprimé et ne peut plus être ouvert.</string>
+    <string name="no_page_deleted_title">Compte supprimé</string>
+    <string name="no_page_frame_offline">Pas de connexion. Le cadre n’a pas changé.</string>
+    <string name="no_page_no">Non</string>
+    <string name="no_page_offline">Pas de connexion au serveur. Vérifiez internet et réessayez</string>
+    <string name="no_page_phrase_failed">Impossible d’ouvrir la phrase de récupération</string>
+    <string name="no_page_report_data">Ce qui est collecté :\n• la version de SKAM, la version d’Android et le modèle du téléphone ;\n• la taille de l’écran et le fuseau horaire ;\n• la présence d’une connexion et d’un appel au moment de l’erreur ;\n• le journal technique de l’application et l’endroit de l’échec.\n\nCe qui n’est jamais collecté :\n• le texte des messages, les photos, les messages vocaux et les fichiers ;\n• les noms, les pseudos et les contacts ;\n• les clés, la phrase de récupération, les codes et les PIN. À la place des clés, le journal contient une courte empreinte qui ne permet pas de les retrouver.\n\nPourquoi : uniquement pour trouver et corriger les erreurs. Un rapport est conservé 30 jours et n’est transmis à personne.\n\nVous pouvez retirer votre consentement à tout moment : Paramètres → Aide.</string>
+    <string name="no_page_reports_title">Acceptez-vous d’envoyer les rapports d’erreurs de l’application ?</string>
+    <string name="no_page_restore_again">Saisissez à nouveau la phrase.</string>
+    <string name="no_page_restore_failed">Impossible de lancer la récupération. Rouvrez SKAM.</string>
+    <string name="no_page_restore_phone">Se connecter depuis un autre téléphone</string>
+    <string name="no_page_restore_window_failed">Impossible d’ouvrir la fenêtre de la phrase</string>
+    <string name="no_page_restore_words">Saisir la phrase</string>
+    <string name="no_page_revoked_unconfirmed">Le serveur n’accepte pas ce téléphone, mais sa suppression n’a pas pu être confirmée. Réessayez plus tard.</string>
+    <string name="no_page_setup_stopped">La création du compte s’est arrêtée. Rouvrez SKAM.</string>
+    <string name="no_page_sign_out_failed">Impossible de se déconnecter. Réessayez.</string>
+    <string name="no_page_start_failed">SKAM n’a pas pu s’ouvrir. Réessayez.</string>
+    <string name="no_page_suspended_kept">Les messages de ce téléphone n’ont pas été supprimés.</string>
+    <string name="no_page_suspended_text">Compte bloqué par l’équipe SKAM. Tant que le blocage n’est pas levé, ce compte ne peut ni se connecter, ni envoyer de messages, ni appeler.</string>
+    <string name="no_page_suspended_title">Compte bloqué</string>
+    <string name="no_page_terms_accept">Accepter et continuer</string>
+    <string name="no_page_terms_title">Avant d’utiliser SKAM</string>
+    <string name="no_page_update_play">Ouvrir Google Play</string>
+    <string name="no_page_update_text">Cette version de SKAM ne se connecte plus au serveur. Le compte et les messages restent sur le téléphone — la mise à jour s’installe par-dessus l’application.</string>
+    <string name="no_page_update_title">Mettre à jour l’application</string>
+    <string name="no_page_voice_failed">Impossible de rejoindre le canal vocal. Réessayez.</string>
+    <string name="sec_device_forget">Retirer de la liste</string>
+    <string name="sec_sign_out_here">Se déconnecter sur ce téléphone</string>
+    <string name="no_page_restore_not_found">Aucun compte n’utilise ces mots. Vérifiez chaque mot et réessayez.</string>
+    <string name="no_page_restore_offline">Impossible de vérifier la phrase : pas de connexion au serveur. Réessayez.</string>
+    <string name="entry_prep_offline">Pas de connexion au serveur SKAM. Vérifiez internet : SKAM réessaie tout seul.</string>
+    <string name="entry_prep_close_app">Fermer SKAM</string>
+    <string name="wallet_still_closing">Le portefeuille se ferme encore — un instant…</string>
+</resources>

@@ -1,0 +1,31 @@
+[package]
+name = "skam-ratchet"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+description = "Narrow, stateless JNI adapter over vodozemac (Olm) for SKAM direct messages"
+license = "Apache-2.0"
+
+[lib]
+name = "skam_ratchet"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Pinned exactly; the registry checksum is locked in Cargo.lock and recorded in
+# provenance.json. libolm-compat is off: SKAM never had libolm state to import.
+# experimental-session-config: enables Megolm SessionConfig::version_2 (full 32-byte MAC).
+# Olm stays version_1: inbound creation still compares against the expected v1 config.
+vodozemac = { version = "=0.11.1", default-features = false, features = ["precomputed-tables", "experimental-session-config"] }
+zeroize = "1"
+
+[target.'cfg(any(target_os = "android", target_os = "windows"))'.dependencies]
+jni = "0.21"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+debug = false
+# Panics are caught at the JNI boundary; unwinding stays enabled for that.
+panic = "unwind"

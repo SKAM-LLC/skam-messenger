@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chats_reply_to">Antwort an %1$s</string>
+    <string name="chats_reply_to_self">Antwort an sich selbst</string>
+    <string name="doc_deletion_on_site">Löschanfrage auf der Website senden</string>
+    <string name="doc_unavailable">Dieses Dokument ist nicht in der App. Öffnen Sie app.skammessenger.com.</string>
+    <string name="forward_search_hint">Suchen…</string>
+    <string name="no_page_copy_failed">Die Kopie konnte nicht angezeigt werden. Versuchen Sie es erneut.</string>
+    <string name="no_page_create_failed">Die Kontoerstellung konnte nicht gestartet werden. Öffnen Sie SKAM erneut.</string>
+    <string name="no_page_delete_failed">Die Löschung konnte nicht geöffnet werden. Versuchen Sie es erneut.</string>
+    <string name="no_page_deleted_text">Dieses Konto wurde gelöscht und kann nicht mehr geöffnet werden.</string>
+    <string name="no_page_deleted_title">Konto gelöscht</string>
+    <string name="no_page_frame_offline">Keine Verbindung. Der Rahmen wurde nicht geändert.</string>
+    <string name="no_page_no">Nein</string>
+    <string name="no_page_offline">Keine Verbindung zum Server. Prüfen Sie das Internet und versuchen Sie es erneut</string>
+    <string name="no_page_phrase_failed">Die Wiederherstellungsphrase konnte nicht geöffnet werden</string>
+    <string name="no_page_report_data">Was erfasst wird:\n• die SKAM-Version, die Android-Version und das Telefonmodell;\n• die Bildschirmgröße und die Zeitzone;\n• ob zum Zeitpunkt des Fehlers eine Verbindung und ein Anruf bestanden;\n• das technische Protokoll der App und die Stelle, an der der Fehler auftrat.\n\nWas nie erfasst wird:\n• die Texte von Nachrichten, Fotos, Sprachnachrichten und Dateien;\n• Namen, Benutzernamen und Kontakte;\n• Schlüssel, die Wiederherstellungsphrase, Codes und PINs. Anstelle von Schlüsseln enthält das Protokoll einen kurzen Fingerabdruck, aus dem sie sich nicht wiederherstellen lassen.\n\nWozu: nur um Fehler zu finden und zu beheben. Ein Bericht wird 30 Tage gespeichert und an niemanden weitergegeben.\n\nDie Einwilligung kann jederzeit widerrufen werden: Einstellungen → Hilfe.</string>
+    <string name="no_page_reports_title">Stimmen Sie dem Senden von App-Fehlerberichten zu?</string>
+    <string name="no_page_restore_again">Geben Sie die Phrase erneut ein.</string>
+    <string name="no_page_restore_failed">Die Wiederherstellung konnte nicht gestartet werden. Öffnen Sie SKAM erneut.</string>
+    <string name="no_page_restore_phone">Von einem anderen Telefon anmelden</string>
+    <string name="no_page_restore_window_failed">Das Phrasenfenster konnte nicht geöffnet werden</string>
+    <string name="no_page_restore_words">Phrase eingeben</string>
+    <string name="no_page_revoked_unconfirmed">Der Server akzeptiert dieses Telefon nicht, aber es konnte nicht bestätigt werden, dass es entfernt wurde. Versuchen Sie es später erneut.</string>
+    <string name="no_page_setup_stopped">Die Kontoerstellung wurde abgebrochen. Öffnen Sie SKAM erneut.</string>
+    <string name="no_page_sign_out_failed">Abmeldung nicht möglich. Versuchen Sie es erneut.</string>
+    <string name="no_page_start_failed">SKAM konnte nicht geöffnet werden. Versuchen Sie es erneut.</string>
+    <string name="no_page_suspended_kept">Die Nachrichten auf diesem Telefon wurden nicht gelöscht.</string>
+    <string name="no_page_suspended_text">Konto vom SKAM-Team gesperrt. Bis die Sperre aufgehoben wird, kann sich dieses Konto nicht anmelden, keine Nachrichten senden und nicht anrufen.</string>
+    <string name="no_page_suspended_title">Konto gesperrt</string>
+    <string name="no_page_terms_accept">Akzeptieren und fortfahren</string>
+    <string name="no_page_terms_title">Bevor Sie SKAM nutzen</string>
+    <string name="no_page_update_play">Google Play öffnen</string>
+    <string name="no_page_update_text">Diese Version von SKAM verbindet sich nicht mehr mit dem Server. Konto und Nachrichten bleiben auf dem Telefon — das Update wird über die App installiert.</string>
+    <string name="no_page_update_title">App aktualisieren</string>
+    <string name="no_page_voice_failed">Dem Sprachkanal konnte nicht beigetreten werden. Versuchen Sie es erneut.</string>
+    <string name="sec_device_forget">Aus der Liste entfernen</string>
+    <string name="sec_sign_out_here">Auf diesem Telefon abmelden</string>
+    <string name="no_page_restore_not_found">Kein Konto verwendet diese Wörter. Prüfen Sie jedes Wort und versuchen Sie es erneut.</string>
+    <string name="no_page_restore_offline">Die Phrase konnte nicht geprüft werden: keine Verbindung zum Server. Versuchen Sie es erneut.</string>
+    <string name="entry_prep_offline">Keine Verbindung zum SKAM-Server. Prüfen Sie das Internet: SKAM versucht es selbst erneut.</string>
+    <string name="entry_prep_close_app">SKAM schließen</string>
+    <string name="wallet_still_closing">Die Wallet wird noch geschlossen — einen Moment…</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="channel_members">
+        <item quantity="one">%1$s člen</item>
+        <item quantity="few">%1$s členové</item>
+        <item quantity="many">%1$s člena</item>
+        <item quantity="other">%1$s členů</item>
+    </plurals>
+    <string name="channel_join">Připojit se</string>
+    <string name="channel_notify_on">Zapnout oznámení</string>
+    <string name="channel_notify_off">Vypnout oznámení</string>
+    <string name="channel_leave">Opustit kanál</string>
+    <string name="channel_leave_title">Opustit kanál?</string>
+    <string name="channel_leave_text">Zmizí z vašich chatů. Chcete-li se vrátit, vyhledejte v chatech SKAM.</string>
+    <string name="channel_failed">Nepovedlo se. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="channel_replay">Přehrát animaci znovu</string>
+    <string name="channel_menu">Nabídka kanálu</string>
+    <string name="channel_news_notices">Novinky SKAM</string>
+</resources>

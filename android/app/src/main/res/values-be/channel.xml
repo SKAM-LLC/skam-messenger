@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="channel_members">
+        <item quantity="one">%1$s удзельнік</item>
+        <item quantity="few">%1$s удзельнікі</item>
+        <item quantity="many">%1$s удзельнікаў</item>
+        <item quantity="other">%1$s удзельніка</item>
+    </plurals>
+    <string name="channel_join">Далучыцца</string>
+    <string name="channel_notify_on">Уключыць апавяшчэнні</string>
+    <string name="channel_notify_off">Выключыць апавяшчэнні</string>
+    <string name="channel_leave">Пакінуць канал</string>
+    <string name="channel_leave_title">Пакінуць канал?</string>
+    <string name="channel_leave_text">Канал знікне з чатаў. Вярнуцца можна праз пошук: набярыце SKAM.</string>
+    <string name="channel_failed">Не атрымалася. Праверце сувязь і паспрабуйце яшчэ раз.</string>
+    <string name="channel_replay">Паўтарыць анімацыю</string>
+    <string name="channel_menu">Меню канала</string>
+    <string name="channel_news_notices">Навіны SKAM</string>
+</resources>

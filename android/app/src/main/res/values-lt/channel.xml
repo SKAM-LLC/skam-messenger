@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="channel_members">
+        <item quantity="one">%1$s narys</item>
+        <item quantity="few">%1$s nariai</item>
+        <item quantity="many">%1$s nario</item>
+        <item quantity="other">%1$s narių</item>
+    </plurals>
+    <string name="channel_join">Prisijungti</string>
+    <string name="channel_notify_on">Įjungti pranešimus</string>
+    <string name="channel_notify_off">Išjungti pranešimus</string>
+    <string name="channel_leave">Palikti kanalą</string>
+    <string name="channel_leave_title">Palikti kanalą?</string>
+    <string name="channel_leave_text">Jis dings iš jūsų pokalbių. Norėdami sugrįžti, pokalbiuose ieškokite SKAM.</string>
+    <string name="channel_failed">Nepavyko. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="channel_replay">Paleisti animaciją iš naujo</string>
+    <string name="channel_menu">Kanalo meniu</string>
+    <string name="channel_news_notices">SKAM naujienos</string>
+</resources>

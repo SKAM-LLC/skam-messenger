@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM шифрова чатовете ви направо на телефона. Няма регистрация: нужно е само име.</string>
+    <string name="entry2_create">Създаване на акаунт</string>
+    <string name="entry2_have">Вече имам акаунт</string>
+    <string name="entry2_name_title">Как се казвате?</string>
+    <string name="entry2_name_hint">Име</string>
+    <string name="entry2_agree">Съгласен съм с %1$s и %2$s</string>
+    <string name="entry2_terms_link">условията за ползване</string>
+    <string name="entry2_privacy_link">политиката за поверителност</string>
+    <string name="entry2_name_empty">Въведете име</string>
+    <string name="entry2_agree_needed">Първо приемете условията</string>
+    <string name="entry2_lock_title">Включете заключването на екрана</string>
+    <string name="entry2_lock_text">Иначе всеки, който вземе телефона, ще отвори SKAM и ще прочете чатовете ви.</string>
+    <string name="entry2_lock_settings">Отваряне на настройките</string>
+    <string name="entry2_lock_skip">Продължаване без заключване</string>
+    <string name="entry2_ret_title">Вход в акаунта</string>
+    <string name="entry2_ret_sub">Как да го върнем на този телефон?</string>
+    <string name="entry2_ret_words">С фраза за възстановяване</string>
+    <string name="entry2_ret_words_sub">12-те или 24-те думи, които сте записали</string>
+    <string name="entry2_ret_link">От друг телефон</string>
+    <string name="entry2_ret_link_sub">Ако SKAM е отворен на стария — чрез QR код</string>
+    <string name="entry2_ret_note">Нямате нито фраза, нито стар телефон? Тогава акаунтът не може да се върне: ключовете му не са дори у нас.</string>
+    <string name="entry2_ret_new">Създаване на нов акаунт</string>
+    <string name="entry2_make_new_s">Ключовете остават на този телефон.</string>
+    <string name="entry2_make_words_s">Ключовете се изчисляват от фразата направо на телефона.</string>
+    <string name="entry2_make_link_t">Прехвърляне на акаунта…</string>
+    <string name="entry2_make_link_s">Ключовете преминават от телефон на телефон шифровани.</string>
+    <string name="entry2_skip">Пропускане</string>
+    <string name="entry2_next">Напред</string>
+    <string name="entry2_write">Запишете фразата</string>
+    <string name="entry2_tut1_t">Поверително</string>
+    <string name="entry2_tut1_x">Съобщенията, обажданията и файловете се шифроват на телефона ви. Само събеседникът може да ги прочете. Дори ние не можем.</string>
+    <string name="entry2_tut_server">сървърът вижда</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Ще се видим в 8?</item>
+        <item>Кодът на вратата е 4127</item>
+        <item>Ще бъда там след 10 минути</item>
+    </string-array>
+    <string name="entry2_tut2_t">Офлайн</string>
+    <string name="entry2_tut2_x">Няма интернет? Съобщенията ще минат през Wi-Fi и Bluetooth, също шифровани.</string>
+    <string name="entry2_tut2_hint">Включете го предварително в профила на контакта.</string>
+    <string name="entry2_tut3_t">Само ваш</string>
+    <string name="entry2_tut3_x">Ключовете на акаунта се пазят само на този телефон. Акаунтът се прехвърля с QR код от стария телефон, а без него — само с фразата за възстановяване. Запишете я.</string>
+    <string name="entry2_phrase_t">Фраза за възстановяване</string>
+    <string name="entry2_phrase_s">Думите по ред. Запишете ги на хартия — това е фразата и на акаунта, и на портфейла му.</string>
+    <string name="entry2_phrase_show">Показване на думите</string>
+    <string name="entry2_phrase_wrote">Записах ги</string>
+    <string name="entry2_check_t">Нека проверим</string>
+    <string name="entry2_check_s">Изберете думите под тези номера.</string>
+    <string name="entry2_check_wrong">Дума №%1$d е различна. Сверете със записките си.</string>
+    <string name="entry2_check_done">Готово</string>
+    <string name="entry2_pin_t">Защитете входа</string>
+    <string name="entry2_pin_x">Сега SKAM се отваря без код — пази го само заключването на екрана. С ПИН код чужди хора няма да отворят чатовете ви, а фразата за възстановяване и портфейлът се отварят само с него.</string>
+    <string name="entry2_pin_hint">Можете да го включите и по-късно: Настройки → Сигурност.</string>
+    <string name="entry2_pin_go">Задайте ПИН код</string>
+    <string name="entry2_pin_finger">ПИН код и пръстов отпечатък</string>
+    <string name="entry2_pin_later">По-късно</string>
+    <string name="entry2_done_new">Добре дошли!</string>
+    <string name="entry2_done_back">Добре дошли отново!</string>
+    <string name="entry2_done_open">Към чатовете</string>
+    <string name="entry2_words_s">Въведете думите на фразата по ред: 12 за по-новите акаунти, 24 за създадените по-рано. Проверяват се на този телефон и не се изпращат никъде.</string>
+    <string name="entry2_words_go">Вход</string>
+    <string name="entry2_words_count">Въведени %1$d от %2$d</string>
+    <string name="entry2_words_need">Нужни са %1$d думи, въведени са %2$d.</string>
+    <string name="entry2_words_unknown">Дума №%1$d я няма в списъка с думи на фразата. Проверете изписването.</string>
+    <string name="entry2_words_checksum">Фразата не излиза: проверете думите и реда им.</string>
+    <string name="entry2_link_ttl">Кодът е валиден 5 минути</string>
+    <string name="entry2_words_12">12 думи</string>
+    <string name="entry2_words_24">24 думи</string>
+    <string name="entry2_phrase_s24">24 думи по ред. Запишете ги на хартия.</string>
+    <string name="entry2_words_checksum12">Думите не съвпадат: проверете всяка и реда им. Ако фразата ви е от 24 думи, изберете „24 думи“.</string>
+</resources>

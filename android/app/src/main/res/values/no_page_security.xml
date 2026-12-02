@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Безопасность» with no page («Без WebView», QA): the code flows' pads and what they say after. -->
+<resources>
+    <string name="nps_lock_now">Immediately</string>
+    <string name="nps_lock_30">After 30 seconds</string>
+    <string name="nps_lock_60">After a minute</string>
+    <string name="nps_lock_300">After 5 minutes</string>
+    <string name="nps_pin_new">Create a PIN code</string>
+    <string name="nps_pin_note">4 to 6 digits.</string>
+    <string name="nps_pin_repeat">Repeat the PIN code</string>
+    <string name="nps_pin_mismatch">The codes did not match. Create it again</string>
+    <string name="nps_pin_on">PIN code is on</string>
+    <string name="nps_code_unfit">This code does not fit. Create another one</string>
+    <string name="nps_failed">Could not save</string>
+    <string name="nps_pin_current">Enter the current PIN code</string>
+    <string name="nps_pin_off">SKAM now opens without a code</string>
+    <string name="nps_wrong_code">Wrong current code</string>
+    <string name="nps_off_failed">Could not turn the code off</string>
+    <string name="nps_pin_new_one">Create a new PIN code</string>
+    <string name="nps_same_code">The new code is the same as the current one</string>
+    <string name="nps_pin_repeat_new">Repeat the new PIN code</string>
+    <string name="nps_code_changed">Code changed. Open SKAM with the new code</string>
+    <string name="nps_finger_on">Fingerprint sign-in is on</string>
+    <string name="nps_finger_off">Fingerprint sign-in is off</string>
+    <string name="nps_hide_later">This account cannot be hidden right now</string>
+    <string name="nps_wallet_pin_title">A PIN code is needed</string>
+    <string name="nps_wallet_pin_text">The wallet opens only with a SKAM PIN code. Turn it on and the wallet opens by itself.</string>
+    <string name="nps_phrase_pin_text">The recovery phrase is shown only with a SKAM PIN. Turn it on and the phrase opens by itself.</string>
+    <string name="nps_wallet_pin_go">Turn on the PIN code</string>
+    <string name="nps_hide_need_pin">Turn on a PIN code for this account first</string>
+    <string name="nps_hide_wait">Too many attempts. Wait and try again.</string>
+    <string name="nps_hide_check_failed">Could not check the code</string>
+    <string name="nps_hide_wrong_pin">Wrong PIN code</string>
+    <string name="nps_hide_failed">Could not hide the account</string>
+    <string name="nps_hide_secret">Create a secret code</string>
+    <string name="nps_hide_secret_note">As many digits as the PIN code. It must differ from the current code.</string>
+    <string name="nps_hide_secret_short">It needs as many digits as the PIN code</string>
+    <string name="nps_hide_secret_same">The secret code is the same as the current one</string>
+    <string name="nps_hide_secret_repeat">Repeat the secret code</string>
+    <string name="nps_hide_wipe_title">Emergency deletion</string>
+    <string name="nps_hide_wipe_text">If a wrong code is entered 5 times in a row on the lock screen, the hidden account and its wallets are deleted from the phone and from the server. This cannot be undone.</string>
+    <string name="nps_hide_wipe_on">Turn on</string>
+    <string name="nps_hide_wipe_off">Do not turn on</string>
+    <string name="nps_hide_going">Hiding…</string>
+    <!-- «Быстрый приём (24 ч)» - the closed app receives by itself for 24 h after an opening. -->
+    <string name="background_intake_channel">Receiving messages</string>
+    <string name="background_intake_notice">Receiving messages…</string>
+    <string name="background_intake_title">Fast receiving (24 h)</string>
+    <string name="background_intake_summary">Messages arrive even with SKAM closed, for 24 hours after you open it. While this is on, received messages are protected by the phone lock, not by the SKAM code.</string>
+</resources>

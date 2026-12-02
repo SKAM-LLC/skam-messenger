@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Humo</string>
+    <string name="chats_nade_flash_name">Granada aturdidora</string>
+    <string name="chats_nade_he_name">Granada HE</string>
+    <string name="chats_nade_smoke_hint">oculta los mensajes entre humo</string>
+    <string name="chats_nade_flash_hint">deslumbra a todos los que miran el chat</string>
+    <string name="chats_nade_he_hint">hace explotar un mensaje al azar</string>
+    <string name="panel_nades">Granadas</string>
+    <string name="nades_on">Granadas en este grupo</string>
+    <string name="nades_how_often">Con qué frecuencia puede lanzar cada uno</string>
+    <string name="nades_own">Su propio tiempo…</string>
+    <string name="nades_own_value">Propio: %s</string>
+    <string name="nades_own_title">Una vez cada</string>
+    <string name="nades_own_bad">De 5 segundos a 24 horas</string>
+    <string name="nades_h">h</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d h</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Quién puede lanzar</string>
+    <string name="nades_who_note">El propietario y los administradores siempre. Los miembros: los que usted permita.</string>
+    <string name="nades_nobody">El propietario y los administradores siempre. Aún no hay otros miembros.</string>
+    <string name="nades_note">Las granadas son los comandos /smoke, /flash y /he en el chat del grupo. Mientras estén desactivadas, nadie puede lanzarlas.</string>
+    <string name="group_nade_allow">Permitir granadas</string>
+    <string name="group_nade_deny">Prohibir granadas</string>
+    <string name="chats_nade_off">Las granadas están desactivadas en este grupo</string>
+    <string name="chats_nade_not_yours">No tiene permiso para lanzar granadas en este grupo</string>
+    <string name="chats_nade_wait">Próxima granada en %s</string>
+</resources>

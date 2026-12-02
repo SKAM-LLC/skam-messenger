@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Tilin poistaminen verkkosivustolla. Koodi: %1$s. Jos tämä et ollut sinä, älä tee mitään: ilman koodia tiliä ei poisteta.</string>
+    <string name="system_delete_ended">Tämä poistokoodi ei enää toimi.</string>
+    <string name="system_preview_delete">Koodi tilin poistamiseen</string>
+    <string name="sec_away">Poista, jos olen poissa</string>
+    <string name="sec_away_1">1 kuukausi</string>
+    <string name="sec_away_3">3 kuukautta</string>
+    <string name="sec_away_6">6 kuukautta</string>
+</resources>

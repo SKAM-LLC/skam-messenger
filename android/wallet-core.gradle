@@ -1,0 +1,38 @@
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+
+// Built from pinned upstream source by wallet/build-core-wsl.sh. No credentials,
+// remote Maven repository or mutable "latest" dependency in the app build.
+def walletLock = new JsonSlurper().parse(rootProject.file('../wallet/wallet-core.lock.json'))
+def walletFiles = walletLock.android.artifacts.collect { name, sha ->
+    [file: rootProject.file('../.cache/wallet-android/' + name), sha: sha]
+}
+def verifyWalletCore = tasks.register('verifyWalletCoreArtifacts') {
+    inputs.files(walletFiles.collect { it.file })
+    inputs.file(rootProject.file('../wallet/wallet-core.lock.json'))
+    def marker = layout.buildDirectory.file('wallet-core/verified.txt')
+    outputs.file(marker)
+    doLast {
+        if (walletFiles.size() != 2) throw new GradleException('Wallet Core artifact lock is incomplete')
+        walletFiles.each { entry ->
+            if (!entry.file.isFile()) throw new GradleException('Build Wallet Core locally: wallet/build-core-wsl.sh')
+            def digest = MessageDigest.getInstance('SHA-256')
+            entry.file.withInputStream { stream ->
+                byte[] buffer = new byte[65536]
+                int count
+                while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+            }
+            if (digest.digest().encodeHex().toString() != entry.sha)
+                throw new GradleException('Wallet Core artifact checksum mismatch: ' + entry.file.name)
+        }
+        def output = marker.get().asFile
+        output.parentFile.mkdirs()
+        output.text = walletLock.commit + '\n'
+    }
+}
+dependencies {
+    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
+    implementation "com.google.zxing:core:3.5.3"
+    implementation files(walletFiles.collect { it.file }).builtBy(verifyWalletCore)
+    implementation "com.google.protobuf:protobuf-javalite:${walletLock.android.protobufRuntime}"
+}

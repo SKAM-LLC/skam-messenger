@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Sissetulev kõne</string>
+    <string name="call_encrypted">SKAM · läbivalt krüptitud</string>
+    <string name="call_decline_description">Keeldu kõnest</string>
+    <string name="call_decline">Keeldu</string>
+    <string name="call_accept_description">Vasta kõnele</string>
+    <string name="call_accept">Vasta</string>
+    <string name="call_channel_incoming">Sissetulevad kõned</string>
+    <string name="call_channel_background">Sissetulevad kõned taustal</string>
+    <string name="call_channel_description">Sissetulevad kõned SKAMis</string>
+    <string name="call_channel_sound">SKAMi sissetuleva kõne helin</string>
+    <string name="call_notification_title">SKAM · Sissetulev kõne</string>
+    <string name="call_notification_open">Avamiseks puudutage</string>
+    <string name="call_notification_return">Kõnesse naasmiseks puudutage</string>
+    <string name="call_channel">Kõned</string>
+    <string name="call_peer">Kontakt</string>
+    <string name="call_active_title">Kõne: %1$s</string>
+    <string name="msg_channel">Sõnumid</string>
+    <string name="msg_new">Uus sõnum</string>
+    <string name="msg_new_many">Uued sõnumid</string>
+    <string name="msg_new_from">%1$s: uus sõnum</string>
+    <string name="msg_new_many_from">%1$s: uued sõnumid</string>
+    <string name="msg_group">Sõnum grupis</string>
+    <string name="msg_from_new_peer">Uuelt kontaktilt</string>
+    <string name="msg_open_to_check">Sõnumite vaatamiseks avage SKAM</string>
+    <string name="share_photo">Jaga fotot</string>
+    <string name="biometric_enter_code">Sisesta kood</string>
+    <string name="wallet_open_title">Ava rahakott</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Füst</string>
+    <string name="chats_nade_flash_name">Villanógránát</string>
+    <string name="chats_nade_he_name">Repeszgránát</string>
+    <string name="chats_nade_smoke_hint">füstbe rejti az üzeneteket</string>
+    <string name="chats_nade_flash_hint">elvakít mindenkit, aki a beszélgetést nézi</string>
+    <string name="chats_nade_he_hint">felrobbant egy véletlenszerű üzenetet</string>
+    <string name="panel_nades">Gránátok</string>
+    <string name="nades_on">Gránátok ebben a csoportban</string>
+    <string name="nades_how_often">Milyen gyakran dobhat egy-egy</string>
+    <string name="nades_own">Saját idő…</string>
+    <string name="nades_own_value">Saját: %s</string>
+    <string name="nades_own_title">Egyszer minden</string>
+    <string name="nades_own_bad">5 másodperctől 24 óráig</string>
+    <string name="nades_h">ó</string>
+    <string name="nades_m">perc</string>
+    <string name="nades_s">mp</string>
+    <string name="nades_hour">%d ó</string>
+    <string name="nades_min">%d perc</string>
+    <string name="nades_sec">%d mp</string>
+    <string name="nades_who">Ki dobhat</string>
+    <string name="nades_who_note">A tulajdonos és az adminok mindig. A tagok: akiknek engedélyezi.</string>
+    <string name="nades_nobody">A tulajdonos és az adminok mindig. Más tag még nincs.</string>
+    <string name="nades_note">A gránátok a csoportbeszélgetésben a /smoke, /flash és /he parancsok. Amíg ki vannak kapcsolva, senki sem dobhatja őket.</string>
+    <string name="group_nade_allow">Gránátok engedélyezése</string>
+    <string name="group_nade_deny">Gránátok tiltása</string>
+    <string name="chats_nade_off">A gránátok ki vannak kapcsolva ebben a csoportban</string>
+    <string name="chats_nade_not_yours">Ebben a csoportban nem dobhat gránátot</string>
+    <string name="chats_nade_wait">Következő gránát: %s múlva</string>
+</resources>

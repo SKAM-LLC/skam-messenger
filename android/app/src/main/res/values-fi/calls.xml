@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Saapuva puhelu</string>
+    <string name="call_encrypted">SKAM · päästä päähän salattu</string>
+    <string name="call_decline_description">Hylkää puhelu</string>
+    <string name="call_decline">Hylkää</string>
+    <string name="call_accept_description">Vastaa puheluun</string>
+    <string name="call_accept">Vastaa</string>
+    <string name="call_channel_incoming">Saapuvat puhelut</string>
+    <string name="call_channel_background">Saapuvat puhelut taustalla</string>
+    <string name="call_channel_description">Saapuvat puhelut SKAMissa</string>
+    <string name="call_channel_sound">Saapuvan puhelun soittoääni SKAMissa</string>
+    <string name="call_notification_title">SKAM · Saapuva puhelu</string>
+    <string name="call_notification_open">Avaa napauttamalla</string>
+    <string name="call_notification_return">Palaa puheluun napauttamalla</string>
+    <string name="call_channel">Puhelut</string>
+    <string name="call_peer">Yhteystieto</string>
+    <string name="call_active_title">Puhelu: %1$s</string>
+    <string name="msg_channel">Viestit</string>
+    <string name="msg_new">Uusi viesti</string>
+    <string name="msg_new_many">Uusia viestejä</string>
+    <string name="msg_new_from">%1$s: uusi viesti</string>
+    <string name="msg_new_many_from">%1$s: uusia viestejä</string>
+    <string name="msg_group">Viesti ryhmässä</string>
+    <string name="msg_from_new_peer">Uudelta yhteystiedolta</string>
+    <string name="msg_open_to_check">Avaa SKAM tarkistaaksesi viestisi</string>
+    <string name="share_photo">Jaa kuva</string>
+    <string name="biometric_enter_code">Syötä koodi</string>
+    <string name="wallet_open_title">Avaa lompakko</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Innkommende anrop</string>
+    <string name="call_encrypted">SKAM · ende-til-ende-kryptert</string>
+    <string name="call_decline_description">Avvis anrop</string>
+    <string name="call_decline">Avvis</string>
+    <string name="call_accept_description">Besvar anrop</string>
+    <string name="call_accept">Svar</string>
+    <string name="call_channel_incoming">Innkommende anrop</string>
+    <string name="call_channel_background">Innkommende anrop i bakgrunnen</string>
+    <string name="call_channel_description">Innkommende anrop i SKAM</string>
+    <string name="call_channel_sound">Ringetone for innkommende anrop i SKAM</string>
+    <string name="call_notification_title">SKAM · Innkommende anrop</string>
+    <string name="call_notification_open">Trykk for å åpne</string>
+    <string name="call_notification_return">Trykk for å gå tilbake til samtalen</string>
+    <string name="call_channel">Anrop</string>
+    <string name="call_peer">Kontakt</string>
+    <string name="call_active_title">Samtale: %1$s</string>
+    <string name="msg_channel">Meldinger</string>
+    <string name="msg_new">Ny melding</string>
+    <string name="msg_new_many">Nye meldinger</string>
+    <string name="msg_new_from">%1$s: ny melding</string>
+    <string name="msg_new_many_from">%1$s: nye meldinger</string>
+    <string name="msg_group">Melding i en gruppe</string>
+    <string name="msg_from_new_peer">Fra en ny kontakt</string>
+    <string name="msg_open_to_check">Åpne SKAM for å lese meldingene dine</string>
+    <string name="share_photo">Del bilde</string>
+    <string name="biometric_enter_code">Skriv inn kode</string>
+    <string name="wallet_open_title">Åpne lommebok</string>
+</resources>

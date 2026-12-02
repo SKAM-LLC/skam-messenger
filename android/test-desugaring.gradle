@@ -1,0 +1,11 @@
+// AGP 8.11.1: AndroidJUnitRunner loads its j$ classes before the target APK's.
+// L8 must retain APIs referenced by BOTH APKs, including transitive app libraries.
+// Supply the target's dex inputs to the test-only L8 reachability scan; this does
+// not package the target's classes into the runner or change production L8 output.
+// This task API is internal to the pinned AGP: revalidate when upgrading AGP.
+tasks.configureEach { testL8 ->
+    if (testL8.name.startsWith('l8DexDesugarLib') && testL8.name.endsWith('AndroidTest')) {
+        def targetName = testL8.name.substring(0, testL8.name.length() - 'AndroidTest'.length())
+        testL8.dexFiles.from(tasks.named(targetName).map { targetL8 -> targetL8.dexFiles })
+    }
+}

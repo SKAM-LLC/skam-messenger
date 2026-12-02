@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM šifruje vaše chaty přímo v telefonu. Žádná registrace: stačí jméno.</string>
+    <string name="entry2_create">Vytvořit účet</string>
+    <string name="entry2_have">Už mám účet</string>
+    <string name="entry2_name_title">Jak se jmenujete?</string>
+    <string name="entry2_name_hint">Jméno</string>
+    <string name="entry2_agree">Souhlasím s dokumenty %1$s a %2$s</string>
+    <string name="entry2_terms_link">Podmínky použití</string>
+    <string name="entry2_privacy_link">Zásady ochrany osobních údajů</string>
+    <string name="entry2_name_empty">Zadejte jméno</string>
+    <string name="entry2_agree_needed">Nejprve přijměte podmínky</string>
+    <string name="entry2_lock_title">Zapněte zámek obrazovky</string>
+    <string name="entry2_lock_text">Jinak SKAM otevře a vaše chaty přečte kdokoli, kdo vezme telefon do ruky.</string>
+    <string name="entry2_lock_settings">Otevřít nastavení</string>
+    <string name="entry2_lock_skip">Pokračovat bez zámku</string>
+    <string name="entry2_ret_title">Přihlášení k účtu</string>
+    <string name="entry2_ret_sub">Jak ho dostaneme do tohoto telefonu?</string>
+    <string name="entry2_ret_words">Pomocí obnovovací fráze</string>
+    <string name="entry2_ret_words_sub">12 nebo 24 slov, která jste si zapsali</string>
+    <string name="entry2_ret_link">Z jiného telefonu</string>
+    <string name="entry2_ret_link_sub">Pokud je na starém otevřený SKAM, pomocí jeho QR kódu</string>
+    <string name="entry2_ret_note">Nemáte frázi ani starý telefon? Pak se účet vrátit nedá: klíče k němu nemáme ani my.</string>
+    <string name="entry2_ret_new">Vytvořit nový účet</string>
+    <string name="entry2_make_new_s">Klíče zůstanou v tomto telefonu.</string>
+    <string name="entry2_make_words_s">Klíče se odvodí z fráze přímo v telefonu.</string>
+    <string name="entry2_make_link_t">Přenos účtu…</string>
+    <string name="entry2_make_link_s">Klíče putují z telefonu do telefonu zašifrované.</string>
+    <string name="entry2_skip">Přeskočit</string>
+    <string name="entry2_next">Další</string>
+    <string name="entry2_write">Zapsat frázi</string>
+    <string name="entry2_tut1_t">Soukromě</string>
+    <string name="entry2_tut1_x">Zprávy, hovory a soubory se šifrují ve vašem telefonu. Přečte je jen ten, s kým si píšete. Ani my ne.</string>
+    <string name="entry2_tut_server">server vidí</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Sejdeme se v 8?</item>
+        <item>Kód ke dveřím je 4127</item>
+        <item>Jsem tam za 10 minut</item>
+    </string-array>
+    <string name="entry2_tut2_t">Offline</string>
+    <string name="entry2_tut2_x">Bez internetu? Zprávy jdou přes Wi-Fi a Bluetooth, stejně zašifrované.</string>
+    <string name="entry2_tut2_hint">Zapněte to předem v profilu kontaktu.</string>
+    <string name="entry2_tut3_t">Jen vaše</string>
+    <string name="entry2_tut3_x">Klíče účtu jsou uložené jen v tomto telefonu. Účet se přenáší pomocí QR kódu ze starého telefonu; bez něj jen pomocí obnovovací fráze. Zapište si ji.</string>
+    <string name="entry2_phrase_t">Obnovovací fráze</string>
+    <string name="entry2_phrase_s">Slova v pořadí. Zapište si je na papír — je to fráze účtu i jeho peněženky.</string>
+    <string name="entry2_phrase_show">Zobrazit slova</string>
+    <string name="entry2_phrase_wrote">Zapsal(a) jsem si je</string>
+    <string name="entry2_check_t">Zkontrolujeme to</string>
+    <string name="entry2_check_s">Vyberte slova pod těmito čísly.</string>
+    <string name="entry2_check_wrong">Slovo č. %1$d je jiné. Zkontrolujte svůj zápis.</string>
+    <string name="entry2_check_done">Hotovo</string>
+    <string name="entry2_pin_t">Chraňte vstup</string>
+    <string name="entry2_pin_x">SKAM se teď otevírá bez kódu — chrání ho jen zámek obrazovky telefonu. S PIN kódem vaše chaty nikdo cizí neotevře a obnovovací fráze i peněženka se otevřou jen s ním.</string>
+    <string name="entry2_pin_hint">Můžete ho zapnout i později: Nastavení → Zabezpečení.</string>
+    <string name="entry2_pin_go">Nastavit PIN kód</string>
+    <string name="entry2_pin_finger">PIN kód a otisk prstu</string>
+    <string name="entry2_pin_later">Později</string>
+    <string name="entry2_done_new">Vítejte!</string>
+    <string name="entry2_done_back">Vítejte zpět!</string>
+    <string name="entry2_done_open">Otevřít chaty</string>
+    <string name="entry2_words_s">Zadejte slova fráze v pořadí: 12 pro novější účty, 24 pro dříve vytvořené. Kontrolují se v tomto telefonu a nikam se neposílají.</string>
+    <string name="entry2_words_go">Přihlásit se</string>
+    <string name="entry2_words_count">Zadáno %1$d z %2$d</string>
+    <string name="entry2_words_need">Je potřeba %1$d slov, zatím je %2$d.</string>
+    <string name="entry2_words_unknown">Slovo č. %1$d není v seznamu slov fráze. Zkontrolujte pravopis.</string>
+    <string name="entry2_words_checksum">Fráze nesedí: zkontrolujte slova a jejich pořadí.</string>
+    <string name="entry2_link_ttl">Kód platí 5 minut</string>
+    <string name="entry2_words_12">12 slov</string>
+    <string name="entry2_words_24">24 slov</string>
+    <string name="entry2_phrase_s24">24 slov v pořadí. Zapište si je na papír.</string>
+    <string name="entry2_words_checksum12">Slova nesedí: zkontrolujte každé z nich i jejich pořadí. Pokud má vaše fráze 24 slov, zvolte «24 slov».</string>
+</resources>

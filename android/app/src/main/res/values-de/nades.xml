@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Rauch</string>
+    <string name="chats_nade_flash_name">Blendgranate</string>
+    <string name="chats_nade_he_name">Sprenggranate</string>
+    <string name="chats_nade_smoke_hint">verbirgt die Nachrichten im Rauch</string>
+    <string name="chats_nade_flash_hint">blendet alle, die den Chat ansehen</string>
+    <string name="chats_nade_he_hint">sprengt eine zufällige Nachricht</string>
+    <string name="panel_nades">Granaten</string>
+    <string name="nades_on">Granaten in dieser Gruppe</string>
+    <string name="nades_how_often">Wie oft jeder werfen darf</string>
+    <string name="nades_own">Eigene Zeit…</string>
+    <string name="nades_own_value">Eigene: %s</string>
+    <string name="nades_own_title">Einmal alle</string>
+    <string name="nades_own_bad">Von 5 Sekunden bis 24 Stunden</string>
+    <string name="nades_h">Std.</string>
+    <string name="nades_m">Min.</string>
+    <string name="nades_s">Sek.</string>
+    <string name="nades_hour">%d Std.</string>
+    <string name="nades_min">%d Min.</string>
+    <string name="nades_sec">%d Sek.</string>
+    <string name="nades_who">Wer werfen darf</string>
+    <string name="nades_who_note">Der Eigentümer und die Admins immer. Mitglieder: die, die Sie erlauben.</string>
+    <string name="nades_nobody">Der Eigentümer und die Admins immer. Es gibt noch keine anderen Mitglieder.</string>
+    <string name="nades_note">Granaten sind die Befehle /smoke, /flash und /he im Gruppenchat. Solange sie aus sind, kann sie niemand werfen.</string>
+    <string name="group_nade_allow">Granaten erlauben</string>
+    <string name="group_nade_deny">Granaten stoppen</string>
+    <string name="chats_nade_off">Granaten sind in dieser Gruppe aus</string>
+    <string name="chats_nade_not_yours">Sie dürfen in dieser Gruppe keine Granaten werfen</string>
+    <string name="chats_nade_wait">Nächste Granate in %s</string>
+</resources>

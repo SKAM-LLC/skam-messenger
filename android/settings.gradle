@@ -1,0 +1,2 @@
+// The app alone - no Capacitor, no Cordova plugins, no page.
+include ':app'

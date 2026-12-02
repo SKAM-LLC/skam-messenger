@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM krypterar dina chattar direkt på telefonen. Det finns ingen registrering: du behöver bara ett namn.</string>
+    <string name="entry2_create">Skapa konto</string>
+    <string name="entry2_have">Jag har redan ett konto</string>
+    <string name="entry2_name_title">Vad heter du?</string>
+    <string name="entry2_name_hint">Namn</string>
+    <string name="entry2_agree">Jag godkänner %1$s och %2$s</string>
+    <string name="entry2_terms_link">användarvillkoren</string>
+    <string name="entry2_privacy_link">integritetspolicyn</string>
+    <string name="entry2_name_empty">Ange ett namn</string>
+    <string name="entry2_agree_needed">Godkänn villkoren först</string>
+    <string name="entry2_lock_title">Slå på skärmlåset</string>
+    <string name="entry2_lock_text">Annars kan vem som helst som tar telefonen öppna SKAM och läsa dina chattar.</string>
+    <string name="entry2_lock_settings">Öppna inställningar</string>
+    <string name="entry2_lock_skip">Fortsätt utan lås</string>
+    <string name="entry2_ret_title">Logga in på ditt konto</string>
+    <string name="entry2_ret_sub">Hur ska vi hämta det till den här telefonen?</string>
+    <string name="entry2_ret_words">Med återställningsfrasen</string>
+    <string name="entry2_ret_words_sub">De 12 eller 24 orden som du skrev ner</string>
+    <string name="entry2_ret_link">Från en annan telefon</string>
+    <string name="entry2_ret_link_sub">Om SKAM är öppet på den gamla, med dess QR-kod</string>
+    <string name="entry2_ret_note">Ingen fras och ingen gammal telefon? Då går kontot inte att få tillbaka: inte ens vi har dess nycklar.</string>
+    <string name="entry2_ret_new">Skapa ett nytt konto</string>
+    <string name="entry2_make_new_s">Nycklarna stannar på den här telefonen.</string>
+    <string name="entry2_make_words_s">Nycklarna räknas fram ur frasen direkt på telefonen.</string>
+    <string name="entry2_make_link_t">Flyttar kontot…</string>
+    <string name="entry2_make_link_s">Nycklarna går från telefon till telefon krypterade.</string>
+    <string name="entry2_skip">Hoppa över</string>
+    <string name="entry2_next">Nästa</string>
+    <string name="entry2_write">Skriv ner frasen</string>
+    <string name="entry2_tut1_t">Privat</string>
+    <string name="entry2_tut1_x">Meddelanden, samtal och filer krypteras på din telefon. Bara den du pratar med kan läsa dem. Inte ens vi kan det.</string>
+    <string name="entry2_tut_server">servern ser</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Ses vi kl. 8?</item>
+        <item>Dörrkoden är 4127</item>
+        <item>Är där om 10 minuter</item>
+    </string-array>
+    <string name="entry2_tut2_t">Offline</string>
+    <string name="entry2_tut2_x">Inget internet? Meddelandena går via Wi-Fi och Bluetooth, lika krypterade.</string>
+    <string name="entry2_tut2_hint">Slå på det i förväg i kontaktens profil.</string>
+    <string name="entry2_tut3_t">Bara ditt</string>
+    <string name="entry2_tut3_x">Kontots nycklar förvaras bara på den här telefonen. Kontot flyttas med en QR-kod från den gamla telefonen; utan den bara med återställningsfrasen. Skriv ner den.</string>
+    <string name="entry2_phrase_t">Återställningsfras</string>
+    <string name="entry2_phrase_s">Orden i ordning. Skriv ner dem på papper – de är frasen för både kontot och dess plånbok.</string>
+    <string name="entry2_phrase_show">Visa orden</string>
+    <string name="entry2_phrase_wrote">Jag har skrivit ner dem</string>
+    <string name="entry2_check_t">Vi kontrollerar</string>
+    <string name="entry2_check_s">Välj orden under de här numren.</string>
+    <string name="entry2_check_wrong">Ord nr %1$d är ett annat. Kontrollera din anteckning.</string>
+    <string name="entry2_check_done">Klart</string>
+    <string name="entry2_pin_t">Skydda inloggningen</string>
+    <string name="entry2_pin_x">SKAM öppnas nu utan kod – bara telefonens skärmlås skyddar den. Med en PIN-kod kan ingen annan öppna dina chattar, och återställningsfrasen och plånboken öppnas bara med den.</string>
+    <string name="entry2_pin_hint">Du kan också slå på det senare: Inställningar → Säkerhet.</string>
+    <string name="entry2_pin_go">Ange en PIN-kod</string>
+    <string name="entry2_pin_finger">PIN-kod och fingeravtryck</string>
+    <string name="entry2_pin_later">Senare</string>
+    <string name="entry2_done_new">Välkommen!</string>
+    <string name="entry2_done_back">Välkommen tillbaka!</string>
+    <string name="entry2_done_open">Öppna chattar</string>
+    <string name="entry2_words_s">Ange frasens ord i ordning: 12 för nyare konton, 24 för de som skapades tidigare. De kontrolleras på den här telefonen och skickas ingenstans.</string>
+    <string name="entry2_words_go">Logga in</string>
+    <string name="entry2_words_count">Angivet %1$d av %2$d</string>
+    <string name="entry2_words_need">%1$d ord behövs, nu är det %2$d.</string>
+    <string name="entry2_words_unknown">Ord nr %1$d finns inte i frasens ordlista. Kontrollera stavningen.</string>
+    <string name="entry2_words_checksum">Frasen stämmer inte: kontrollera orden och deras ordning.</string>
+    <string name="entry2_link_ttl">Koden gäller i 5 minuter</string>
+    <string name="entry2_words_12">12 ord</string>
+    <string name="entry2_words_24">24 ord</string>
+    <string name="entry2_phrase_s24">24 ord i ordning. Skriv ner dem på papper.</string>
+    <string name="entry2_words_checksum12">Orden stämmer inte: kontrollera vart och ett och deras ordning. Om din fras har 24 ord, välj «24 ord».</string>
+</resources>

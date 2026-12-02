@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM vă criptează chaturile chiar pe telefon. Nu există înregistrare: este de ajuns un nume.</string>
+    <string name="entry2_create">Creați un cont</string>
+    <string name="entry2_have">Am deja un cont</string>
+    <string name="entry2_name_title">Cum vă numiți?</string>
+    <string name="entry2_name_hint">Nume</string>
+    <string name="entry2_agree">Sunt de acord cu %1$s și cu %2$s</string>
+    <string name="entry2_terms_link">Termenii de utilizare</string>
+    <string name="entry2_privacy_link">Politica de confidențialitate</string>
+    <string name="entry2_name_empty">Introduceți un nume</string>
+    <string name="entry2_agree_needed">Acceptați mai întâi termenii</string>
+    <string name="entry2_lock_title">Activați blocarea ecranului</string>
+    <string name="entry2_lock_text">Altfel, oricine ia telefonul deschide SKAM și vă citește chaturile.</string>
+    <string name="entry2_lock_settings">Deschideți setările</string>
+    <string name="entry2_lock_skip">Continuați fără blocare</string>
+    <string name="entry2_ret_title">Conectați-vă la cont</string>
+    <string name="entry2_ret_sub">Cum să-l aducem pe acest telefon?</string>
+    <string name="entry2_ret_words">Cu fraza de recuperare</string>
+    <string name="entry2_ret_words_sub">Cele 12 sau 24 de cuvinte notate de dumneavoastră</string>
+    <string name="entry2_ret_link">De pe alt telefon</string>
+    <string name="entry2_ret_link_sub">Dacă SKAM este deschis pe cel vechi, prin codul lui QR</string>
+    <string name="entry2_ret_note">Nici frază, nici telefon vechi? Atunci contul nu poate reveni: nici noi nu avem cheile lui.</string>
+    <string name="entry2_ret_new">Creați un cont nou</string>
+    <string name="entry2_make_new_s">Cheile rămân pe acest telefon.</string>
+    <string name="entry2_make_words_s">Cheile se calculează din frază chiar pe telefon.</string>
+    <string name="entry2_make_link_t">Se mută contul…</string>
+    <string name="entry2_make_link_s">Cheile trec de la telefon la telefon criptate.</string>
+    <string name="entry2_skip">Săriți peste</string>
+    <string name="entry2_next">Înainte</string>
+    <string name="entry2_write">Notați fraza</string>
+    <string name="entry2_tut1_t">Privat</string>
+    <string name="entry2_tut1_x">Mesajele, apelurile și fișierele sunt criptate pe telefonul dumneavoastră. Doar persoana cu care vorbiți le poate citi. Nici noi nu putem.</string>
+    <string name="entry2_tut_server">serverul vede</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Ne vedem la 8?</item>
+        <item>Codul ușii este 4127</item>
+        <item>Ajung în 10 minute</item>
+    </string-array>
+    <string name="entry2_tut2_t">Offline</string>
+    <string name="entry2_tut2_x">Fără internet? Mesajele merg prin Wi-Fi și Bluetooth, la fel de criptate.</string>
+    <string name="entry2_tut2_hint">Activați din timp în profilul contactului.</string>
+    <string name="entry2_tut3_t">Numai al dumneavoastră</string>
+    <string name="entry2_tut3_x">Cheile contului se păstrează doar pe acest telefon. Contul se mută printr-un cod QR de pe telefonul vechi; fără el, doar cu fraza de recuperare. Notați-o.</string>
+    <string name="entry2_phrase_t">Fraza de recuperare</string>
+    <string name="entry2_phrase_s">Cuvintele în ordine. Notați-le pe hârtie — sunt fraza atât a contului, cât și a portofelului său.</string>
+    <string name="entry2_phrase_show">Afișați cuvintele</string>
+    <string name="entry2_phrase_wrote">Le-am notat</string>
+    <string name="entry2_check_t">Să verificăm</string>
+    <string name="entry2_check_s">Alegeți cuvintele de la aceste numere.</string>
+    <string name="entry2_check_wrong">Cuvântul nr. %1$d este diferit. Verificați notițele.</string>
+    <string name="entry2_check_done">Gata</string>
+    <string name="entry2_pin_t">Protejați accesul</string>
+    <string name="entry2_pin_x">SKAM se deschide acum fără cod: îl păzește doar blocarea ecranului telefonului. Cu un cod PIN nimeni altcineva nu vă deschide chaturile, iar fraza de recuperare și portofelul se deschid doar cu el.</string>
+    <string name="entry2_pin_hint">Îl puteți activa și mai târziu: Setări → Securitate.</string>
+    <string name="entry2_pin_go">Setați un cod PIN</string>
+    <string name="entry2_pin_finger">Cod PIN și amprentă</string>
+    <string name="entry2_pin_later">Mai târziu</string>
+    <string name="entry2_done_new">Bun venit!</string>
+    <string name="entry2_done_back">Bine ați revenit!</string>
+    <string name="entry2_done_open">Deschideți chaturile</string>
+    <string name="entry2_words_s">Introduceți cuvintele frazei în ordine: 12 pentru conturile mai noi, 24 pentru cele create mai demult. Sunt verificate pe acest telefon și nu sunt trimise nicăieri.</string>
+    <string name="entry2_words_go">Conectare</string>
+    <string name="entry2_words_count">Introduse %1$d din %2$d</string>
+    <string name="entry2_words_need">Sunt necesare %1$d cuvinte, acum sunt %2$d.</string>
+    <string name="entry2_words_unknown">Cuvântul nr. %1$d nu se află în lista de cuvinte a frazei. Verificați ortografia.</string>
+    <string name="entry2_words_checksum">Fraza nu se potrivește: verificați cuvintele și ordinea lor.</string>
+    <string name="entry2_link_ttl">Codul este valabil 5 minute</string>
+    <string name="entry2_words_12">12 cuvinte</string>
+    <string name="entry2_words_24">24 de cuvinte</string>
+    <string name="entry2_phrase_s24">24 de cuvinte în ordine. Notați-le pe hârtie.</string>
+    <string name="entry2_words_checksum12">Cuvintele nu se potrivesc: verificați fiecare cuvânt și ordinea lor. Dacă fraza are 24 de cuvinte, alegeți „24 de cuvinte”.</string>
+</resources>

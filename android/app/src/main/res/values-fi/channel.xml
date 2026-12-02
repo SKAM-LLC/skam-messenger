@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="channel_members">
+        <item quantity="one">%1$s jäsen</item>
+        <item quantity="other">%1$s jäsentä</item>
+    </plurals>
+    <string name="channel_join">Liity</string>
+    <string name="channel_notify_on">Ota ilmoitukset käyttöön</string>
+    <string name="channel_notify_off">Poista ilmoitukset käytöstä</string>
+    <string name="channel_leave">Poistu kanavalta</string>
+    <string name="channel_leave_title">Poistutaanko kanavalta?</string>
+    <string name="channel_leave_text">Se poistuu keskusteluistasi. Palataksesi etsi keskusteluista SKAM.</string>
+    <string name="channel_failed">Ei onnistunut. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="channel_replay">Toista animaatio uudelleen</string>
+    <string name="channel_menu">Kanavan valikko</string>
+    <string name="channel_news_notices">SKAMin uutiset</string>
+</resources>

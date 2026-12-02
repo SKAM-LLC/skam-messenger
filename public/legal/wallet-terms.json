@@ -1,0 +1,59 @@
+{
+  "version": "2026-12-02.1",
+  "wallet": {
+    "ru": {
+      "title": "Условия использования кошелька",
+      "points": [
+        "Вы управляете кошельком сами. SKAM не хранит вашу резервную фразу и не может восстановить её вместо вас.",
+        "Сохраните резервную фразу. У аккаунтов, созданных с 22 ноября 2026 года, она одна на аккаунт и кошелёк (12 слов); у более старых у кошелька своя фраза. Потеря телефона без копии может привести к потере доступа.",
+        "Никому не сообщайте резервную фразу: она даёт доступ ко всем средствам кошелька.",
+        "Проверяйте сумму, сеть и адрес получателя. Подтверждённый перевод нельзя отменить. В течение минуты после ввода PIN кошелёк не спрашивает его снова; замок вверху сразу блокирует кошелёк.",
+        "Комиссию берёт сеть, SKAM своей комиссии не берёт. Её размер показывается перед отправкой; курс криптовалют может меняться.",
+        "Адреса и переводы видны в блокчейне. Для балансов и курсов приложение само обращается к внешним узлам и сервисам; наш сервер этих данных не получает.",
+        "При создании кошелька включаются подарки в USDT в сети TRON: адрес для них уходит в зашифрованном виде вашим контактам. Отключить можно в настройках кошелька.",
+        "Кошелёк не является вкладом и не обещает доход. Используйте его только для законных операций."
+      ]
+    },
+    "en": {
+      "title": "Wallet terms of use",
+      "points": [
+        "You control your wallet. SKAM does not hold your recovery phrase and cannot recover it for you.",
+        "Back up your recovery phrase. Accounts created since November 22, 2026 have one phrase for the account and the wallet (12 words); older accounts have a separate wallet phrase. Losing your phone without a backup may mean losing access.",
+        "Never share your recovery phrase. It provides access to all funds in the wallet.",
+        "Check the amount, network and destination address. Confirmed transfers cannot be reversed. Within a minute of your PIN the wallet does not ask for it again; the padlock at the top locks the wallet at once.",
+        "The network charges a fee, shown before you send; SKAM charges none of its own. Cryptocurrency prices can change.",
+        "Addresses and transfers are public on the blockchain. The app itself asks external nodes and services for balances and prices; our server does not receive this data.",
+        "Creating a wallet turns on gifts in USDT on TRON: their receiving address goes, encrypted, to your contacts. You can turn this off in the wallet settings.",
+        "The wallet is not a deposit account and offers no returns. Use it only for lawful transactions."
+      ]
+    }
+  },
+  "pot": {
+    "ru": {
+      "title": "Условия использования кассы",
+      "points": [
+        "Это тестовая касса в сети Nile. Тестовые монеты бесплатны и не имеют денежной стоимости.",
+        "Перед созданием вы выбираете участников и сколько из них должны подтвердить перевод. Этот состав и порог нельзя изменить в приложении после запуска.",
+        "Каждый участник управляет своим ключом. Общей резервной фразы нет; нужное число участников вместе может перевести весь остаток.",
+        "Сохраните личную фразу кошелька и резервную копию кассы. В копии нет ключей: без фразы кошелька она не даёт доступа. Если доступ останется у меньшего числа участников, чем нужно для перевода, восстановить средства не получится.",
+        "Выход из чата и удаление аккаунта не отменяют права в кассе. Ваш отказ не мешает переводу, если согласилось нужное число других участников.",
+        "Создание приглашения бесплатно. Запуск и переводы требуют тестовых TRX на комиссию; сумма показывается до подтверждения.",
+        "Пополняйте кассу только после статуса «Касса готова». Проверяйте адрес и сумму: подтверждённые переводы нельзя отменить.",
+        "Обсуждение остаётся в зашифрованном чате. Адрес кассы, права участников и переводы видны в блокчейне. SKAM не управляет средствами за вас."
+      ]
+    },
+    "en": {
+      "title": "Shared pot terms of use",
+      "points": [
+        "This is a test pot on Nile. Test tokens are free and have no monetary value.",
+        "Before creation, choose the members and how many must approve each payment. This app cannot change that membership or threshold after activation.",
+        "Each member controls their own key. There is no shared recovery phrase; the required number of members can jointly spend the entire balance.",
+        "Keep your wallet recovery phrase and a pot backup. The backup holds no keys: without your wallet phrase it gives no access. If fewer members retain access than the payment threshold, the funds cannot be recovered.",
+        "Leaving the chat or deleting an account does not revoke pot rights. Your refusal cannot stop a payment approved by enough other members.",
+        "Creating an invitation is free. Activation and transfers require test TRX for fees; the amount is shown before confirmation.",
+        "Only deposit after the pot shows “Pot ready”. Check the address and amount: confirmed transfers cannot be reversed.",
+        "Discussions stay in the encrypted chat. The pot address, member permissions and transfers are public on the blockchain. SKAM does not control the funds for you."
+      ]
+    }
+  }
+}

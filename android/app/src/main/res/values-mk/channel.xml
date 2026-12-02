@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="channel_members">
+        <item quantity="one">%1$s член</item>
+        <item quantity="other">%1$s члена</item>
+    </plurals>
+    <string name="channel_join">Приклучете се</string>
+    <string name="channel_notify_on">Вклучи известувања</string>
+    <string name="channel_notify_off">Исклучи известувања</string>
+    <string name="channel_leave">Напушти го каналот</string>
+    <string name="channel_leave_title">Да го напуштите ли каналот?</string>
+    <string name="channel_leave_text">Каналот ќе исчезне од разговорите. Можете да се вратите преку пребарување: внесете SKAM.</string>
+    <string name="channel_failed">Не успеа. Проверете ја врската и обидете се повторно.</string>
+    <string name="channel_replay">Повтори ја анимацијата</string>
+    <string name="channel_menu">Мени на каналот</string>
+    <string name="channel_news_notices">Вести од SKAM</string>
+</resources>

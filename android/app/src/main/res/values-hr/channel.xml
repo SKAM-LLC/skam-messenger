@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="channel_members"><item quantity="one">%1$s član</item><item quantity="few">%1$s člana</item><item quantity="other">%1$s članova</item></plurals>
+    <string name="channel_join">Pridruži se</string>
+    <string name="channel_notify_on">Uključi obavijesti</string>
+    <string name="channel_notify_off">Isključi obavijesti</string>
+    <string name="channel_leave">Napusti kanal</string>
+    <string name="channel_leave_title">Napustiti kanal?</string>
+    <string name="channel_leave_text">Nestaje s popisa vaših razgovora. Za povratak potražite SKAM među razgovorima.</string>
+    <string name="channel_failed">Nije uspjelo. Provjerite vezu i pokušajte ponovno.</string>
+    <string name="channel_replay">Ponovi animaciju</string>
+    <string name="channel_menu">Izbornik kanala</string>
+    <string name="channel_news_notices">Novosti SKAM-a</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chats_nade_smoke_name">Дым</string>
+    <string name="chats_nade_flash_name">Флешка</string>
+    <string name="chats_nade_he_name">Граната</string>
+    <string name="chats_nade_smoke_hint">закрывает сообщения дымом</string>
+    <string name="chats_nade_flash_hint">слепит всех, кто смотрит чат</string>
+    <string name="chats_nade_he_hint">рвёт случайное сообщение</string>
+    <string name="panel_nades">Гранаты</string>
+    <string name="nades_on">Гранаты в группе</string>
+    <string name="nades_how_often">Как часто каждый может кидать</string>
+    <string name="nades_own">Своё время…</string>
+    <string name="nades_own_value">Своё время: %s</string>
+    <string name="nades_own_title">Раз в</string>
+    <string name="nades_own_bad">От 5 секунд до 24 часов</string>
+    <string name="nades_h">ч</string>
+    <string name="nades_m">мин</string>
+    <string name="nades_s">с</string>
+    <string name="nades_hour">%d ч</string>
+    <string name="nades_min">%d мин</string>
+    <string name="nades_sec">%d с</string>
+    <string name="nades_who">Кто может кидать</string>
+    <string name="nades_who_note">Создатель и админы — всегда. Участники — те, кому вы разрешите.</string>
+    <string name="nades_nobody">Создатель и админы — всегда. Других участников пока нет.</string>
+    <string name="nades_note">Гранаты — это команды /дым, /флеш и /граната в чате группы. Пока они выключены, кинуть их нельзя.</string>
+    <string name="group_nade_allow">Разрешить гранаты</string>
+    <string name="group_nade_deny">Запретить гранаты</string>
+    <string name="chats_nade_off">В этой группе гранаты выключены</string>
+    <string name="chats_nade_not_yours">Вам не разрешили кидать гранаты в этой группе</string>
+    <string name="chats_nade_wait">Следующая граната через %s</string>
+</resources>

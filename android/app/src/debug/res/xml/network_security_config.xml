@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug builds only (src/debug): plain-text traffic is allowed to the device's OWN loopback and to
+  nothing else. The instrumentation suites that drive the real server from the PC reach it through
+  `adb reverse` on 127.0.0.1 (scripts/run-dm-v2-device-e2e.mjs). Release builds have no such file,
+  so they keep the platform default: no cleartext anywhere.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="channel_members">
+        <item quantity="one">%1$s liige</item>
+        <item quantity="other">%1$s liiget</item>
+    </plurals>
+    <string name="channel_join">Liitu</string>
+    <string name="channel_notify_on">Lülita teavitused sisse</string>
+    <string name="channel_notify_off">Lülita teavitused välja</string>
+    <string name="channel_leave">Lahku kanalist</string>
+    <string name="channel_leave_title">Kas lahkuda kanalist?</string>
+    <string name="channel_leave_text">See kaob teie vestluste hulgast. Tagasi tulekuks otsige vestlustest SKAM.</string>
+    <string name="channel_failed">Ei õnnestunud. Kontrollige ühendust ja proovige uuesti.</string>
+    <string name="channel_replay">Esita animatsioon uuesti</string>
+    <string name="channel_menu">Kanali menüü</string>
+    <string name="channel_news_notices">SKAMi uudised</string>
+</resources>

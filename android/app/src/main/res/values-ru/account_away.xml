@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Удаление аккаунта на сайте. Код: %1$s. Если это не вы, ничего не делайте: без кода аккаунт не удалят.</string>
+    <string name="system_delete_ended">Этот код удаления больше не действует.</string>
+    <string name="system_preview_delete">Код для удаления аккаунта</string>
+    <string name="sec_away">Удалить, если меня нет</string>
+    <string name="sec_away_1">1 месяц</string>
+    <string name="sec_away_3">3 месяца</string>
+    <string name="sec_away_6">6 месяцев</string>
+</resources>

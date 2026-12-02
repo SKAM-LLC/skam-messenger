@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM xifra els vostres xats directament al telèfon. No cal registrar-se: només un nom.</string>
+    <string name="entry2_create">Crea un compte</string>
+    <string name="entry2_have">Ja tinc un compte</string>
+    <string name="entry2_name_title">Com us dieu?</string>
+    <string name="entry2_name_hint">Nom</string>
+    <string name="entry2_agree">Accepto %1$s i %2$s</string>
+    <string name="entry2_terms_link">les Condicions d’ús</string>
+    <string name="entry2_privacy_link">la Política de privadesa</string>
+    <string name="entry2_name_empty">Introduïu un nom</string>
+    <string name="entry2_agree_needed">Accepteu primer les condicions</string>
+    <string name="entry2_lock_title">Activeu el bloqueig de pantalla</string>
+    <string name="entry2_lock_text">Si no, qui agafi el telèfon obrirà SKAM i llegirà els vostres xats.</string>
+    <string name="entry2_lock_settings">Obre la configuració</string>
+    <string name="entry2_lock_skip">Continua sense bloqueig</string>
+    <string name="entry2_ret_title">Inicieu la sessió al vostre compte</string>
+    <string name="entry2_ret_sub">Com el portem a aquest telèfon?</string>
+    <string name="entry2_ret_words">Amb la frase de recuperació</string>
+    <string name="entry2_ret_words_sub">Les 12 o 24 paraules que vau anotar</string>
+    <string name="entry2_ret_link">Des d’un altre telèfon</string>
+    <string name="entry2_ret_link_sub">Si SKAM és obert al telèfon antic, amb el seu codi QR</string>
+    <string name="entry2_ret_note">Sense frase ni telèfon antic? Aleshores el compte no es pot recuperar: ni nosaltres no en tenim les claus.</string>
+    <string name="entry2_ret_new">Crea un compte nou</string>
+    <string name="entry2_make_new_s">Les claus es queden en aquest telèfon.</string>
+    <string name="entry2_make_words_s">Les claus es calculen a partir de la frase directament al telèfon.</string>
+    <string name="entry2_make_link_t">S’està movent el compte…</string>
+    <string name="entry2_make_link_s">Les claus van de telèfon a telèfon xifrades.</string>
+    <string name="entry2_skip">Omet</string>
+    <string name="entry2_next">Següent</string>
+    <string name="entry2_write">Anoteu la frase</string>
+    <string name="entry2_tut1_t">Privat</string>
+    <string name="entry2_tut1_x">Els missatges, les trucades i els fitxers es xifren al vostre telèfon. Només els pot llegir la persona amb qui parleu. Ni nosaltres.</string>
+    <string name="entry2_tut_server">el servidor veu</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Ens veiem a les 8?</item>
+        <item>El codi de la porta és 4127</item>
+        <item>Arribo en 10 minuts</item>
+    </string-array>
+    <string name="entry2_tut2_t">Sense connexió</string>
+    <string name="entry2_tut2_x">Sense internet? Els missatges van per Wi-Fi i Bluetooth, igual de xifrats.</string>
+    <string name="entry2_tut2_hint">Activeu-ho abans al perfil del contacte.</string>
+    <string name="entry2_tut3_t">Només vostre</string>
+    <string name="entry2_tut3_x">Les claus del compte només es guarden en aquest telèfon. El compte es trasllada amb un codi QR des del telèfon antic; sense aquest, només amb la frase de recuperació. Anoteu-la.</string>
+    <string name="entry2_phrase_t">Frase de recuperació</string>
+    <string name="entry2_phrase_s">Les paraules, en ordre. Anoteu-les en un paper: és la frase del compte i també de la seva cartera.</string>
+    <string name="entry2_phrase_show">Mostra les paraules</string>
+    <string name="entry2_phrase_wrote">Les he anotat</string>
+    <string name="entry2_check_t">Ho comprovem</string>
+    <string name="entry2_check_s">Trieu les paraules d’aquests números.</string>
+    <string name="entry2_check_wrong">La paraula n.º %1$d és diferent. Reviseu la nota.</string>
+    <string name="entry2_check_done">Fet</string>
+    <string name="entry2_pin_t">Protegiu l’accés</string>
+    <string name="entry2_pin_x">SKAM ara s’obre sense codi: només el protegeix el bloqueig de pantalla del telèfon. Amb un PIN ningú més no obre els vostres xats, i la frase de recuperació i la cartera només s’obren amb ell.</string>
+    <string name="entry2_pin_hint">També ho podeu activar més tard: Configuració → Seguretat.</string>
+    <string name="entry2_pin_go">Defineix un PIN</string>
+    <string name="entry2_pin_finger">PIN i empremta</string>
+    <string name="entry2_pin_later">Més tard</string>
+    <string name="entry2_done_new">Us donem la benvinguda!</string>
+    <string name="entry2_done_back">Benvingut de nou!</string>
+    <string name="entry2_done_open">Obre els xats</string>
+    <string name="entry2_words_s">Introduïu les paraules de la frase en ordre: 12 per als comptes més nous, 24 per als creats abans. Es comproven en aquest telèfon i no s’envien enlloc.</string>
+    <string name="entry2_words_go">Inicia la sessió</string>
+    <string name="entry2_words_count">Introduïdes %1$d de %2$d</string>
+    <string name="entry2_words_need">Calen %1$d paraules, ara n’hi ha %2$d.</string>
+    <string name="entry2_words_unknown">La paraula n.º %1$d no és a la llista de paraules de la frase. Reviseu l’ortografia.</string>
+    <string name="entry2_words_checksum">La frase no quadra: reviseu les paraules i el seu ordre.</string>
+    <string name="entry2_link_ttl">El codi és vàlid durant 5 minuts</string>
+    <string name="entry2_words_12">12 paraules</string>
+    <string name="entry2_words_24">24 paraules</string>
+    <string name="entry2_phrase_s24">24 paraules en ordre. Anoteu-les en un paper.</string>
+    <string name="entry2_words_checksum12">Les paraules no coincideixen: reviseu cada paraula i l’ordre. Si la frase té 24 paraules, trieu «24 paraules».</string>
+</resources>

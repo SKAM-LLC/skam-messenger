@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Konto kustutamine veebisaidil. Kood: %1$s. Kui see polnud teie, ärge tehke midagi: ilma koodita kontot ei kustutata.</string>
+    <string name="system_delete_ended">See kustutuskood enam ei kehti.</string>
+    <string name="system_preview_delete">Konto kustutamise kood</string>
+    <string name="sec_away">Kustuta, kui mind pole</string>
+    <string name="sec_away_1">1 kuu</string>
+    <string name="sec_away_3">3 kuud</string>
+    <string name="sec_away_6">6 kuud</string>
+</resources>

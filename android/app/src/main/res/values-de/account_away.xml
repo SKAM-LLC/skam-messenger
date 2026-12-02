@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Löschen des Kontos auf der Website. Code: %1$s. Wenn du das nicht warst, tu nichts: Ohne den Code wird das Konto nicht gelöscht.</string>
+    <string name="system_delete_ended">Dieser Löschcode gilt nicht mehr.</string>
+    <string name="system_preview_delete">Code zum Löschen des Kontos</string>
+    <string name="sec_away">Löschen bei Abwesenheit</string>
+    <string name="sec_away_1">1 Monat</string>
+    <string name="sec_away_3">3 Monate</string>
+    <string name="sec_away_6">6 Monate</string>
+</resources>

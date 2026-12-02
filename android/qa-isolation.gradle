@@ -1,0 +1,50 @@
+// Explicit isolated QA mode; local loopback by default, remote HTTPS only when requested. A different Android UID isolates every account and wallet file.
+if (providers.gradleProperty('skamQa').orNull == 'true') {
+    if (gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') })
+        throw new GradleException('QA mode cannot build release artifacts')
+    // Aggregate tasks such as assemble/build can select release transitively.
+    gradle.taskGraph.whenReady { graph ->
+        if (graph.allTasks.any { it.name.toLowerCase().contains('release') })
+            throw new GradleException('QA mode cannot build release artifacts')
+    }
+    def isolatedTests = providers.gradleProperty('skamDeviceTests').orNull == 'true'
+    def qaLabel = isolatedTests ? 'SKAM Tests' : 'SKAM QA'
+    def remoteQa = providers.gradleProperty('skamQaRemote').orNull == 'true'
+    def noAuth = providers.gradleProperty('skamQaNoAuth').orNull == 'true'
+    // Local TLS (scripts/local-qa-server.mjs --tls): the native account entry accepts only wss://. This APK alone trusts the
+    // local server's own self-signed certificate, for 127.0.0.1 only (skamQaLocalCert: its server.crt).
+    def localTls = providers.gradleProperty('skamQaLocalTls').orNull == 'true'
+    def localCert = localTls ? file(providers.gradleProperty('skamQaLocalCert').orNull ?: 'missing') : null
+    if (localTls && (remoteQa || isolatedTests || noAuth)) throw new GradleException('Local TLS QA is the plain QA app only')
+    if (localTls && !localCert.isFile()) throw new GradleException('Local TLS QA needs -PskamQaLocalCert=<artifacts/local-qa-tls/certs/server.crt>')
+    // No page, so the QA build adds only its name, its network rules and its manifest (the page's config,
+    // push stub, CSP and Capacitor config went with the WebView); the server comes from BuildConfig.QA_SERVER_URL.
+    // The device tests' own app (securitytest) keeps the debug overlay's test-only activities that this generated manifest
+    // replaces (review 2026-11-28: NativeEntryAuditActivity and the wallet probes were gone since 2026-11-13, and every
+    // device test that opens them failed). Never in the QA app itself.
+    def testActivities = isolatedTests ? [
+        ['history.NativeEntryAuditActivity', 'native_entry_audit', ''],
+        ['wallet.NativeWalletIpcQualificationActivity', 'wallet_ipc_qualification', ' android:process=":wallet" android:launchMode="singleTask"'],
+    ].collect { name, affinity, extra -> "<activity android:name=\"com.skammessenger.${name}\" android:exported=\"false\"${extra} android:taskAffinity=\"com.skammessenger.securitytest.${affinity}\" android:excludeFromRecents=\"true\" android:theme=\"@style/AppTheme.NoActionBar\"/>" }.join('') : ''
+    def qaRoot = layout.buildDirectory.dir('generated/skam-qa').get().asFile
+    android.sourceSets.debug.res.srcDir new File(qaRoot, 'res')
+    android.sourceSets.debug.manifest.srcFile new File(qaRoot, 'AndroidManifest.xml')
+    def prepare = tasks.register('prepareSkamQa') {
+        inputs.property 'remoteQa', remoteQa
+        inputs.property 'noAuth', noAuth
+        inputs.property 'isolatedTests', isolatedTests
+        inputs.property 'testActivities', testActivities
+        inputs.property 'localTls', localTls
+        if (localCert != null) inputs.file localCert
+        inputs.file rootProject.file('qa-isolation.gradle')
+        outputs.dir qaRoot
+        doLast {
+            def write = { String name, String text -> def dest = new File(qaRoot,name); dest.parentFile.mkdirs(); dest.setText(text,'UTF-8') }
+            if (localTls) new File(qaRoot,'res/raw/qa_local_server.crt').with { parentFile.mkdirs(); bytes = localCert.bytes }
+            else new File(qaRoot,'res/raw/qa_local_server.crt').delete()
+            write('res/xml/qa_network.xml',localTls ? '<network-security-config><base-config cleartextTrafficPermitted="false"/><domain-config cleartextTrafficPermitted="false"><domain includeSubdomains="false">127.0.0.1</domain><trust-anchors><certificates src="@raw/qa_local_server"/></trust-anchors></domain-config></network-security-config>' : remoteQa ? '<network-security-config><base-config cleartextTrafficPermitted="false"/></network-security-config>' : '<network-security-config><base-config cleartextTrafficPermitted="false"/><domain-config cleartextTrafficPermitted="true"><domain includeSubdomains="false">127.0.0.1</domain></domain-config></network-security-config>')
+            write('AndroidManifest.xml',"""<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"><uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/><uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/><uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="32"/><uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/><uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE"/><uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/><uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation"/><uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/><uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/><uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/><application android:label="${qaLabel}" android:networkSecurityConfig="@xml/qa_network" tools:replace="android:label"><activity android:name="com.skammessenger.MainActivity" android:label="${qaLabel}" tools:replace="android:label"/>${testActivities}<service android:name="com.skammessenger.link.LinkService" android:exported="false" android:foregroundServiceType="connectedDevice"/><receiver android:name="com.skammessenger.link.LinkProbeReceiver" android:exported="true"><intent-filter><action android:name="skam.link.START"/><action android:name="skam.link.RAW"/><action android:name="skam.link.SEND"/><action android:name="skam.link.STATUS"/><action android:name="skam.link.STOP"/></intent-filter></receiver></application></manifest>""")
+        }
+    }
+    tasks.configureEach { if (name == 'preDebugBuild') dependsOn prepare }
+}

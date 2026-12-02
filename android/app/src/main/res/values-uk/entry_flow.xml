@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="entry2_agree">Я погоджуюся з %1$s та %2$s</string>
+    <string name="entry2_agree_needed">Спочатку прийміть умови</string>
+    <string name="entry2_check_done">Готово</string>
+    <string name="entry2_check_s">Виберіть слова під цими номерами.</string>
+    <string name="entry2_check_t">Перевіримо запис</string>
+    <string name="entry2_check_wrong">Слово №%1$d інше. Звірте із записом.</string>
+    <string name="entry2_create">Створити акаунт</string>
+    <string name="entry2_done_back">З поверненням!</string>
+    <string name="entry2_done_new">Ласкаво просимо!</string>
+    <string name="entry2_done_open">Відкрити чати</string>
+    <string name="entry2_have">У мене вже є акаунт</string>
+    <string name="entry2_lead">SKAM шифрує листування просто на телефоні. Реєстрації немає — потрібне лише імʼя.</string>
+    <string name="entry2_link_ttl">Код дійсний 5 хвилин</string>
+    <string name="entry2_lock_settings">Відкрити налаштування</string>
+    <string name="entry2_lock_skip">Продовжити без блокування</string>
+    <string name="entry2_lock_text">Інакше будь-хто, хто візьме телефон, відкриє SKAM і прочитає листування.</string>
+    <string name="entry2_lock_title">Увімкніть блокування екрана</string>
+    <string name="entry2_make_link_s">Ключі йдуть з телефона на телефон зашифрованими.</string>
+    <string name="entry2_make_link_t">Переносимо акаунт…</string>
+    <string name="entry2_make_new_s">Ключі залишаються на цьому телефоні.</string>
+    <string name="entry2_make_words_s">Ключі обчислюються з фрази просто на телефоні.</string>
+    <string name="entry2_name_empty">Введіть імʼя</string>
+    <string name="entry2_name_hint">Імʼя</string>
+    <string name="entry2_name_title">Як вас звати?</string>
+    <string name="entry2_next">Далі</string>
+    <string name="entry2_phrase_s">24 слова по порядку. Запишіть їх на папері.</string>
+    <string name="entry2_phrase_show">Показати слова</string>
+    <string name="entry2_phrase_t">Фраза відновлення</string>
+    <string name="entry2_phrase_wrote">Я записав(-ла)</string>
+    <string name="entry2_privacy_link">політикою конфіденційності</string>
+    <string name="entry2_ret_link">З іншого телефона</string>
+    <string name="entry2_ret_link_sub">Якщо SKAM відкрито на старому — за QR-кодом</string>
+    <string name="entry2_ret_new">Створити новий акаунт</string>
+    <string name="entry2_ret_note">Немає ні фрази, ні старого телефона? Тоді акаунт не повернути: його ключів немає навіть у нас.</string>
+    <string name="entry2_ret_sub">Як повернемо його на цей телефон?</string>
+    <string name="entry2_ret_title">Вхід в акаунт</string>
+    <string name="entry2_ret_words">За фразою відновлення</string>
+    <string name="entry2_ret_words_sub">24 слова, які ви записали</string>
+    <string name="entry2_skip">Пропустити</string>
+    <string name="entry2_terms_link">умовами використання</string>
+    <string name="entry2_tut1_t">Приватний</string>
+    <string name="entry2_tut1_x">Повідомлення, дзвінки й файли шифруються на вашому телефоні. Прочитати їх може лише співрозмовник — навіть ми не можемо.</string>
+    <string name="entry2_tut2_hint">Увімкніть заздалегідь у профілі контакту.</string>
+    <string name="entry2_tut2_t">Автономний</string>
+    <string name="entry2_tut2_x">Немає інтернету? Не проблема: передавайте свої думки так само зашифрованими через Wi-Fi і Bluetooth.</string>
+    <string name="entry2_tut3_t">Лише ваш</string>
+    <string name="entry2_tut3_x">Ключі від акаунта зберігаються лише на цьому пристрої й більше ніде. Перенесення акаунта й підключення нових пристроїв можливі лише через seed-фразу. Дивись не втрать ;)</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Побачимось о 8?</item>
+        <item>Код від дверей 4127</item>
+        <item>Буду за 10 хвилин</item>
+    </string-array>
+    <string name="entry2_tut_server">бачить сервер</string>
+    <string name="entry2_words_checksum">Фраза не сходиться: перевірте слова та їхній порядок.</string>
+    <string name="entry2_words_count">Введено %1$d з %2$d</string>
+    <string name="entry2_words_go">Увійти</string>
+    <string name="entry2_words_need">Потрібно слів: %1$d, зараз %2$d.</string>
+    <string name="entry2_words_s">Введіть 24 слова по порядку. Вони перевіряються на цьому телефоні й нікуди не надсилаються.</string>
+    <string name="entry2_words_unknown">Слова №%1$d немає у списку слів фрази. Перевірте написання.</string>
+    <string name="entry2_write">Записати фразу</string>
+    <string name="entry2_pin_t">Захистіть вхід</string>
+    <string name="entry2_pin_x">Зараз SKAM відкривається без коду — його оберігає лише блокування екрана телефона. З ПІН-кодом чужі руки не відкриють ваші чати, а фраза відновлення та гаманець відкриваються лише з ним.</string>
+    <string name="entry2_pin_hint">Увімкнути можна й пізніше: Налаштування → Безпека.</string>
+    <string name="entry2_pin_go">Задати ПІН-код</string>
+    <string name="entry2_pin_finger">ПІН-код і відбиток</string>
+    <string name="entry2_pin_later">Пізніше</string>
+    <string name="entry2_words_12">12 слів</string>
+    <string name="entry2_words_24">24 слова</string>
+    <string name="entry2_phrase_s24">24 слова по порядку. Запишіть їх на папері.</string>
+    <string name="entry2_words_checksum12">Слова не сходяться: перевірте кожне та їхній порядок. Якщо у вашій фразі 24 слова, виберіть «24 слова».</string>
+</resources>

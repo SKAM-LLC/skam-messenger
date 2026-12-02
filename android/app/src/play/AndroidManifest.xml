@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Google Play build type. Merged over src/main: what Google Play's policies do not allow, or what
+     the Play build does not need, is removed here.
+     - The self-updater and REQUEST_INSTALL_PACKAGES: Device and Network Abuse policy (no self-updates outside Play).
+     - Broad photo access: Photo and Video Permissions policy (the system photo picker serves a messenger's attachments).
+     - The keep-alive channel (a remoteMessaging foreground service): the Play build wakes by Firebase Cloud Messaging.
+     - The crypto wallet stays. Leaving
+       the wallet out again: commit 4d624e4f's removals. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <activity android:name=".updates.UpdateActivity" tools:node="remove" />
+        <service android:name=".KeepAliveService" tools:node="remove" />
+    </application>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" tools:node="remove" />
+</manifest>

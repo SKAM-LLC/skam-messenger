@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="up_skam_update">SKAM update</string>
+    <string name="up_cancel">Cancel</string>
+    <string name="up_downloading_of_mb">Downloading · %1$s of %2$s MB</string>
+    <string name="up_checking_the_update_s">Checking the update\'s signature and file…</string>
+    <string name="up_getting_the_installation_ready">Getting the installation ready…</string>
+    <string name="up_confirm_the_update_in">Confirm the update in the Android system window.</string>
+    <string name="up_allow_skam_to_install">Allow SKAM to install updates in the Android settings.</string>
+    <string name="up_not_enough_space_free">Not enough space. Free up storage and try again.</string>
+    <string name="up_couldn_t_download_the">Couldn\'t download the update. Check the connection and try again.</string>
+    <string name="up_download_cancelled">Download cancelled.</string>
+    <string name="up_the_update_wasn_t">The update wasn\'t installed. You can start it again.</string>
+    <string name="up_couldn_t_check_for">Couldn\'t check for the update. Try again later.</string>
+    <string name="up_the_latest_version_is">The latest version is installed.</string>
+    <string name="up_getting_the_update_ready">Getting the update ready…</string>
+    <string name="up_open_settings">Open settings</string>
+    <string name="up_close">Close</string>
+    <string name="up_android_permission">Android permission</string>
+    <string name="up_to_install_the_new">To install the new version, allow updates from SKAM. The installation continues when you come back.</string>
+    <string name="up_later">Later</string>
+</resources>

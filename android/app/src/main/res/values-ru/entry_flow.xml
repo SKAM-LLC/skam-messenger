@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the new entry (artifacts/entry/entry-mockup.html). Russian and English only. -->
+<resources>
+    <string name="entry2_lead">SKAM шифрует переписку прямо на телефоне. Регистрации нет — нужно только имя.</string>
+    <string name="entry2_create">Создать аккаунт</string>
+    <string name="entry2_have">У меня уже есть аккаунт</string>
+    <string name="entry2_name_title">Как вас зовут?</string>
+    <string name="entry2_name_hint">Имя</string>
+    <string name="entry2_agree">Я согласен с %1$s и %2$s</string>
+    <string name="entry2_terms_link">условиями использования</string>
+    <string name="entry2_privacy_link">политикой конфиденциальности</string>
+    <string name="entry2_name_empty">Введите имя</string>
+    <string name="entry2_agree_needed">Сначала примите условия</string>
+    <string name="entry2_lock_title">Включите блокировку экрана</string>
+    <string name="entry2_lock_text">Иначе любой, кто возьмёт телефон, откроет SKAM и прочитает переписку.</string>
+    <string name="entry2_lock_settings">Открыть настройки</string>
+    <string name="entry2_lock_skip">Продолжить без блокировки</string>
+    <string name="entry2_ret_title">Вход в аккаунт</string>
+    <string name="entry2_ret_sub">Как вернём его на этот телефон?</string>
+    <string name="entry2_ret_words">По фразе восстановления</string>
+    <string name="entry2_ret_words_sub">12 или 24 слова, которые вы записали</string>
+    <string name="entry2_ret_link">С другого телефона</string>
+    <string name="entry2_ret_link_sub">Если SKAM открыт на старом — по QR-коду</string>
+    <string name="entry2_ret_note">Нет ни фразы, ни старого телефона? Тогда аккаунт не вернуть: его ключей нет даже у нас.</string>
+    <string name="entry2_ret_new">Создать новый аккаунт</string>
+    <string name="entry2_make_new_s">Ключи остаются на этом телефоне.</string>
+    <string name="entry2_make_words_s">Ключи считаются из фразы прямо на телефоне.</string>
+    <string name="entry2_make_link_t">Переносим аккаунт…</string>
+    <string name="entry2_make_link_s">Ключи идут с телефона на телефон зашифрованными.</string>
+    <string name="entry2_skip">Пропустить</string>
+    <string name="entry2_next">Далее</string>
+    <string name="entry2_write">Записать фразу</string>
+    <string name="entry2_tut1_t">Приватный</string>
+    <string name="entry2_tut1_x">Сообщения, звонки и файлы шифруются на вашем телефоне. Прочитать их может только собеседник — даже мы не можем.</string>
+    <string name="entry2_tut_server">видит сервер</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Увидимся в 8?</item>
+        <item>Код от двери 4127</item>
+        <item>Буду через 10 минут</item>
+    </string-array>
+    <string name="entry2_tut2_t">Автономный</string>
+    <string name="entry2_tut2_x">Нет интернета? Сообщения уйдут так же зашифрованными через Wi-Fi и Bluetooth.</string>
+    <string name="entry2_tut2_hint">Включите заранее в профиле контакта.</string>
+    <string name="entry2_tut3_t">Только ваш</string>
+    <string name="entry2_tut3_x">Ключи от аккаунта хранятся только на этом телефоне. Перенести аккаунт можно по QR-коду со старого телефона, а без него — только по фразе восстановления. Запишите её.</string>
+    <string name="entry2_phrase_t">Фраза восстановления</string>
+    <string name="entry2_phrase_s">Слова по порядку. Запишите их на бумаге — это фраза и аккаунта, и кошелька.</string>
+    <string name="entry2_phrase_show">Показать слова</string>
+    <string name="entry2_phrase_wrote">Я записал</string>
+    <string name="entry2_check_t">Проверим запись</string>
+    <string name="entry2_check_s">Выберите слова под этими номерами.</string>
+    <string name="entry2_check_wrong">Слово №%1$d другое. Сверьтесь с записью.</string>
+    <string name="entry2_check_done">Готово</string>
+    <string name="entry2_pin_t">Защитите вход</string>
+    <string name="entry2_pin_x">Сейчас SKAM открывается без кода — его бережёт только блокировка экрана телефона. С ПИН-кодом чужие руки не откроют ваши чаты, а фраза восстановления и кошелёк открываются только с ним.</string>
+    <string name="entry2_pin_hint">Включить можно и потом: Настройки → Безопасность.</string>
+    <string name="entry2_pin_go">Задать ПИН-код</string>
+    <string name="entry2_pin_finger">ПИН-код и отпечаток</string>
+    <string name="entry2_pin_later">Позже</string>
+    <string name="entry2_done_new">Добро пожаловать!</string>
+    <string name="entry2_done_back">С возвращением!</string>
+    <string name="entry2_done_open">Открыть чаты</string>
+    <string name="entry2_words_s">Введите слова фразы по порядку: 12 у новых аккаунтов, 24 у созданных раньше. Они проверяются на этом телефоне и никуда не отправляются.</string>
+    <string name="entry2_words_go">Войти</string>
+    <string name="entry2_words_count">Введено %1$d из %2$d</string>
+    <string name="entry2_words_need">Нужно %1$d слова, сейчас %2$d.</string>
+    <string name="entry2_words_unknown">Слова №%1$d нет в списке слов фразы. Проверьте написание.</string>
+    <string name="entry2_words_checksum">Фраза не сходится: проверьте слова и их порядок.</string>
+    <string name="entry2_link_ttl">Код действует 5 минут</string>
+    <string name="entry2_words_12">12 слов</string>
+    <string name="entry2_words_24">24 слова</string>
+    <string name="entry2_phrase_s24">24 слова по порядку. Запишите их на бумаге.</string>
+    <string name="entry2_words_checksum12">Слова не сходятся: проверьте каждое и их порядок. Если в вашей фразе 24 слова, выберите «24 слова».</string>
+</resources>

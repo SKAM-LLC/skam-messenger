@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Dūmi</string>
+    <string name="chats_nade_flash_name">Apžilbināšanas granāta</string>
+    <string name="chats_nade_he_name">Sprāgstgranāta</string>
+    <string name="chats_nade_smoke_hint">paslēpj ziņas dūmos</string>
+    <string name="chats_nade_flash_hint">apžilbina visus, kas skatās tērzēšanā</string>
+    <string name="chats_nade_he_hint">uzspridzina nejaušu ziņu</string>
+    <string name="panel_nades">Granātas</string>
+    <string name="nades_on">Granātas šajā grupā</string>
+    <string name="nades_how_often">Cik bieži katrs drīkst mest</string>
+    <string name="nades_own">Savs laiks…</string>
+    <string name="nades_own_value">Savs: %s</string>
+    <string name="nades_own_title">Reizi</string>
+    <string name="nades_own_bad">No 5 sekundēm līdz 24 stundām</string>
+    <string name="nades_h">st.</string>
+    <string name="nades_m">min.</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d st.</string>
+    <string name="nades_min">%d min.</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Kas drīkst mest</string>
+    <string name="nades_who_note">Īpašnieks un administratori vienmēr. Dalībnieki: tie, kam atļausiet.</string>
+    <string name="nades_nobody">Īpašnieks un administratori vienmēr. Citu dalībnieku vēl nav.</string>
+    <string name="nades_note">Granātas ir komandas /smoke, /flash un /he grupas tērzēšanā. Kamēr tās ir izslēgtas, neviens nevar tās mest.</string>
+    <string name="group_nade_allow">Atļaut granātas</string>
+    <string name="group_nade_deny">Aizliegt granātas</string>
+    <string name="chats_nade_off">Šajā grupā granātas ir izslēgtas</string>
+    <string name="chats_nade_not_yours">Jums nav atļauts mest granātas šajā grupā</string>
+    <string name="chats_nade_wait">Nākamā granāta pēc %s</string>
+</resources>

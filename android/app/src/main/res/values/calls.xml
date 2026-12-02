@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Incoming call</string>
+    <string name="call_encrypted">SKAM · end-to-end encrypted</string>
+    <string name="call_decline_description">Decline call</string>
+    <string name="call_decline">Decline</string>
+    <string name="call_accept_description">Answer call</string>
+    <string name="call_accept">Answer</string>
+    <string name="call_channel_incoming">Incoming calls</string>
+    <string name="call_channel_background">Incoming calls in the background</string>
+    <string name="call_channel_description">Incoming calls in SKAM</string>
+    <string name="call_channel_sound">Incoming call ringtone in SKAM</string>
+    <string name="call_notification_title">SKAM · Incoming call</string>
+    <string name="call_notification_open">Tap to open</string>
+    <string name="call_notification_return">Tap to return to the call</string>
+    <string name="call_channel">Calls</string>
+    <string name="call_peer">Contact</string>
+    <string name="call_active_title">Call: %1$s</string>
+    <string name="msg_channel">Messages</string>
+    <string name="msg_new">New message</string>
+    <string name="msg_new_many">New messages</string>
+    <string name="msg_new_from">%1$s: new message</string>
+    <string name="msg_new_many_from">%1$s: new messages</string>
+    <string name="msg_group">Message in a group</string>
+    <string name="msg_from_new_peer">From a new contact</string>
+    <string name="msg_open_to_check">Open SKAM to check your messages</string>
+    <string name="share_photo">Share photo</string>
+    <string name="biometric_enter_code">Enter code</string>
+    <string name="wallet_open_title">Open wallet</string>
+</resources>

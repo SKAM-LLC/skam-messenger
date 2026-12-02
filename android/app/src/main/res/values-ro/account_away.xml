@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Ștergerea contului pe site. Cod: %1$s. Dacă nu ați fost dvs., nu faceți nimic: fără cod contul nu este șters.</string>
+    <string name="system_delete_ended">Acest cod de ștergere nu mai este valabil.</string>
+    <string name="system_preview_delete">Cod pentru ștergerea contului</string>
+    <string name="sec_away">Șterge dacă lipsesc</string>
+    <string name="sec_away_1">1 lună</string>
+    <string name="sec_away_3">3 luni</string>
+    <string name="sec_away_6">6 luni</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Prichádzajúci hovor</string>
+    <string name="call_encrypted">SKAM · koncové šifrovanie</string>
+    <string name="call_decline_description">Odmietnuť hovor</string>
+    <string name="call_decline">Odmietnuť</string>
+    <string name="call_accept_description">Prijať hovor</string>
+    <string name="call_accept">Prijať</string>
+    <string name="call_channel_incoming">Prichádzajúce hovory</string>
+    <string name="call_channel_background">Prichádzajúce hovory na pozadí</string>
+    <string name="call_channel_description">Prichádzajúce hovory v SKAM</string>
+    <string name="call_channel_sound">Vyzváňanie prichádzajúceho hovoru v SKAM</string>
+    <string name="call_notification_title">SKAM · Prichádzajúci hovor</string>
+    <string name="call_notification_open">Ťuknutím otvoríte</string>
+    <string name="call_notification_return">Ťuknutím sa vrátite k hovoru</string>
+    <string name="call_channel">Hovory</string>
+    <string name="call_peer">Kontakt</string>
+    <string name="call_active_title">Hovor: %1$s</string>
+    <string name="msg_channel">Správy</string>
+    <string name="msg_new">Nová správa</string>
+    <string name="msg_new_many">Nové správy</string>
+    <string name="msg_new_from">%1$s: nová správa</string>
+    <string name="msg_new_many_from">%1$s: nové správy</string>
+    <string name="msg_group">Správa v skupine</string>
+    <string name="msg_from_new_peer">Od nového kontaktu</string>
+    <string name="msg_open_to_check">Otvorte SKAM a skontrolujte správy</string>
+    <string name="share_photo">Zdieľať fotku</string>
+    <string name="biometric_enter_code">Zadajte kód</string>
+    <string name="wallet_open_title">Otvoriť peňaženku</string>
+</resources>

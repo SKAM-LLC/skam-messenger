@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Eliminazione dell\'account sul sito. Codice: %1$s. Se non sei stato tu, non fare nulla: senza il codice l\'account non viene eliminato.</string>
+    <string name="system_delete_ended">Questo codice di eliminazione non è più valido.</string>
+    <string name="system_preview_delete">Codice per eliminare l\'account</string>
+    <string name="sec_away">Elimina se sono assente</string>
+    <string name="sec_away_1">1 mese</string>
+    <string name="sec_away_3">3 mesi</string>
+    <string name="sec_away_6">6 mesi</string>
+</resources>

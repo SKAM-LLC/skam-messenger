@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Deleting the account on the website. Code: %1$s. If this was not you, do nothing: without the code the account is not deleted.</string>
+    <string name="system_delete_ended">This deletion code no longer works.</string>
+    <string name="system_preview_delete">Code for deleting the account</string>
+    <string name="sec_away">Delete if away</string>
+    <string name="sec_away_1">1 month</string>
+    <string name="sec_away_3">3 months</string>
+    <string name="sec_away_6">6 months</string>
+</resources>

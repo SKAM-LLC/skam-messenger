@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  То же самое для Android 12 и новее — там правила задаются отдельным файлом
+  и раздельно для двух случаев: копия в облако и прямой перенос на новый
+  телефон "с телефона на телефон". Ограничиваем оба одинаково: наружу уходит
+  только запечатанная паролем резервная копия аккаунта.
+  Подробности — в комментарии к backup_rules.xml.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="skam-backup/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="skam-backup/" />
+    </device-transfer>
+</data-extraction-rules>

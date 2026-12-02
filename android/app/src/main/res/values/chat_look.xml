@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- «Оформление чатов» kept natively (chats/ChatLook.kt): the names of two of the own messages' colours. -->
+    <string name="look_color_green">Green</string>
+    <string name="look_color_warm">Warm</string>
+</resources>

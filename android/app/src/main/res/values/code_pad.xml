@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cp_delete_digit">Delete digit</string>
+    <string name="cp_other_length">My code has a different length</string>
+    <string name="cp_draw_a_pattern">Draw a pattern</string>
+    <string name="cp_enter_pin">Enter PIN</string>
+    <string name="cp_digits_entered">Digits entered: %1$s</string>
+    <string name="cp_pattern_swipe_across_the">Pattern: swipe across the dots</string>
+</resources>

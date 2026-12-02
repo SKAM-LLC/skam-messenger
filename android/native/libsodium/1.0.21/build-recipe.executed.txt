@@ -1,0 +1,106 @@
+#!/bin/sh
+# Linux-only, pinned upstream sources. Never install into the OS or app runtime.
+# Run with one job inside a resource-limited build container/systemd scope.
+set -eu
+build_root=${1:?Usage: build-native-sodium.sh ABSOLUTE_BUILD_DIRECTORY}
+case "$build_root" in /*) ;; *) echo 'An absolute build directory is required' >&2; exit 1;; esac
+mkdir -p "$build_root"
+build_root=$(cd "$build_root" && pwd -P)
+cd "$build_root"
+export SOURCE_DATE_EPOCH=1767714258
+export TZ=UTC LC_ALL=C
+
+fetch() {
+  url=$1 dest=$2
+  if [ ! -f "$dest" ]; then
+    curl --fail --location --proto '=https' --tlsv1.2 --retry 3 --output "$dest.part" "$url"
+    mv "$dest.part" "$dest"
+  fi
+}
+fetch https://dl.google.com/android/repository/android-ndk-r30-linux.zip android-ndk-r30-linux.zip
+echo '5107f898313790e449e87eee2183d9a20602dee9  android-ndk-r30-linux.zip' | sha1sum -c -
+fetch https://download.libsodium.org/libsodium/releases/libsodium-1.0.21.tar.gz libsodium-1.0.21.tar.gz
+fetch https://download.libsodium.org/libsodium/releases/libsodium-1.0.21.tar.gz.minisig libsodium-1.0.21.tar.gz.minisig
+echo '9e4285c7a419e82dedb0be63a72eea357d6943bc3e28e6735bf600dd4883feaf  libsodium-1.0.21.tar.gz' | sha256sum -c -
+node ./verify-sodium-source.mjs libsodium-1.0.21.tar.gz > source-verification.json
+
+if [ ! -f android-ndk-r30/.skam-extracted ]; then
+  python3 - <<'PY'
+from pathlib import Path
+import os, stat, zipfile
+root=Path.cwd().resolve()
+with zipfile.ZipFile('android-ndk-r30-linux.zip') as z:
+    for item in z.infolist():
+        dest=root/item.filename
+        if not dest.resolve().is_relative_to(root/'android-ndk-r30'):
+            raise ValueError('Archive path outside pinned NDK directory')
+        mode=item.external_attr>>16
+        if stat.S_ISLNK(mode):
+            target=z.read(item).decode()
+            if not (dest.parent/target).resolve().is_relative_to(root/'android-ndk-r30'):
+                raise ValueError('NDK symlink outside pinned directory')
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            if not dest.exists() and not dest.is_symlink(): os.symlink(target,dest)
+        else:
+            z.extract(item,root)
+            if mode: os.chmod(dest,stat.S_IMODE(mode))
+(root/'android-ndk-r30/.skam-extracted').write_text('r30 sha1 verified\n')
+PY
+fi
+if [ ! -f libsodium-1.0.21/configure ]; then
+  python3 - <<'PY'
+import tarfile
+from pathlib import Path
+root=Path.cwd().resolve()
+with tarfile.open('libsodium-1.0.21.tar.gz') as t:
+    for m in t.getmembers():
+        if not (root/m.name).resolve().is_relative_to(root/'libsodium-1.0.21') or m.issym() or m.islnk():
+            raise ValueError('Unexpected source archive path or link')
+    t.extractall(root,filter='data')
+PY
+fi
+ndk="$build_root/android-ndk-r30"
+toolchain="$ndk/toolchains/llvm/prebuilt/linux-x86_64"
+export PATH="$ndk/prebuilt/linux-x86_64/bin:$toolchain/bin:$PATH"
+export AR=llvm-ar RANLIB=llvm-ranlib STRIP=llvm-strip NM=llvm-nm
+export LDFLAGS='-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,-z,relro,-z,now'
+mkdir -p "$build_root/outputs"
+for abi in arm64-v8a armeabi-v7a x86_64 x86; do
+  case "$abi" in
+    arm64-v8a) target=aarch64-linux-android; arch_flags='-march=armv8-a+crypto' ;;
+    armeabi-v7a) target=armv7a-linux-androideabi; arch_flags='-march=armv7-a -mthumb' ;;
+    x86_64) target=x86_64-linux-android; arch_flags='-march=x86-64' ;;
+    x86) target=i686-linux-android; arch_flags='-march=i686' ;;
+  esac
+  mkdir -p "$build_root/build-$abi" "$build_root/outputs/$abi"
+  cd "$build_root/build-$abi"
+  export CC="$toolchain/bin/${target}24-clang"
+  export CFLAGS="-Os -fPIC -fstack-protector-strong $arch_flags -ffile-prefix-map=$build_root=/build -fdebug-prefix-map=$build_root=/build"
+  echo "Configuring libsodium 1.0.21 for $abi / API 24"
+  "$build_root/libsodium-1.0.21/configure" --disable-soname-versions --disable-pie --disable-static \
+    --host="$target" --prefix="$build_root/install-$abi" --with-sysroot="$toolchain/sysroot" > configure.log 2>&1
+  make -j1 > build.log 2>&1
+  cp src/libsodium/.libs/libsodium.so "$build_root/outputs/$abi/libsodium.so"
+  llvm-strip --strip-unneeded "$build_root/outputs/$abi/libsodium.so"
+  llvm-readelf --program-headers "$build_root/outputs/$abi/libsodium.so" > "$build_root/outputs/$abi/elf.txt"
+  echo "Built $abi"
+done
+cd "$build_root"
+python3 - <<'PY'
+from pathlib import Path
+import hashlib,json
+r=Path.cwd()
+def hashfile(p):
+    digest=hashlib.sha256()
+    with p.open('rb') as stream:
+        for chunk in iter(lambda:stream.read(1024*1024),b''): digest.update(chunk)
+    return digest.hexdigest()
+manifest={'source':{'version':'1.0.21','url':'https://download.libsodium.org/libsodium/releases/libsodium-1.0.21.tar.gz',
+ 'sha256':hashfile(r/'libsodium-1.0.21.tar.gz'),'minisignVerified':True},
+ 'ndk':{'version':'r30','url':'https://dl.google.com/android/repository/android-ndk-r30-linux.zip',
+ 'publishedSha1':'5107f898313790e449e87eee2183d9a20602dee9','sha256':hashfile(r/'android-ndk-r30-linux.zip')},
+ 'api':24,'sourceDateEpoch':1767714258,'jobs':1,'libraries':{p.parent.name:hashfile(p) for p in sorted((r/'outputs').glob('*/libsodium.so'))}}
+(r/'outputs/provenance.json').write_text(json.dumps(manifest,indent=2)+'\n')
+PY
+tar --sort=name --mtime=@1767714258 --owner=0 --group=0 --numeric-owner -czf libsodium-1.0.21-android.tar.gz -C outputs .
+sha256sum libsodium-1.0.21-android.tar.gz

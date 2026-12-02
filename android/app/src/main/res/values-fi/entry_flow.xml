@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM salaa keskustelusi suoraan puhelimessasi. Rekisteröitymistä ei ole: tarvitset vain nimen.</string>
+    <string name="entry2_create">Luo tili</string>
+    <string name="entry2_have">Minulla on jo tili</string>
+    <string name="entry2_name_title">Mikä on nimesi?</string>
+    <string name="entry2_name_hint">Nimi</string>
+    <string name="entry2_agree">Hyväksyn seuraavat: %1$s ja %2$s</string>
+    <string name="entry2_terms_link">Käyttöehdot</string>
+    <string name="entry2_privacy_link">Tietosuojakäytäntö</string>
+    <string name="entry2_name_empty">Syötä nimi</string>
+    <string name="entry2_agree_needed">Hyväksy ensin ehdot</string>
+    <string name="entry2_lock_title">Ota näytön lukitus käyttöön</string>
+    <string name="entry2_lock_text">Muuten kuka tahansa, joka ottaa puhelimen käteensä, avaa SKAMin ja lukee keskustelusi.</string>
+    <string name="entry2_lock_settings">Avaa asetukset</string>
+    <string name="entry2_lock_skip">Jatka ilman lukitusta</string>
+    <string name="entry2_ret_title">Kirjaudu tilillesi</string>
+    <string name="entry2_ret_sub">Miten tuomme sen tähän puhelimeen?</string>
+    <string name="entry2_ret_words">Palautuslauseella</string>
+    <string name="entry2_ret_words_sub">Ne 12 tai 24 sanaa, jotka kirjoitit muistiin</string>
+    <string name="entry2_ret_link">Toisesta puhelimesta</string>
+    <string name="entry2_ret_link_sub">Jos SKAM on auki vanhassa puhelimessa, sen QR-koodilla</string>
+    <string name="entry2_ret_note">Ei lausetta eikä vanhaa puhelinta? Silloin tiliä ei voi palauttaa: edes meillä ei ole sen avaimia.</string>
+    <string name="entry2_ret_new">Luo uusi tili</string>
+    <string name="entry2_make_new_s">Avaimet pysyvät tässä puhelimessa.</string>
+    <string name="entry2_make_words_s">Avaimet lasketaan lauseesta suoraan puhelimessa.</string>
+    <string name="entry2_make_link_t">Siirretään tiliä…</string>
+    <string name="entry2_make_link_s">Avaimet siirtyvät puhelimesta toiseen salattuina.</string>
+    <string name="entry2_skip">Ohita</string>
+    <string name="entry2_next">Seuraava</string>
+    <string name="entry2_write">Kirjoita lause muistiin</string>
+    <string name="entry2_tut1_t">Yksityinen</string>
+    <string name="entry2_tut1_x">Viestit, puhelut ja tiedostot salataan puhelimessasi. Vain se, jonka kanssa puhut, voi lukea ne. Emme edes me.</string>
+    <string name="entry2_tut_server">palvelin näkee</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Nähdäänkö kahdeksalta?</item>
+        <item>Oven koodi on 4127</item>
+        <item>Olen perillä 10 minuutissa</item>
+    </string-array>
+    <string name="entry2_tut2_t">Offline</string>
+    <string name="entry2_tut2_x">Ei internetiä? Viestit kulkevat Wi-Fin ja Bluetoothin kautta, yhtä salattuina.</string>
+    <string name="entry2_tut2_hint">Ota se käyttöön etukäteen yhteystiedon profiilissa.</string>
+    <string name="entry2_tut3_t">Vain sinun</string>
+    <string name="entry2_tut3_x">Tilin avaimia säilytetään vain tässä puhelimessa. Tili siirtyy vanhasta puhelimesta QR-koodilla; ilman sitä vain palautuslauseella. Kirjoita se muistiin.</string>
+    <string name="entry2_phrase_t">Palautuslause</string>
+    <string name="entry2_phrase_s">Sanat järjestyksessä. Kirjoita ne paperille — ne ovat sekä tilin että sen lompakon lause.</string>
+    <string name="entry2_phrase_show">Näytä sanat</string>
+    <string name="entry2_phrase_wrote">Kirjoitin ne muistiin</string>
+    <string name="entry2_check_t">Tarkistetaan</string>
+    <string name="entry2_check_s">Valitse sanat näiden numeroiden alta.</string>
+    <string name="entry2_check_wrong">Sana nro %1$d on eri. Tarkista muistiinpanosi.</string>
+    <string name="entry2_check_done">Valmis</string>
+    <string name="entry2_pin_t">Suojaa sisäänpääsy</string>
+    <string name="entry2_pin_x">SKAM aukeaa nyt ilman koodia — sitä suojaa vain puhelimen näytön lukitus. PIN-koodilla kukaan muu ei avaa keskustelujasi, ja palautuslause ja lompakko aukeavat vain sillä.</string>
+    <string name="entry2_pin_hint">Voit ottaa sen käyttöön myös myöhemmin: Asetukset → Turvallisuus.</string>
+    <string name="entry2_pin_go">Aseta PIN-koodi</string>
+    <string name="entry2_pin_finger">PIN-koodi ja sormenjälki</string>
+    <string name="entry2_pin_later">Myöhemmin</string>
+    <string name="entry2_done_new">Tervetuloa!</string>
+    <string name="entry2_done_back">Tervetuloa takaisin!</string>
+    <string name="entry2_done_open">Avaa keskustelut</string>
+    <string name="entry2_words_s">Syötä lauseen sanat järjestyksessä: 12 uudemmille tileille, 24 aiemmin luoduille. Ne tarkistetaan tässä puhelimessa, eikä niitä lähetetä minnekään.</string>
+    <string name="entry2_words_go">Kirjaudu</string>
+    <string name="entry2_words_count">Syötetty %1$d / %2$d</string>
+    <string name="entry2_words_need">Tarvitaan %1$d sanaa, nyt on %2$d.</string>
+    <string name="entry2_words_unknown">Sana nro %1$d ei ole lauseen sanalistassa. Tarkista kirjoitusasu.</string>
+    <string name="entry2_words_checksum">Lause ei täsmää: tarkista sanat ja niiden järjestys.</string>
+    <string name="entry2_link_ttl">Koodi on voimassa 5 minuuttia</string>
+    <string name="entry2_words_12">12 sanaa</string>
+    <string name="entry2_words_24">24 sanaa</string>
+    <string name="entry2_phrase_s24">24 sanaa järjestyksessä. Kirjoita ne paperille.</string>
+    <string name="entry2_words_checksum12">Sanat eivät täsmää: tarkista jokainen ja niiden järjestys. Jos lauseessasi on 24 sanaa, valitse «24 sanaa».</string>
+</resources>

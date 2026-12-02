@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Rook</string>
+    <string name="chats_nade_flash_name">Flitsgranaat</string>
+    <string name="chats_nade_he_name">Explosieve granaat</string>
+    <string name="chats_nade_smoke_hint">verbergt de berichten in rook</string>
+    <string name="chats_nade_flash_hint">verblindt iedereen die de chat bekijkt</string>
+    <string name="chats_nade_he_hint">laat een willekeurig bericht ontploffen</string>
+    <string name="panel_nades">Granaten</string>
+    <string name="nades_on">Granaten in deze groep</string>
+    <string name="nades_how_often">Hoe vaak ieder mag gooien</string>
+    <string name="nades_own">Eigen tijd…</string>
+    <string name="nades_own_value">Eigen: %s</string>
+    <string name="nades_own_title">Eén keer per</string>
+    <string name="nades_own_bad">Van 5 seconden tot 24 uur</string>
+    <string name="nades_h">u</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d u</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Wie mag gooien</string>
+    <string name="nades_who_note">De eigenaar en de beheerders altijd. Leden: degenen die je toestaat.</string>
+    <string name="nades_nobody">De eigenaar en de beheerders altijd. Er zijn nog geen andere leden.</string>
+    <string name="nades_note">Granaten zijn de opdrachten /smoke, /flash en /he in de groepschat. Zolang ze uit staan, kan niemand ze gooien.</string>
+    <string name="group_nade_allow">Granaten toestaan</string>
+    <string name="group_nade_deny">Granaten stoppen</string>
+    <string name="chats_nade_off">Granaten staan uit in deze groep</string>
+    <string name="chats_nade_not_yours">Je mag in deze groep geen granaten gooien</string>
+    <string name="chats_nade_wait">Volgende granaat over %s</string>
+</resources>

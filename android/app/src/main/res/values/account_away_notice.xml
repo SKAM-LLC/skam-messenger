@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deletion of an unused account (server/account-away.js): the confirmation of a shorter time and the notice a week before. -->
+<resources>
+    <string name="sec_away_confirm">Delete the account after %1$s away?</string>
+    <string name="sec_away_confirm_text">If SKAM is not opened on any of your phones for that long, the account, its chats and contacts are deleted for good. You will be reminded 7 days before.</string>
+    <string name="sec_away_confirm_yes">Delete after %1$s</string>
+    <plurals name="away_notice">
+        <item quantity="one">Your account will be deleted in %d day. Open SKAM to keep it.</item>
+        <item quantity="other">Your account will be deleted in %d days. Open SKAM to keep it.</item>
+    </plurals>
+</resources>

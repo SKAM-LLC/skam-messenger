@@ -1,0 +1,57 @@
+// Secrets come only from the caller's environment. No debug/unsigned fallback.
+def signingNames = ['SKAM_RELEASE_STORE_FILE', 'SKAM_RELEASE_STORE_PASSWORD', 'SKAM_RELEASE_KEY_ALIAS', 'SKAM_RELEASE_KEY_PASSWORD']
+def signingValues = signingNames.collectEntries { name -> [(name): System.getenv(name)] }
+def supplied = { String name -> signingValues[name] != null && !signingValues[name].isEmpty() }
+
+def releaseSigning = android.signingConfigs.create('skamRelease') {
+    if (supplied('SKAM_RELEASE_STORE_FILE')) storeFile = file(signingValues.SKAM_RELEASE_STORE_FILE)
+    if (supplied('SKAM_RELEASE_STORE_PASSWORD')) storePassword = signingValues.SKAM_RELEASE_STORE_PASSWORD
+    if (supplied('SKAM_RELEASE_KEY_ALIAS')) keyAlias = signingValues.SKAM_RELEASE_KEY_ALIAS
+    if (supplied('SKAM_RELEASE_KEY_PASSWORD')) keyPassword = signingValues.SKAM_RELEASE_KEY_PASSWORD
+}
+android.buildTypes.getByName('release').signingConfig = releaseSigning
+
+def validateSkamSigning = tasks.register('validateSkamReleaseSigning') {
+    group = 'verification'
+    description = 'Require an external, usable production signing key before packaging a release.'
+    doLast {
+        def missing = signingNames.findAll { !supplied(it) }
+        if (!missing.isEmpty()) throw new GradleException('Release signing requires environment variables: ' + missing.join(', '))
+        def rawStore = new File(signingValues.SKAM_RELEASE_STORE_FILE)
+        def keyFile = rawStore.canonicalFile
+        def repository = rootProject.projectDir.parentFile.canonicalFile.toPath()
+        if (!rawStore.isAbsolute() || !keyFile.isFile() || !keyFile.canRead() || keyFile.toPath().startsWith(repository))
+            throw new GradleException('Release keystore must be an existing readable absolute path outside the repository.')
+        if (keyFile.name.equalsIgnoreCase('debug.keystore') || signingValues.SKAM_RELEASE_KEY_ALIAS.trim().equalsIgnoreCase('androiddebugkey'))
+            throw new GradleException('The Android debug signing key cannot sign a release.')
+        char[] storeSecret = signingValues.SKAM_RELEASE_STORE_PASSWORD.toCharArray()
+        char[] keySecret = signingValues.SKAM_RELEASE_KEY_PASSWORD.toCharArray()
+        try {
+            // Java 17 detects JKS/PKCS12 and closes its input stream internally.
+            def keyStore = java.security.KeyStore.getInstance(keyFile, storeSecret)
+            def privateKey = keyStore.getKey(signingValues.SKAM_RELEASE_KEY_ALIAS, keySecret)
+            def certificate = keyStore.getCertificate(signingValues.SKAM_RELEASE_KEY_ALIAS)
+            if (!(privateKey instanceof java.security.PrivateKey) || !(certificate instanceof java.security.cert.X509Certificate))
+                throw new GradleException('Release alias must contain a private key and an X.509 signing certificate.')
+            certificate.checkValidity()
+            if (certificate.subjectX500Principal.name =~ /(?i)(^|,)CN=Android\s*Debug(,|$)/)
+                throw new GradleException('An Android Debug certificate cannot sign a release, even with a renamed alias/file.')
+        } catch (GradleException error) {
+            throw error
+        } catch (Exception ignored) {
+            // Do not include secret values or keystore/provider error details.
+            throw new GradleException('Release signing key could not be opened or its certificate is invalid; check the file, passwords and alias locally.')
+        } finally {
+            java.util.Arrays.fill(storeSecret, (char) 0)
+            java.util.Arrays.fill(keySecret, (char) 0)
+        }
+    }
+}
+
+// Debug builds and unit tests remain available without production credentials.
+// Both direct packaging and the usual APK/AAB lifecycle tasks are guarded.
+tasks.configureEach { task ->
+    if (task.name in ['validateSigningRelease', 'packageRelease', 'packageReleaseBundle', 'signReleaseBundle', 'assembleRelease', 'bundleRelease']) {
+        task.dependsOn(validateSkamSigning)
+    }
+}

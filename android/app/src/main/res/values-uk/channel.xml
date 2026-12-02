@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_failed">Не вдалося. Перевірте зʼєднання й спробуйте ще раз.</string>
+    <string name="channel_join">Вступити</string>
+    <string name="channel_leave">Покинути канал</string>
+    <string name="channel_leave_text">Канал зникне з чатів. Повернутися можна через пошук: введіть SKAM.</string>
+    <string name="channel_leave_title">Покинути канал?</string>
+    <plurals name="channel_members">
+        <item quantity="one">%1$s учасник</item>
+        <item quantity="few">%1$s учасники</item>
+        <item quantity="many">%1$s учасників</item>
+        <item quantity="other">%1$s учасника</item>
+    </plurals>
+    <string name="channel_menu">Меню каналу</string>
+    <string name="channel_news_notices">Новини SKAM</string>
+    <string name="channel_notify_off">Вимкнути сповіщення</string>
+    <string name="channel_notify_on">Увімкнути сповіщення</string>
+    <string name="channel_replay">Повторити анімацію</string>
+</resources>

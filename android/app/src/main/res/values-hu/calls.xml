@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Bejövő hívás</string>
+    <string name="call_encrypted">SKAM · végpontok közötti titkosítás</string>
+    <string name="call_decline_description">Hívás elutasítása</string>
+    <string name="call_decline">Elutasítás</string>
+    <string name="call_accept_description">Hívás fogadása</string>
+    <string name="call_accept">Fogadás</string>
+    <string name="call_channel_incoming">Bejövő hívások</string>
+    <string name="call_channel_background">Bejövő hívások a háttérben</string>
+    <string name="call_channel_description">Bejövő hívások a SKAM alkalmazásban</string>
+    <string name="call_channel_sound">A SKAM bejövő hívásainak csengőhangja</string>
+    <string name="call_notification_title">SKAM · Bejövő hívás</string>
+    <string name="call_notification_open">Koppintson a megnyitáshoz</string>
+    <string name="call_notification_return">Koppintson a híváshoz való visszatéréshez</string>
+    <string name="call_channel">Hívások</string>
+    <string name="call_peer">Névjegy</string>
+    <string name="call_active_title">Hívás: %1$s</string>
+    <string name="msg_channel">Üzenetek</string>
+    <string name="msg_new">Új üzenet</string>
+    <string name="msg_new_many">Új üzenetek</string>
+    <string name="msg_new_from">%1$s: új üzenet</string>
+    <string name="msg_new_many_from">%1$s: új üzenetek</string>
+    <string name="msg_group">Üzenet egy csoportban</string>
+    <string name="msg_from_new_peer">Új névjegytől</string>
+    <string name="msg_open_to_check">Nyissa meg a SKAM alkalmazást az üzenetei ellenőrzéséhez</string>
+    <string name="share_photo">Kép megosztása</string>
+    <string name="biometric_enter_code">Adja meg a kódot</string>
+    <string name="wallet_open_title">Tárca megnyitása</string>
+</resources>

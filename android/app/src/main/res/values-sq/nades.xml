@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Tym</string>
+    <string name="chats_nade_flash_name">Granatë verbuese</string>
+    <string name="chats_nade_he_name">Granatë HE</string>
+    <string name="chats_nade_smoke_hint">fsheh mesazhet në tym</string>
+    <string name="chats_nade_flash_hint">verbon të gjithë që shikojnë bisedën</string>
+    <string name="chats_nade_he_hint">hedh në erë një mesazh të rastësishëm</string>
+    <string name="panel_nades">Granata</string>
+    <string name="nades_on">Granata në këtë grup</string>
+    <string name="nades_how_often">Sa shpesh mund të hedhë secili</string>
+    <string name="nades_own">Koha juaj…</string>
+    <string name="nades_own_value">Vetjake: %s</string>
+    <string name="nades_own_title">Një herë çdo</string>
+    <string name="nades_own_bad">Nga 5 sekonda deri në 24 orë</string>
+    <string name="nades_h">o</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d o</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Kush mund të hedhë</string>
+    <string name="nades_who_note">Pronari dhe administratorët gjithmonë. Anëtarët: ata që lejoni.</string>
+    <string name="nades_nobody">Pronari dhe administratorët gjithmonë. Ende nuk ka anëtarë të tjerë.</string>
+    <string name="nades_note">Granatat janë komandat /smoke, /flash dhe /he në bisedën e grupit. Sa kohë janë joaktive, askush nuk mund t\'i hedhë.</string>
+    <string name="group_nade_allow">Lejo granatat</string>
+    <string name="group_nade_deny">Ndalo granatat</string>
+    <string name="chats_nade_off">Granatat janë joaktive në këtë grup</string>
+    <string name="chats_nade_not_yours">Nuk keni leje të hidhni granata në këtë grup</string>
+    <string name="chats_nade_wait">Granata tjetër pas %s</string>
+</resources>

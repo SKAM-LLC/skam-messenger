@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «S.K.A.M - news», SKAM's channel. Its posts come from the server (official_posts). -->
+<resources>
+    <plurals name="channel_members">
+        <item quantity="one">%1$s member</item>
+        <item quantity="other">%1$s members</item>
+    </plurals>
+    <string name="channel_join">Join</string>
+    <string name="channel_notify_on">Turn on notifications</string>
+    <string name="channel_notify_off">Turn off notifications</string>
+    <string name="channel_leave">Leave the channel</string>
+    <string name="channel_leave_title">Leave the channel?</string>
+    <string name="channel_leave_text">It leaves your chats. To come back, search the chats for SKAM.</string>
+    <string name="channel_failed">That did not work. Check the connection and try again.</string>
+    <string name="channel_replay">Replay the animation</string>
+    <string name="channel_menu">Channel menu</string>
+    <string name="channel_news_notices">SKAM news</string>
+    <string name="channel_cover" translatable="false">S.K.A.M 2.0</string>
+</resources>

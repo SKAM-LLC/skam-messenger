@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Savu</string>
+    <string name="chats_nade_flash_name">Valokranaatti</string>
+    <string name="chats_nade_he_name">Sirpalekranaatti</string>
+    <string name="chats_nade_smoke_hint">piilottaa viestit savuun</string>
+    <string name="chats_nade_flash_hint">sokaisee kaikki keskustelua katsovat</string>
+    <string name="chats_nade_he_hint">räjäyttää satunnaisen viestin</string>
+    <string name="panel_nades">Kranaatit</string>
+    <string name="nades_on">Kranaatit tässä ryhmässä</string>
+    <string name="nades_how_often">Kuinka usein kukin saa heittää</string>
+    <string name="nades_own">Oma aika…</string>
+    <string name="nades_own_value">Oma: %s</string>
+    <string name="nades_own_title">Kerran</string>
+    <string name="nades_own_bad">5 sekunnista 24 tuntiin</string>
+    <string name="nades_h">t</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d t</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Kuka saa heittää</string>
+    <string name="nades_who_note">Omistaja ja ylläpitäjät aina. Jäsenet: ne, joille annat luvan.</string>
+    <string name="nades_nobody">Omistaja ja ylläpitäjät aina. Muita jäseniä ei vielä ole.</string>
+    <string name="nades_note">Kranaatit ovat ryhmäkeskustelun komennot /smoke, /flash ja /he. Kun ne ovat pois päältä, kukaan ei voi heittää niitä.</string>
+    <string name="group_nade_allow">Salli kranaatit</string>
+    <string name="group_nade_deny">Pysäytä kranaatit</string>
+    <string name="chats_nade_off">Kranaatit ovat pois päältä tässä ryhmässä</string>
+    <string name="chats_nade_not_yours">Sinulla ei ole lupaa heittää kranaatteja tässä ryhmässä</string>
+    <string name="chats_nade_wait">Seuraava kranaatti: %s</string>
+</resources>

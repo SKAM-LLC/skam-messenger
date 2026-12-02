@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Fshirja e llogarisë në faqen e internetit. Kodi: %1$s. Nëse nuk ishit ju, mos bëni asgjë: pa kodin llogaria nuk fshihet.</string>
+    <string name="system_delete_ended">Ky kod fshirjeje nuk vlen më.</string>
+    <string name="system_preview_delete">Kodi për fshirjen e llogarisë</string>
+    <string name="sec_away">Fshije nëse mungoj</string>
+    <string name="sec_away_1">1 muaj</string>
+    <string name="sec_away_3">3 muaj</string>
+    <string name="sec_away_6">6 muaj</string>
+</resources>

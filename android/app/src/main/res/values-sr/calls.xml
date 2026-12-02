@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Долазни позив</string>
+    <string name="call_encrypted">SKAM · шифровано с краја на крај</string>
+    <string name="call_decline_description">Одбиј позив</string>
+    <string name="call_decline">Одбиј</string>
+    <string name="call_accept_description">Одговори на позив</string>
+    <string name="call_accept">Одговори</string>
+    <string name="call_channel_incoming">Долазни позиви</string>
+    <string name="call_channel_background">Долазни позиви у позадини</string>
+    <string name="call_channel_description">Долазни позиви у SKAM</string>
+    <string name="call_channel_sound">Мелодија долазног позива у SKAM</string>
+    <string name="call_notification_title">SKAM · Долазни позив</string>
+    <string name="call_notification_open">Додирните да отворите</string>
+    <string name="call_notification_return">Додирните да се вратите у позив</string>
+    <string name="call_channel">Позиви</string>
+    <string name="call_peer">Контакт</string>
+    <string name="call_active_title">Позив: %1$s</string>
+    <string name="msg_channel">Поруке</string>
+    <string name="msg_new">Нова порука</string>
+    <string name="msg_new_many">Нове поруке</string>
+    <string name="msg_new_from">%1$s: нова порука</string>
+    <string name="msg_new_many_from">%1$s: нове поруке</string>
+    <string name="msg_group">Порука у групи</string>
+    <string name="msg_from_new_peer">Од новог контакта</string>
+    <string name="msg_open_to_check">Отворите SKAM да проверите поруке</string>
+    <string name="share_photo">Подели фотографију</string>
+    <string name="biometric_enter_code">Унесите код</string>
+    <string name="wallet_open_title">Отвори новчаник</string>
+</resources>

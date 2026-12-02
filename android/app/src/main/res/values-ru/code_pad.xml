@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cp_delete_digit">Стереть цифру</string>
+    <string name="cp_other_length">У меня код другой длины</string>
+    <string name="cp_draw_a_pattern">Нарисовать графический ключ</string>
+    <string name="cp_enter_pin">Ввести ПИН-код</string>
+    <string name="cp_digits_entered">Введено цифр: %1$s</string>
+    <string name="cp_pattern_swipe_across_the">Графический ключ: проведите пальцем по точкам</string>
+</resources>

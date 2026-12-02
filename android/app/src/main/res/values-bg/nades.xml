@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Дим</string>
+    <string name="chats_nade_flash_name">Заслепяваща</string>
+    <string name="chats_nade_he_name">Граната</string>
+    <string name="chats_nade_smoke_hint">скрива съобщенията в дим</string>
+    <string name="chats_nade_flash_hint">заслепява всички, които гледат чата</string>
+    <string name="chats_nade_he_hint">взривява случайно съобщение</string>
+    <string name="panel_nades">Гранати</string>
+    <string name="nades_on">Гранати в тази група</string>
+    <string name="nades_how_often">Колко често може да хвърля всеки</string>
+    <string name="nades_own">Свое време…</string>
+    <string name="nades_own_value">Свое време: %s</string>
+    <string name="nades_own_title">Веднъж на</string>
+    <string name="nades_own_bad">От 5 секунди до 24 часа</string>
+    <string name="nades_h">ч</string>
+    <string name="nades_m">мин</string>
+    <string name="nades_s">с</string>
+    <string name="nades_hour">%d ч</string>
+    <string name="nades_min">%d мин</string>
+    <string name="nades_sec">%d с</string>
+    <string name="nades_who">Кой може да хвърля</string>
+    <string name="nades_who_note">Собственикът и админите — винаги. Участниците — онези, на които разрешите.</string>
+    <string name="nades_nobody">Собственикът и админите — винаги. Други участници още няма.</string>
+    <string name="nades_note">Гранатите са командите /дим, /флаш и /граната в чата на групата. Докато са изключени, никой не може да ги хвърля.</string>
+    <string name="group_nade_allow">Разрешаване на гранатите</string>
+    <string name="group_nade_deny">Забраняване на гранатите</string>
+    <string name="chats_nade_off">В тази група гранатите са изключени</string>
+    <string name="chats_nade_not_yours">Нямате право да хвърляте гранати в тази група</string>
+    <string name="chats_nade_wait">Следващата граната след %s</string>
+</resources>

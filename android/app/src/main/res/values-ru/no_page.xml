@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_page_phrase_failed">Не удалось открыть фразу восстановления</string>
+    <string name="no_page_copy_failed">Не удалось показать копию. Попробуйте ещё раз.</string>
+    <string name="no_page_offline">Нет соединения с сервером. Проверьте интернет и попробуйте ещё раз</string>
+    <string name="no_page_delete_failed">Не удалось открыть стирание. Попробуйте ещё раз.</string>
+    <string name="no_page_frame_offline">Нет связи. Рамка не изменилась.</string>
+    <string name="no_page_voice_failed">Не удалось войти в голосовой канал. Попробуйте ещё раз.</string>
+    <string name="no_page_report_data">Что собирается:\n• версия SKAM, версия Android и модель телефона;\n• размер экрана и часовой пояс;\n• была ли связь и шёл ли звонок в момент ошибки;\n• технический журнал приложения и место, где оно упало.\n\nЧто не собирается никогда:\n• тексты сообщений, фото, голосовые и файлы;\n• имена, ники и контакты;\n• ключи, фраза восстановления, коды и ПИН. Вместо ключей в журнале — короткий отпечаток, по которому их не восстановить.\n\nЗачем: только чтобы находить и исправлять ошибки. Отчёт хранится 30 дней и никому не передаётся.\n\nОтозвать согласие можно в любой момент: «Настройки → Помощь».</string>
+    <string name="no_page_terms_title">Перед использованием SKAM</string>
+    <string name="no_page_terms_accept">Принять и продолжить</string>
+    <string name="no_page_update_title">Обновите приложение</string>
+    <string name="no_page_update_text">Эта версия SKAM больше не подключается к серверу. Аккаунт и переписка остаются на телефоне — обновление ставится поверх приложения.</string>
+    <string name="no_page_update_play">Открыть Google Play</string>
+    <string name="no_page_suspended_title">Аккаунт заблокирован</string>
+    <string name="no_page_suspended_text">Аккаунт заблокирован администрацией SKAM. Пока блокировку не снимут, этот аккаунт не может входить, писать и звонить.</string>
+    <string name="no_page_suspended_kept">Переписка на этом телефоне не удалена.</string>
+    <string name="no_page_reports_title">Даёте согласие на сбор ошибок приложения?</string>
+    <string name="no_page_no">Нет</string>
+    <string name="no_page_restore_words">Ввести фразу</string>
+    <string name="no_page_restore_phone">Войти с другого телефона</string>
+    <string name="no_page_restore_window_failed">Не удалось открыть окно для фразы</string>
+    <string name="no_page_restore_again">Введите фразу ещё раз.</string>
+    <string name="no_page_restore_failed">Не удалось начать восстановление. Откройте SKAM заново.</string>
+    <string name="no_page_restore_not_found">Аккаунт с такими словами не найден. Проверьте каждое слово и попробуйте ещё раз.</string>
+    <string name="no_page_restore_offline">Не удалось проверить фразу: нет связи с сервером. Попробуйте ещё раз.</string>
+    <string name="no_page_create_failed">Не удалось начать создание аккаунта. Откройте SKAM заново.</string>
+    <string name="no_page_start_failed">Не удалось открыть SKAM. Повторите.</string>
+    <string name="doc_unavailable">Этого документа нет в приложении. Откройте app.skammessenger.com.</string>
+    <string name="doc_deletion_on_site">Отправить запрос на удаление на сайте</string>
+    <string name="no_page_setup_stopped">Создание аккаунта прервано. Откройте SKAM заново.</string>
+    <string name="no_page_deleted_title">Аккаунт удалён</string>
+    <string name="no_page_deleted_text">Этот аккаунт удалён. Открыть его больше нельзя.</string>
+    <!-- Leaving this phone only (the account stays on the server and the other phones). -->
+    <string name="sec_sign_out_here">Выйти на этом телефоне</string>
+    <string name="no_page_sign_out_failed">Не удалось выйти. Попробуйте ещё раз.</string>
+    <string name="no_page_revoked_unconfirmed">Сервер не принимает этот телефон, но подтвердить, что его отключили, не удалось. Попробуйте позже.</string>
+    <!-- A removed phone's record taken off the devices list (its bin). -->
+    <string name="sec_device_forget">Убрать из списка</string>
+    <!-- The reply banner's heading over the quote, and the forward sheet's search. -->
+    <string name="chats_reply_to">В ответ %1$s</string>
+    <string name="chats_reply_to_self">В ответ себе</string>
+    <string name="forward_search_hint">Искать…</string>
+    <string name="entry_prep_offline">Нет связи с сервером SKAM. Проверьте интернет — SKAM повторит сам.</string>
+    <string name="entry_prep_close_app">Закрыть SKAM</string>
+    <string name="wallet_still_closing">Кошелёк ещё закрывается — секунду…</string>
+</resources>

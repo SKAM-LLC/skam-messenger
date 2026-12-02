@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Restrictions by the SKAM administration (chats/Restriction.kt). -->
+<resources>
+    <string name="restrict_level_contacts">Contacts only</string>
+    <string name="restrict_level_silent">No messages or calls</string>
+    <string name="restrict_level_readonly">Read only</string>
+    <string name="restrict_level_full">Full block</string>
+    <string name="restrict_title">Restrict %1$s</string>
+    <string name="restrict_apply">Apply</string>
+    <string name="restrict_lift">Lift</string>
+    <string name="restrict_done">Restriction set</string>
+    <string name="restrict_lifted">Restriction lifted</string>
+    <string name="restrict_skam">Restrict in SKAM</string>
+    <string name="restrict_now">Restriction: %1$s</string>
+    <string name="restricted_title">Account restricted</string>
+    <string name="restricted_reason">Reason: %1$s</string>
+    <string name="restricted_since">Since %1$s</string>
+    <string name="restricted_appeal">Appeal</string>
+    <string name="restricted_ok">OK</string>
+    <string name="restricted_lifted">Account restrictions lifted</string>
+    <string name="restrict_term">Duration</string>
+    <string name="restrict_days_7">7 days</string>
+    <string name="restrict_days_30">30 days</string>
+    <string name="restrict_days_none">Until lifted</string>
+    <string name="restricted_until">Until %1$s</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="channel_members">
+        <item quantity="one">%1$s membre</item>
+        <item quantity="other">%1$s membres</item>
+    </plurals>
+    <string name="channel_join">Uneix-te</string>
+    <string name="channel_notify_on">Activa les notificacions</string>
+    <string name="channel_notify_off">Desactiva les notificacions</string>
+    <string name="channel_leave">Surt del canal</string>
+    <string name="channel_leave_title">Voleu sortir del canal?</string>
+    <string name="channel_leave_text">Desapareixerà dels vostres xats. Per tornar-hi, cerqueu SKAM als xats.</string>
+    <string name="channel_failed">No ha funcionat. Comproveu la connexió i torneu-ho a provar.</string>
+    <string name="channel_replay">Repeteix l’animació</string>
+    <string name="channel_menu">Menú del canal</string>
+    <string name="channel_news_notices">Novetats de SKAM</string>
+</resources>

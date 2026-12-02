@@ -1,0 +1,68 @@
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+
+// Keep the official Java/Android binding; replace its obsolete native core with
+// the signed upstream source build. Never resolve the unpatched AAR at runtime.
+configurations {
+    sodiumAndroidWrapper {
+        canBeConsumed = false
+        transitive = false
+    }
+}
+
+def sodiumDirectory = rootProject.file('native/libsodium/1.0.21')
+def sodiumManifest = new File(sodiumDirectory, 'provenance.json')
+def expectedAbis = ['arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'] as Set
+def sha256 = { File file ->
+    def digest = MessageDigest.getInstance('SHA-256')
+    file.withInputStream { stream ->
+        byte[] buffer = new byte[65536]
+        int count
+        while ((count = stream.read(buffer)) > 0) digest.update(buffer, 0, count)
+    }
+    digest.digest().encodeHex().toString()
+}
+
+tasks.register('preparePatchedSodiumAar', Zip) {
+    archiveFileName = 'lazysodium-android-5.2.0-sodium-1.0.21.aar'
+    destinationDirectory = layout.buildDirectory.dir('generated/native-dependencies')
+    reproducibleFileOrder = true
+    preserveFileTimestamps = false
+    inputs.file(sodiumManifest)
+    inputs.files(configurations.sodiumAndroidWrapper)
+    from({ zipTree(configurations.sodiumAndroidWrapper.singleFile) }) {
+        exclude 'jni/**'
+    }
+    from(sodiumDirectory) {
+        include '*/libsodium.so'
+        into 'jni'
+    }
+    from(new File(sodiumDirectory, 'LICENSE')) {
+        // AAR root META-INF is not copied to an APK; assets preserve the notice.
+        into 'assets/licenses/libsodium-1.0.21'
+    }
+    doFirst {
+        if (sha256(configurations.sodiumAndroidWrapper.singleFile) !=
+                'b5378c1d9db2573d61b304e89cf83db187a05c3e4ff081d9b2ef3d0bb00ca314') {
+            throw new GradleException('Official Lazysodium AAR checksum mismatch')
+        }
+        def provenance = new JsonSlurper().parse(sodiumManifest)
+        if (provenance.source.version != '1.0.21' ||
+                provenance.source.sha256 != '9e4285c7a419e82dedb0be63a72eea357d6943bc3e28e6735bf600dd4883feaf' ||
+                provenance.source.minisignVerified != true || provenance.api != 24 ||
+                provenance.libraries.keySet() != expectedAbis) {
+            throw new GradleException('Unexpected native sodium source provenance or ABI set')
+        }
+        def actualFiles = fileTree(sodiumDirectory).matching { include '**/*.so' }.files
+        if (actualFiles.size() != expectedAbis.size()) {
+            throw new GradleException('Missing or extra native sodium libraries')
+        }
+        expectedAbis.each { abi ->
+            def binary = new File(sodiumDirectory, "${abi}/libsodium.so")
+            if (!binary.isFile() || java.nio.file.Files.isSymbolicLink(binary.toPath()) ||
+                    sha256(binary) != provenance.libraries[abi]) {
+                throw new GradleException("Native sodium checksum mismatch for ${abi}; rebuild from the pinned source")
+            }
+        }
+    }
+}

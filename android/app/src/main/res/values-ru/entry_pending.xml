@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Russian first; these join entry.xml and the other languages in the later language pass. -->
+<resources>
+    <string name="entry_delete_confirm_title">Удалить навсегда?</string>
+    <string name="entry_delete_confirm_text">Аккаунт «%1$s» и вся переписка будут удалены на сервере и с этого телефона. Вернуть их будет нельзя.</string>
+    <string name="entry_delete_confirm_code">Введите код SKAM, чтобы подтвердить удаление.</string>
+    <string name="entry_delete_confirm_check">Я понимаю, что это нельзя отменить</string>
+    <string name="entry_delete_confirm_button">Удалить навсегда</string>
+    <string name="entry_delete_wrong_code">Неверный код</string>
+    <string name="entry_delete_backoff">Слишком много попыток. Подождите и попробуйте снова.</string>
+    <string name="entry_delete_confirm_ok">Подтвердить</string>
+</resources>

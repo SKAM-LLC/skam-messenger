@@ -1,0 +1,15 @@
+{
+  "crate": "skam-ratchet",
+  "vodozemac": { "version": "0.11.1", "sha256": "9e322119358132f5fa8e529de9ed9af4cd67ae71ffc6f12c133f75d5c4ec9637" },
+  "vodozemacFeatures": ["precomputed-tables", "experimental-session-config"],
+  "rust": "1.98.1",
+  "ndk": "29.0.14206865",
+  "api": 24,
+  "cargoLockSha256": "3f98f021911c6504eb24729752e0ebd728bfd75bbf49e2b9d6e5d6178fc1bc14",
+  "libraries": {
+    "arm64-v8a": "17b5449fc9e969e1cb719f89be4aef5e3ae098930e6f1fad664fe3ae0f77b2c6",
+    "armeabi-v7a": "e50db5a38d37ecf9684dd52af89b6110f447173f6c1f2d717050d75e94eb538a",
+    "x86_64": "5994c835a55d12216ca238d79d181c8d364a7bbaf2ffa42b412e05998c20cb45",
+    "x86": "f40f85c0787adc07dcc89912e450c25dcaf4373a9a5928ce77e4f363e39b29b1"
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Paskyros ištrynimas svetainėje. Kodas: %1$s. Jei tai ne jūs, nieko nedarykite: be kodo paskyra nebus ištrinta.</string>
+    <string name="system_delete_ended">Šis ištrynimo kodas nebegalioja.</string>
+    <string name="system_preview_delete">Paskyros ištrynimo kodas</string>
+    <string name="sec_away">Ištrinti, jei manęs nėra</string>
+    <string name="sec_away_1">1 mėnuo</string>
+    <string name="sec_away_3">3 mėnesiai</string>
+    <string name="sec_away_6">6 mėnesiai</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_tone_encrypted">End-to-end encrypted</string>
+    <string name="call_tone_incoming_audio">Incoming audio call</string>
+    <item type="id" name="call_tone_applied" />
+    <item type="id" name="call_status" />
+</resources>

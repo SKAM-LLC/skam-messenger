@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM i enkripton bisedat tuaja drejtpërdrejt në telefon. Nuk ka regjistrim: mjafton një emër.</string>
+    <string name="entry2_create">Krijo llogari</string>
+    <string name="entry2_have">Kam tashmë një llogari</string>
+    <string name="entry2_name_title">Si quheni?</string>
+    <string name="entry2_name_hint">Emri</string>
+    <string name="entry2_agree">Pranoj %1$s dhe %2$s</string>
+    <string name="entry2_terms_link">Kushtet e përdorimit</string>
+    <string name="entry2_privacy_link">Politikën e privatësisë</string>
+    <string name="entry2_name_empty">Shkruani një emër</string>
+    <string name="entry2_agree_needed">Pranoni fillimisht kushtet</string>
+    <string name="entry2_lock_title">Aktivizoni kyçjen e ekranit</string>
+    <string name="entry2_lock_text">Përndryshe kushdo që merr telefonin hap SKAM dhe lexon bisedat tuaja.</string>
+    <string name="entry2_lock_settings">Hap cilësimet</string>
+    <string name="entry2_lock_skip">Vazhdo pa kyçje</string>
+    <string name="entry2_ret_title">Hyni në llogarinë tuaj</string>
+    <string name="entry2_ret_sub">Si ta sjellim në këtë telefon?</string>
+    <string name="entry2_ret_words">Me frazën e rikuperimit</string>
+    <string name="entry2_ret_words_sub">12 ose 24 fjalët që keni shënuar</string>
+    <string name="entry2_ret_link">Nga një telefon tjetër</string>
+    <string name="entry2_ret_link_sub">Nëse SKAM është i hapur te i vjetri, me kodin e tij QR</string>
+    <string name="entry2_ret_note">Pa frazë dhe pa telefonin e vjetër? Atëherë llogaria nuk mund të kthehet: as ne nuk i kemi çelësat e saj.</string>
+    <string name="entry2_ret_new">Krijo një llogari të re</string>
+    <string name="entry2_make_new_s">Çelësat mbeten në këtë telefon.</string>
+    <string name="entry2_make_words_s">Çelësat llogariten nga fraza drejtpërdrejt në telefon.</string>
+    <string name="entry2_make_link_t">Po transferohet llogaria…</string>
+    <string name="entry2_make_link_s">Çelësat shkojnë nga telefoni në telefon të enkriptuar.</string>
+    <string name="entry2_skip">Kapërce</string>
+    <string name="entry2_next">Tjetër</string>
+    <string name="entry2_write">Shënoni frazën</string>
+    <string name="entry2_tut1_t">Private</string>
+    <string name="entry2_tut1_x">Mesazhet, thirrjet dhe skedarët enkriptohen në telefonin tuaj. Vetëm personi me të cilin flisni mund t\'i lexojë. As ne nuk mundemi.</string>
+    <string name="entry2_tut_server">serveri sheh</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Shihemi në 8?</item>
+        <item>Kodi i derës është 4127</item>
+        <item>Do të jem aty për 10 minuta</item>
+    </string-array>
+    <string name="entry2_tut2_t">Pa linjë</string>
+    <string name="entry2_tut2_x">Nuk ka internet? Mesazhet shkojnë përmes Wi-Fi dhe Bluetooth, po aq të enkriptuara.</string>
+    <string name="entry2_tut2_hint">Aktivizojeni paraprakisht te profili i kontaktit.</string>
+    <string name="entry2_tut3_t">Vetëm tuajat</string>
+    <string name="entry2_tut3_x">Çelësat e llogarisë ruhen vetëm në këtë telefon. Llogaria transferohet me kod QR nga telefoni i vjetër; pa të, vetëm me frazën e rikuperimit. Shënojeni.</string>
+    <string name="entry2_phrase_t">Fraza e rikuperimit</string>
+    <string name="entry2_phrase_s">Fjalët me radhë. Shënojini në letër — ato janë fraza e llogarisë dhe e portofolit të saj.</string>
+    <string name="entry2_phrase_show">Shfaq fjalët</string>
+    <string name="entry2_phrase_wrote">I kam shënuar</string>
+    <string name="entry2_check_t">Të kontrollojmë</string>
+    <string name="entry2_check_s">Zgjidhni fjalët nën këta numra.</string>
+    <string name="entry2_check_wrong">Fjala nr. %1$d është ndryshe. Kontrolloni shënimin tuaj.</string>
+    <string name="entry2_check_done">U krye</string>
+    <string name="entry2_pin_t">Mbrojeni hyrjen</string>
+    <string name="entry2_pin_x">SKAM tani hapet pa kod - e ruan vetëm kyçja e ekranit të telefonit. Me një kod PIN askush tjetër nuk i hap bisedat tuaja, dhe fraza e rikuperimit e portofoli hapen vetëm me të.</string>
+    <string name="entry2_pin_hint">Mund ta aktivizoni edhe më vonë: Cilësimet → Siguria.</string>
+    <string name="entry2_pin_go">Vendos kodin PIN</string>
+    <string name="entry2_pin_finger">Kodi PIN dhe gjurma e gishtit</string>
+    <string name="entry2_pin_later">Më vonë</string>
+    <string name="entry2_done_new">Mirë se vini!</string>
+    <string name="entry2_done_back">Mirë se u kthyet!</string>
+    <string name="entry2_done_open">Hap bisedat</string>
+    <string name="entry2_words_s">Shkruani fjalët e frazës me radhë: 12 për llogaritë më të reja, 24 për ato të krijuara më parë. Kontrollohen në këtë telefon dhe nuk dërgohen askund.</string>
+    <string name="entry2_words_go">Hyr</string>
+    <string name="entry2_words_count">Futur %1$d nga %2$d</string>
+    <string name="entry2_words_need">Duhen %1$d fjalë, tani ka %2$d.</string>
+    <string name="entry2_words_unknown">Fjala nr. %1$d nuk është në listën e fjalëve të frazës. Kontrolloni drejtshkrimin.</string>
+    <string name="entry2_words_checksum">Fraza nuk del: kontrolloni fjalët dhe radhën e tyre.</string>
+    <string name="entry2_link_ttl">Kodi vlen për 5 minuta</string>
+    <string name="entry2_words_12">12 fjalë</string>
+    <string name="entry2_words_24">24 fjalë</string>
+    <string name="entry2_phrase_s24">24 fjalë me radhë. Shënojini në letër.</string>
+    <string name="entry2_words_checksum12">Fjalët nuk përputhen: kontrolloni secilën dhe radhën. Nëse fraza juaj ka 24 fjalë, zgjidhni «24 fjalë».</string>
+</resources>

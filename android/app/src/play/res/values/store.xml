@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Google Play build: Store.play is true here. -->
+    <bool name="play_store">true</bool>
+    <!-- The wallet is in the Play build again (the company's developer account). false leaves out the
+         wallet, gifts, pots and WalletConnect again; then also put the wallet's removals back into src/play's manifest
+         (commit 4d624e4f) and WALLET=false in public/js/config.js. -->
+    <bool name="play_wallet">true</bool>
+    <!-- Never true in a Play release: the test build alone turns it on (scripts/make-play-build.cjs test). -->
+    <bool name="test_pots">false</bool>
+</resources>

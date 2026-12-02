@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM šifrira vaše klepete kar v telefonu. Brez registracije: dovolj je ime.</string>
+    <string name="entry2_create">Ustvari račun</string>
+    <string name="entry2_have">Račun že imam</string>
+    <string name="entry2_name_title">Kako vam je ime?</string>
+    <string name="entry2_name_hint">Ime</string>
+    <string name="entry2_agree">Strinjam se z dokumentoma %1$s in %2$s</string>
+    <string name="entry2_terms_link">Pogoji uporabe</string>
+    <string name="entry2_privacy_link">Pravilnik o zasebnosti</string>
+    <string name="entry2_name_empty">Vnesite ime</string>
+    <string name="entry2_agree_needed">Najprej sprejmite pogoje</string>
+    <string name="entry2_lock_title">Vklopite zaklep zaslona</string>
+    <string name="entry2_lock_text">Sicer SKAM odpre in vaše klepete prebere vsak, ki vzame telefon v roke.</string>
+    <string name="entry2_lock_settings">Odpri nastavitve</string>
+    <string name="entry2_lock_skip">Nadaljuj brez zaklepa</string>
+    <string name="entry2_ret_title">Prijava v račun</string>
+    <string name="entry2_ret_sub">Kako ga prenesemo na ta telefon?</string>
+    <string name="entry2_ret_words">Z obnovitveno frazo</string>
+    <string name="entry2_ret_words_sub">12 ali 24 besed, ki ste si jih zapisali</string>
+    <string name="entry2_ret_link">Iz drugega telefona</string>
+    <string name="entry2_ret_link_sub">Če je na starem odprt SKAM, z njegovo kodo QR</string>
+    <string name="entry2_ret_note">Nimate fraze in starega telefona? Potem se račun ne more vrniti: tudi mi nimamo njegovih ključev.</string>
+    <string name="entry2_ret_new">Ustvari nov račun</string>
+    <string name="entry2_make_new_s">Ključi ostanejo na tem telefonu.</string>
+    <string name="entry2_make_words_s">Ključi se izpeljejo iz fraze kar na telefonu.</string>
+    <string name="entry2_make_link_t">Selitev računa …</string>
+    <string name="entry2_make_link_s">Ključi potujejo od telefona do telefona šifrirani.</string>
+    <string name="entry2_skip">Preskoči</string>
+    <string name="entry2_next">Naprej</string>
+    <string name="entry2_write">Zapiši frazo</string>
+    <string name="entry2_tut1_t">Zasebno</string>
+    <string name="entry2_tut1_x">Sporočila, klici in datoteke se šifrirajo na vašem telefonu. Preberejo jih lahko samo tisti, s katerim se pogovarjate. Niti mi ne.</string>
+    <string name="entry2_tut_server">strežnik vidi</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Se vidimo ob 8?</item>
+        <item>Koda za vrata je 4127</item>
+        <item>Čez 10 minut sem tam</item>
+    </string-array>
+    <string name="entry2_tut2_t">Brez povezave</string>
+    <string name="entry2_tut2_x">Brez interneta? Sporočila gredo prek Wi-Fi in Bluetooth, enako šifrirana.</string>
+    <string name="entry2_tut2_hint">Vklopite to vnaprej v profilu stika.</string>
+    <string name="entry2_tut3_t">Samo vaše</string>
+    <string name="entry2_tut3_x">Ključi računa so shranjeni samo na tem telefonu. Račun se prenese s kodo QR iz starega telefona; brez nje samo z obnovitveno frazo. Zapišite si jo.</string>
+    <string name="entry2_phrase_t">Obnovitvena fraza</string>
+    <string name="entry2_phrase_s">Besede po vrsti. Zapišite si jih na papir — to je fraza računa in njegove denarnice.</string>
+    <string name="entry2_phrase_show">Pokaži besede</string>
+    <string name="entry2_phrase_wrote">Zapisal(a) sem si jih</string>
+    <string name="entry2_check_t">Preverimo</string>
+    <string name="entry2_check_s">Izberite besede pod temi številkami.</string>
+    <string name="entry2_check_wrong">Beseda št. %1$d je drugačna. Preverite svoj zapis.</string>
+    <string name="entry2_check_done">Končano</string>
+    <string name="entry2_pin_t">Zaščitite vstop</string>
+    <string name="entry2_pin_x">SKAM se zdaj odpre brez kode — varuje ga samo zaklep zaslona telefona. S kodo PIN vaših klepetov nihče drug ne odpre, obnovitvena fraza in denarnica pa se odpreta samo z njo.</string>
+    <string name="entry2_pin_hint">Vklopite jo lahko tudi pozneje: Nastavitve → Varnost.</string>
+    <string name="entry2_pin_go">Nastavi kodo PIN</string>
+    <string name="entry2_pin_finger">Koda PIN in prstni odtis</string>
+    <string name="entry2_pin_later">Pozneje</string>
+    <string name="entry2_done_new">Dobrodošli!</string>
+    <string name="entry2_done_back">Dobrodošli nazaj!</string>
+    <string name="entry2_done_open">Odpri klepete</string>
+    <string name="entry2_words_s">Vnesite besede fraze po vrsti: 12 za novejše račune, 24 za prej ustvarjene. Preverijo se na tem telefonu in se nikamor ne pošiljajo.</string>
+    <string name="entry2_words_go">Prijava</string>
+    <string name="entry2_words_count">Vneseno %1$d od %2$d</string>
+    <string name="entry2_words_need">Potrebnih je %1$d besed, zdaj jih je %2$d.</string>
+    <string name="entry2_words_unknown">Besede št. %1$d ni na seznamu besed fraze. Preverite črkovanje.</string>
+    <string name="entry2_words_checksum">Fraza ne ustreza: preverite besede in njihovo zaporedje.</string>
+    <string name="entry2_link_ttl">Koda velja 5 minut</string>
+    <string name="entry2_words_12">12 besed</string>
+    <string name="entry2_words_24">24 besed</string>
+    <string name="entry2_phrase_s24">24 besed po vrsti. Zapišite si jih na papir.</string>
+    <string name="entry2_words_checksum12">Besede ne ustrezajo: preverite vsako in njihovo zaporedje. Če ima vaša fraza 24 besed, izberite «24 besed».</string>
+</resources>

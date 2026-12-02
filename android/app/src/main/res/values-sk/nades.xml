@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Dym</string>
+    <string name="chats_nade_flash_name">Oslepujúci granát</string>
+    <string name="chats_nade_he_name">Výbušný granát</string>
+    <string name="chats_nade_smoke_hint">skryje správy v dyme</string>
+    <string name="chats_nade_flash_hint">oslepí všetkých, ktorí sledujú chat</string>
+    <string name="chats_nade_he_hint">vyhodí do vzduchu náhodnú správu</string>
+    <string name="panel_nades">Granáty</string>
+    <string name="nades_on">Granáty v tejto skupine</string>
+    <string name="nades_how_often">Ako často môže každý hádzať</string>
+    <string name="nades_own">Vlastný čas…</string>
+    <string name="nades_own_value">Vlastný: %s</string>
+    <string name="nades_own_title">Raz za</string>
+    <string name="nades_own_bad">Od 5 sekúnd do 24 hodín</string>
+    <string name="nades_h">h</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d h</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Kto môže hádzať</string>
+    <string name="nades_who_note">Vždy majiteľ a správcovia. Členovia: tí, ktorých povolíte.</string>
+    <string name="nades_nobody">Vždy majiteľ a správcovia. Zatiaľ tu nie sú žiadni ďalší členovia.</string>
+    <string name="nades_note">Granáty sú príkazy /smoke, /flash a /he v chate skupiny. Kým sú vypnuté, nikto ich nemôže hodiť.</string>
+    <string name="group_nade_allow">Povoliť granáty</string>
+    <string name="group_nade_deny">Zakázať granáty</string>
+    <string name="chats_nade_off">Granáty sú v tejto skupine vypnuté</string>
+    <string name="chats_nade_not_yours">V tejto skupine nemáte povolené hádzať granáty</string>
+    <string name="chats_nade_wait">Ďalší granát o %s</string>
+</resources>

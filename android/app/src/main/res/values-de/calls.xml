@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Eingehender Anruf</string>
+    <string name="call_encrypted">SKAM · Ende-zu-Ende-verschlüsselt</string>
+    <string name="call_decline_description">Anruf ablehnen</string>
+    <string name="call_decline">Ablehnen</string>
+    <string name="call_accept_description">Anruf annehmen</string>
+    <string name="call_accept">Annehmen</string>
+    <string name="call_channel_incoming">Eingehende Anrufe</string>
+    <string name="call_channel_background">Eingehende Anrufe im Hintergrund</string>
+    <string name="call_channel_description">Eingehende Anrufe in SKAM</string>
+    <string name="call_channel_sound">Klingelton für eingehende Anrufe in SKAM</string>
+    <string name="call_notification_title">SKAM · Eingehender Anruf</string>
+    <string name="call_notification_open">Zum Öffnen tippen</string>
+    <string name="call_notification_return">Tippen, um zum Anruf zurückzukehren</string>
+    <string name="call_channel">Anrufe</string>
+    <string name="call_peer">Kontakt</string>
+    <string name="call_active_title">Anruf: %1$s</string>
+    <string name="msg_channel">Nachrichten</string>
+    <string name="msg_new">Neue Nachricht</string>
+    <string name="msg_new_many">Neue Nachrichten</string>
+    <string name="msg_new_from">%1$s: neue Nachricht</string>
+    <string name="msg_new_many_from">%1$s: neue Nachrichten</string>
+    <string name="msg_group">Nachricht in einer Gruppe</string>
+    <string name="msg_from_new_peer">Von einem neuen Kontakt</string>
+    <string name="msg_open_to_check">SKAM öffnen, um Ihre Nachrichten zu lesen</string>
+    <string name="share_photo">Foto teilen</string>
+    <string name="biometric_enter_code">Code eingeben</string>
+    <string name="wallet_open_title">Wallet öffnen</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Dim</string>
+    <string name="chats_nade_flash_name">Zasljepljujuća granata</string>
+    <string name="chats_nade_he_name">Fragmentacijska granata</string>
+    <string name="chats_nade_smoke_hint">skriva poruke u dimu</string>
+    <string name="chats_nade_flash_hint">zasljepljuje sve koji gledaju razgovor</string>
+    <string name="chats_nade_he_hint">diže u zrak nasumičnu poruku</string>
+    <string name="panel_nades">Granate</string>
+    <string name="nades_on">Granate u ovoj grupi</string>
+    <string name="nades_how_often">Koliko često svako smije bacati</string>
+    <string name="nades_own">Vaše vrijeme…</string>
+    <string name="nades_own_value">Vaše: %s</string>
+    <string name="nades_own_title">Jednom u</string>
+    <string name="nades_own_bad">Od 5 sekundi do 24 sata</string>
+    <string name="nades_h">h</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d h</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Ko smije bacati</string>
+    <string name="nades_who_note">Vlasnik i administratori uvijek. Članovi: oni koje dozvolite.</string>
+    <string name="nades_nobody">Vlasnik i administratori uvijek. Drugih članova još nema.</string>
+    <string name="nades_note">Granate su naredbe /smoke, /flash i /he u grupnom razgovoru. Dok su isključene, niko ih ne može bacati.</string>
+    <string name="group_nade_allow">Dozvoli granate</string>
+    <string name="group_nade_deny">Zabrani granate</string>
+    <string name="chats_nade_off">Granate su u ovoj grupi isključene</string>
+    <string name="chats_nade_not_yours">Ne smijete bacati granate u ovoj grupi</string>
+    <string name="chats_nade_wait">Sljedeća granata za %s</string>
+</resources>

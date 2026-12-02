@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Sletning af kontoen på hjemmesiden. Kode: %1$s. Hvis det ikke var dig, så gør ingenting: uden koden slettes kontoen ikke.</string>
+    <string name="system_delete_ended">Denne sletningskode virker ikke længere.</string>
+    <string name="system_preview_delete">Kode til sletning af kontoen</string>
+    <string name="sec_away">Slet ved fravær</string>
+    <string name="sec_away_1">1 måned</string>
+    <string name="sec_away_3">3 måneder</string>
+    <string name="sec_away_6">6 måneder</string>
+</resources>

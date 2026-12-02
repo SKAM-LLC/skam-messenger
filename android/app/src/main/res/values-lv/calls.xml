@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Ienākošs zvans</string>
+    <string name="call_encrypted">SKAM · pilnīga šifrēšana</string>
+    <string name="call_decline_description">Noraidīt zvanu</string>
+    <string name="call_decline">Noraidīt</string>
+    <string name="call_accept_description">Atbildēt uz zvanu</string>
+    <string name="call_accept">Atbildēt</string>
+    <string name="call_channel_incoming">Ienākošie zvani</string>
+    <string name="call_channel_background">Ienākošie zvani fonā</string>
+    <string name="call_channel_description">Ienākošie zvani SKAM</string>
+    <string name="call_channel_sound">Ienākošā zvana skaņa SKAM</string>
+    <string name="call_notification_title">SKAM · Ienākošs zvans</string>
+    <string name="call_notification_open">Pieskarieties, lai atvērtu</string>
+    <string name="call_notification_return">Pieskarieties, lai atgrieztos zvanā</string>
+    <string name="call_channel">Zvani</string>
+    <string name="call_peer">Kontakts</string>
+    <string name="call_active_title">Zvans: %1$s</string>
+    <string name="msg_channel">Ziņas</string>
+    <string name="msg_new">Jauna ziņa</string>
+    <string name="msg_new_many">Jaunas ziņas</string>
+    <string name="msg_new_from">%1$s: jauna ziņa</string>
+    <string name="msg_new_many_from">%1$s: jaunas ziņas</string>
+    <string name="msg_group">Ziņa grupā</string>
+    <string name="msg_from_new_peer">No jauna kontakta</string>
+    <string name="msg_open_to_check">Atveriet SKAM, lai pārbaudītu ziņas</string>
+    <string name="share_photo">Kopīgot foto</string>
+    <string name="biometric_enter_code">Ievadiet kodu</string>
+    <string name="wallet_open_title">Atvērt maku</string>
+</resources>

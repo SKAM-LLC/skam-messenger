@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Restrictions by the SKAM administration (chats/Restriction.kt). -->
+<resources>
+    <string name="restrict_level_contacts">Только контакты</string>
+    <string name="restrict_level_silent">Без сообщений и звонков</string>
+    <string name="restrict_level_readonly">Только чтение</string>
+    <string name="restrict_level_full">Полная блокировка</string>
+    <string name="restrict_title">Ограничить: %1$s</string>
+    <string name="restrict_apply">Применить</string>
+    <string name="restrict_lift">Снять</string>
+    <string name="restrict_done">Ограничение установлено</string>
+    <string name="restrict_lifted">Ограничение снято</string>
+    <string name="restrict_skam">Ограничить в SKAM</string>
+    <string name="restrict_now">Ограничение: %1$s</string>
+    <string name="restricted_title">Аккаунт ограничен</string>
+    <string name="restricted_reason">Причина: %1$s</string>
+    <string name="restricted_since">С %1$s</string>
+    <string name="restricted_appeal">Обжаловать</string>
+    <string name="restricted_ok">Понятно</string>
+    <string name="restricted_lifted">Ограничения аккаунта сняты</string>
+    <string name="restrict_term">Срок</string>
+    <string name="restrict_days_7">7 дней</string>
+    <string name="restrict_days_30">30 дней</string>
+    <string name="restrict_days_none">Бессрочно</string>
+    <string name="restricted_until">До %1$s</string>
+</resources>

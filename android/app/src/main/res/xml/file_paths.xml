@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Security audit 2026-11-23 (finding 7): only the two cache folders the app hands to other apps - a photo shared from the
+     viewer (PhotoActions.share) and the system camera's shot for a chat (NativeTextPlugin.takeChatPhoto); the whole external
+     and cache folders were offered before. -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="shared" path="shared/" />
+    <cache-path name="camera" path="camera/" />
+</paths>

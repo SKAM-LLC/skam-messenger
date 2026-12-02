@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Usuwanie konta na stronie. Kod: %1$s. Jeśli to nie Ty, nic nie rób: bez kodu konto nie zostanie usunięte.</string>
+    <string name="system_delete_ended">Ten kod usuwania już nie działa.</string>
+    <string name="system_preview_delete">Kod do usunięcia konta</string>
+    <string name="sec_away">Usuń, jeśli mnie nie ma</string>
+    <string name="sec_away_1">1 miesiąc</string>
+    <string name="sec_away_3">3 miesiące</string>
+    <string name="sec_away_6">6 miesięcy</string>
+</resources>

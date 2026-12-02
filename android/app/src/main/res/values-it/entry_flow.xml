@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="entry2_agree">Accetto le %1$s e l’%2$s</string>
+    <string name="entry2_agree_needed">Prima accetti le condizioni</string>
+    <string name="entry2_check_done">Fatto</string>
+    <string name="entry2_check_s">Scelga le parole che corrispondono a questi numeri.</string>
+    <string name="entry2_check_t">Verifichiamo</string>
+    <string name="entry2_check_wrong">La parola n. %1$d è diversa. Controlli i suoi appunti.</string>
+    <string name="entry2_create">Crea account</string>
+    <string name="entry2_done_back">Bentornato/a!</string>
+    <string name="entry2_done_new">Benvenuto/a!</string>
+    <string name="entry2_done_open">Apri le chat</string>
+    <string name="entry2_have">Ho già un account</string>
+    <string name="entry2_lead">SKAM cifra le sue chat direttamente sul telefono. Non c’è registrazione: basta un nome.</string>
+    <string name="entry2_link_ttl">Il codice è valido per 5 minuti</string>
+    <string name="entry2_lock_settings">Apri le impostazioni</string>
+    <string name="entry2_lock_skip">Continua senza blocco</string>
+    <string name="entry2_lock_text">Altrimenti chiunque prenda il telefono apre SKAM e legge le sue chat.</string>
+    <string name="entry2_lock_title">Attivi il blocco schermo</string>
+    <string name="entry2_make_link_s">Le chiavi passano da un telefono all’altro in forma cifrata.</string>
+    <string name="entry2_make_link_t">Trasferimento dell’account…</string>
+    <string name="entry2_make_new_s">Le chiavi restano su questo telefono.</string>
+    <string name="entry2_make_words_s">Le chiavi vengono ricavate dalla frase direttamente sul telefono.</string>
+    <string name="entry2_name_empty">Inserisca un nome</string>
+    <string name="entry2_name_hint">Nome</string>
+    <string name="entry2_name_title">Come si chiama?</string>
+    <string name="entry2_next">Avanti</string>
+    <string name="entry2_phrase_s">24 parole in ordine. Le scriva su carta.</string>
+    <string name="entry2_phrase_show">Mostra le parole</string>
+    <string name="entry2_phrase_t">Frase di recupero</string>
+    <string name="entry2_phrase_wrote">Le ho scritte</string>
+    <string name="entry2_privacy_link">Informativa sulla privacy</string>
+    <string name="entry2_ret_link">Da un altro telefono</string>
+    <string name="entry2_ret_link_sub">Se SKAM è aperto sul vecchio, con il suo codice QR</string>
+    <string name="entry2_ret_new">Crea un nuovo account</string>
+    <string name="entry2_ret_note">Senza frase e senza il vecchio telefono? Allora l’account non si può recuperare: nemmeno noi abbiamo le sue chiavi.</string>
+    <string name="entry2_ret_sub">Come lo portiamo su questo telefono?</string>
+    <string name="entry2_ret_title">Acceda al suo account</string>
+    <string name="entry2_ret_words">Con la frase di recupero</string>
+    <string name="entry2_ret_words_sub">Le 24 parole che ha scritto</string>
+    <string name="entry2_skip">Salta</string>
+    <string name="entry2_terms_link">Condizioni d’uso</string>
+    <string name="entry2_tut1_t">Privato</string>
+    <string name="entry2_tut1_x">Messaggi, chiamate e file sono cifrati sul suo telefono. Solo la persona con cui parla può leggerli. Nemmeno noi.</string>
+    <string name="entry2_tut2_hint">Lo attivi prima nel profilo del contatto.</string>
+    <string name="entry2_tut2_t">Offline</string>
+    <string name="entry2_tut2_x">Niente internet? Nessun problema: invii i suoi pensieri, ugualmente cifrati, via Wi-Fi e Bluetooth.</string>
+    <string name="entry2_tut3_t">Solo suo</string>
+    <string name="entry2_tut3_x">Le chiavi dell’account sono conservate solo su questo dispositivo e da nessun’altra parte. Il trasferimento dell’account e la connessione di nuovi dispositivi funzionano solo con la frase di recupero. Non la perda ;)</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Ci vediamo alle 8?</item>
+        <item>Il codice del portone è 4127</item>
+        <item>Arrivo tra 10 minuti</item>
+    </string-array>
+    <string name="entry2_tut_server">il server vede</string>
+    <string name="entry2_words_checksum">La frase non è valida: controlli le parole e il loro ordine.</string>
+    <string name="entry2_words_count">Inserite %1$d su %2$d</string>
+    <string name="entry2_words_go">Accedi</string>
+    <string name="entry2_words_need">Servono %1$d parole, ora sono %2$d.</string>
+    <string name="entry2_words_s">Inserisca le 24 parole in ordine. Vengono verificate su questo telefono e non vengono inviate da nessuna parte.</string>
+    <string name="entry2_words_unknown">La parola n. %1$d non è nell’elenco delle parole della frase. Controlli l’ortografia.</string>
+    <string name="entry2_write">Scriva la frase</string>
+    <string name="entry2_pin_t">Protegga l’accesso</string>
+    <string name="entry2_pin_x">Ora SKAM si apre senza codice: lo protegge solo il blocco schermo del telefono. Con un PIN nessun altro apre le sue chat e la frase di recupero e il portafoglio si aprono solo con quello.</string>
+    <string name="entry2_pin_hint">Può attivarlo anche più tardi: Impostazioni → Sicurezza.</string>
+    <string name="entry2_pin_go">Imposta un PIN</string>
+    <string name="entry2_pin_finger">PIN e impronta digitale</string>
+    <string name="entry2_pin_later">Più tardi</string>
+    <string name="entry2_words_12">12 parole</string>
+    <string name="entry2_words_24">24 parole</string>
+    <string name="entry2_phrase_s24">24 parole in ordine. Le scriva su carta.</string>
+    <string name="entry2_words_checksum12">Le parole non corrispondono: controlli ciascuna e il loro ordine. Se la sua frase ha 24 parole, scelga «24 parole».</string>
+</resources>

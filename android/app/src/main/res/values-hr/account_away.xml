@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Brisanje računa na web-stranici. Kôd: %1$s. Ako to niste vi, ne radite ništa: bez kôda račun se neće izbrisati.</string>
+    <string name="system_delete_ended">Ovaj kôd za brisanje više ne vrijedi.</string>
+    <string name="system_preview_delete">Kôd za brisanje računa</string>
+    <string name="sec_away">Izbriši ako me nema</string>
+    <string name="sec_away_1">1 mjesec</string>
+    <string name="sec_away_3">3 mjeseca</string>
+    <string name="sec_away_6">6 mjeseci</string>
+</resources>

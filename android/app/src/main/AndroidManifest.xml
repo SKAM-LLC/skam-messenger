@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <queries>
+        <!-- Android 11+ package visibility: without this query Capacitor's file chooser cannot see the camera app
+             (resolveActivity returns null on phones whose camera is an updatable app, e.g. Pixel) and silently opens
+             the file picker instead of the camera for "Камера" in chat attachments (report 61, Pixel 7). -->
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+
+    <application
+        android:enableOnBackInvokedCallback="true"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        tools:replace="android:dataExtractionRules"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <!-- Below Android 13 AppCompat keeps the app's language and applies it at the start. -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data android:name="autoStoreLocales" android:value="true" />
+        </service>
+        <!-- Status-bar icon for plain FCM notifications (UI audit S11-02: it was an empty ring). -->
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_skam" />
+
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|smallestScreenSize|screenLayout|uiMode|fontScale|density"
+            android:name=".MainActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Ссылка "поделиться профилем": app.skammessenger.com/u/#хэндл
+                 открывает приложение НАПРЯМУЮ, без выбора "чем открыть" —
+                 но только если Android успешно проверит владение доменом
+                 через /.well-known/assetlinks.json (см. public/.well-known),
+                 отсюда autoVerify. Разбор самого хэндла — в deeplink.js:
+                 фрагмент после # до Android вообще не доходит как часть
+                 intent-filter, только путь /u/ здесь и важен.
+
+                 ВАЖНО ПРО ПОДПИСЬ. assetlinks.json перечисляет отпечаток
+                 ключа, которым подписан именно ЭТОТ apk. Сборка сейчас на
+                 отладочном ключе (см. pending-privacy-switches) — когда
+                 подпись сменится на боевую, ссылка перестанет открывать
+                 приложение напрямую, пока в assetlinks.json не добавится
+                 отпечаток НОВОГО ключа. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="app.skammessenger.com"
+                    android:pathPrefix="/u" />
+                <!-- Приглашение в группу. Сам токен едет после #, а эту
+                     часть Android серверу не отправляет — здесь он только
+                     опознаёт, что ссылка наша (см. invites.js). -->
+                <data
+                    android:scheme="https"
+                    android:host="app.skammessenger.com"
+                    android:pathPrefix="/i" />
+                <!-- V2 group invite link (2026-10-21): the secret after # never reaches the server; the native
+                     side opens «Вступить в группу?» for the account open (NativeTextPlugin.openGroupLink). -->
+                <data
+                    android:scheme="https"
+                    android:host="app.skammessenger.com"
+                    android:pathPrefix="/g" />
+            </intent-filter>
+
+        </activity>
+
+        <!-- SKAM again after an account's erase, from a process of its own (RestartActivity). -->
+        <activity android:name=".RestartActivity" android:exported="false" android:process=":restart"
+            android:theme="@style/AppTheme.Restart" android:excludeFromRecents="true"
+            android:noHistory="true" />
+        <!-- The same restart in each theme's start colours (RestartActivity.target). -->
+        <activity android:name=".RestartBlue" android:exported="false" android:process=":restart"
+            android:theme="@style/AppTheme.Restart.Blue" android:excludeFromRecents="true"
+            android:noHistory="true" />
+        <activity android:name=".RestartViolet" android:exported="false" android:process=":restart"
+            android:theme="@style/AppTheme.Restart.Violet" android:excludeFromRecents="true"
+            android:noHistory="true" />
+        <service android:name=".wallet.WalletWatchService" android:permission="android.permission.BIND_JOB_SERVICE"
+            android:process=":wallet" android:exported="true" />
+        <activity android:name=".wallet.PotActivity" tools:targetApi="30"
+            android:theme="@style/AppTheme.NoActionBar" android:process=":wallet"
+            android:exported="false" android:excludeFromRecents="true" />
+
+        <!-- Native wallet: no deep links, no exported seed/signing surface. Separate memory process, same app UID. -->
+        <!-- Both WalletPlugin.open and WalletActivity.onCreate reject API below 30. -->
+        <activity android:name=".wallet.WalletActivity" tools:targetApi="30"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:process=":wallet" android:exported="false"
+            android:launchMode="standard" android:excludeFromRecents="true" />
+
+        <!-- Полноэкранный попап входящего звонка (как в Телеграме) — поверх
+             заблокированного экрана, с кнопками "принять"/"отклонить". См.
+             CallMessagingService, который её и запускает. -->
+        <activity
+            android:name=".IncomingCallActivity"
+            android:theme="@style/AppTheme.IncomingCall"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:exported="false" />
+
+        <!-- Firebase's messages: CallMessagingService (calls, messages and wakes). -->
+        <service
+            android:name=".CallMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name=".CallActionReceiver"
+            android:exported="false" />
+
+        <!-- A message notice's «Ответить» / «Прочитано» while its account is unlocked (UnlockedNotices). -->
+        <receiver
+            android:name=".NoticeActionReceiver"
+            android:exported="false" />
+
+        <!-- Держит процесс живым на время активного разговора — см.
+             CallForegroundService и CallRtcPlugin.startCallForeground. -->
+        <!-- «Постоянное соединение» (KeepAliveService.kt) - the phone's own wake channel while it is on. -->
+        <service
+            android:name=".KeepAliveService"
+            android:foregroundServiceType="remoteMessaging"
+            android:exported="false" />
+        <service
+            android:name=".CallForegroundService"
+            android:foregroundServiceType="microphone"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"></meta-data>
+        </provider>
+        <activity android:name=".updates.UpdateActivity" android:exported="false"
+            android:theme="@style/AppTheme.NoActionBar" android:launchMode="singleTop" />
+        <service android:name=".GiftAuthorizationService" android:exported="false" />
+        <!-- Native wallet lease IPC uses the default main process. -->
+        <service android:name=".history.NativeWalletLeaseService" android:exported="false" />
+        <!-- The direct link goes on with SKAM in the background (link/LinkService). -->
+        <service android:name=".link.LinkService" android:exported="false" android:foregroundServiceType="connectedDevice" />
+        <!-- One short run of the closed app's own intake, started by a message push. -->
+        <service android:name=".BackgroundIntakeService" android:exported="false" android:foregroundServiceType="shortService" />
+        <!-- The background opener's end, and every restart (it never survives one). -->
+        <receiver android:name=".history.VaultBackgroundExpiryReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="com.skammessenger.BACKGROUND_OPENER_END" />
+            </intent-filter>
+        </receiver>
+        <!-- QA builds only: adb starts a background intake run without a push. Elsewhere it is disabled and not exported
+             (security audit 2026-11-23, finding 6: its body did nothing outside QA, but other apps could reach it). -->
+        <receiver android:name=".BackgroundIntakeQaReceiver" android:enabled="${skamQaReceiver}"
+            android:exported="${skamQaReceiver}" />
+    </application>
+
+    <!-- Website distribution only. Remove updater and this permission before Google Play. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Permissions -->
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 13+ спрашивает это отдельно — без него системные уведомления
+         (в т.ч. пуши при закрытом приложении) не показываются вообще -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Полноэкранный попап входящего звонка поверх заблокированного экрана -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- A call goes on as a circle over other apps while SKAM is in the background (chats/CallBubble); asked for in
+         Settings → Notifications, never by itself. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <!-- Foreground service на время активного звонка (см. CallForegroundService) —
+         без него Android (особенно агрессивный Samsung) может убить процесс
+         в фоне, если во время разговора свернуть приложение. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Links without the internet (2026-11-06/07, link/NearbyLink): Nearby Connections finds and reaches contacts'
+         phones nearby over Bluetooth and Wi-Fi. Location only below Android 13's own permissions, never for location
+         (neverForLocation); the connected-device foreground service keeps the link with SKAM in the background. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
+    <!-- Спрашивается при первом запуске (см. MainActivity.requestIgnoreBatteryOptimizations):
+         без снятия энергосбережения Android усыпляет приложение в фоне и пуши
+         о звонках/сообщениях приходят с задержкой или не приходят совсем. -->
+    <!-- Attachment gallery; requested only after the user's explicit gallery action. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- No ads and no advertising ID: nothing in the app may bring these in. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" tools:node="remove" />
+</manifest>

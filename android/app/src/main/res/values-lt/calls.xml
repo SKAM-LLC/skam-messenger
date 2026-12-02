@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Gaunamas skambutis</string>
+    <string name="call_encrypted">SKAM · ištisinis šifravimas</string>
+    <string name="call_decline_description">Atmesti skambutį</string>
+    <string name="call_decline">Atmesti</string>
+    <string name="call_accept_description">Atsiliepti į skambutį</string>
+    <string name="call_accept">Atsiliepti</string>
+    <string name="call_channel_incoming">Gaunami skambučiai</string>
+    <string name="call_channel_background">Gaunami skambučiai fone</string>
+    <string name="call_channel_description">Gaunami skambučiai SKAM</string>
+    <string name="call_channel_sound">SKAM gaunamo skambučio melodija</string>
+    <string name="call_notification_title">SKAM · Gaunamas skambutis</string>
+    <string name="call_notification_open">Palieskite, kad atidarytumėte</string>
+    <string name="call_notification_return">Palieskite, kad grįžtumėte į skambutį</string>
+    <string name="call_channel">Skambučiai</string>
+    <string name="call_peer">Kontaktas</string>
+    <string name="call_active_title">Skambutis: %1$s</string>
+    <string name="msg_channel">Žinutės</string>
+    <string name="msg_new">Nauja žinutė</string>
+    <string name="msg_new_many">Naujos žinutės</string>
+    <string name="msg_new_from">%1$s: nauja žinutė</string>
+    <string name="msg_new_many_from">%1$s: naujos žinutės</string>
+    <string name="msg_group">Žinutė grupėje</string>
+    <string name="msg_from_new_peer">Iš naujo kontakto</string>
+    <string name="msg_open_to_check">Atidarykite SKAM ir peržiūrėkite žinutes</string>
+    <string name="share_photo">Bendrinti nuotrauką</string>
+    <string name="biometric_enter_code">Įvesti kodą</string>
+    <string name="wallet_open_title">Atidaryti piniginę</string>
+</resources>

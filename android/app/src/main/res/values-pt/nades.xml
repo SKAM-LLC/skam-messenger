@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Fumo</string>
+    <string name="chats_nade_flash_name">Granada de luz</string>
+    <string name="chats_nade_he_name">Granada HE</string>
+    <string name="chats_nade_smoke_hint">esconde as mensagens no fumo</string>
+    <string name="chats_nade_flash_hint">cega todos os que veem a conversa</string>
+    <string name="chats_nade_he_hint">faz explodir uma mensagem ao acaso</string>
+    <string name="panel_nades">Granadas</string>
+    <string name="nades_on">Granadas neste grupo</string>
+    <string name="nades_how_often">Com que frequência cada um pode lançar</string>
+    <string name="nades_own">O seu próprio tempo…</string>
+    <string name="nades_own_value">Próprio: %s</string>
+    <string name="nades_own_title">Uma vez a cada</string>
+    <string name="nades_own_bad">De 5 segundos a 24 horas</string>
+    <string name="nades_h">h</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d h</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Quem pode lançar</string>
+    <string name="nades_who_note">O proprietário e os administradores sempre. Os membros: os que permitir.</string>
+    <string name="nades_nobody">O proprietário e os administradores sempre. Ainda não há outros membros.</string>
+    <string name="nades_note">As granadas são os comandos /smoke, /flash e /he na conversa do grupo. Enquanto estiverem desativadas, ninguém as pode lançar.</string>
+    <string name="group_nade_allow">Permitir granadas</string>
+    <string name="group_nade_deny">Proibir granadas</string>
+    <string name="chats_nade_off">As granadas estão desativadas neste grupo</string>
+    <string name="chats_nade_not_yours">Não tem permissão para lançar granadas neste grupo</string>
+    <string name="chats_nade_wait">Próxima granada em %s</string>
+</resources>

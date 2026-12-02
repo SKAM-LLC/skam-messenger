@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deletion of an unused account (server/account-away.js): the confirmation of a shorter time and the notice a week before. -->
+<resources>
+    <string name="sec_away_confirm">Удалять аккаунт, если меня нет %1$s?</string>
+    <string name="sec_away_confirm_text">Если SKAM не открывать ни на одном вашем телефоне столько времени, аккаунт, чаты и контакты удалятся навсегда. За 7 дней придёт напоминание.</string>
+    <string name="sec_away_confirm_yes">Удалять через %1$s</string>
+    <plurals name="away_notice">
+        <item quantity="one">Аккаунт удалится через %d день. Откройте SKAM, чтобы сохранить его.</item>
+        <item quantity="few">Аккаунт удалится через %d дня. Откройте SKAM, чтобы сохранить его.</item>
+        <item quantity="many">Аккаунт удалится через %d дней. Откройте SKAM, чтобы сохранить его.</item>
+        <item quantity="other">Аккаунт удалится через %d дня. Откройте SKAM, чтобы сохранить его.</item>
+    </plurals>
+</resources>

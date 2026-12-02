@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="channel_members">
+        <item quantity="one">%1$s anëtar</item>
+        <item quantity="other">%1$s anëtarë</item>
+    </plurals>
+    <string name="channel_join">Bashkohu</string>
+    <string name="channel_notify_on">Aktivizo njoftimet</string>
+    <string name="channel_notify_off">Çaktivizo njoftimet</string>
+    <string name="channel_leave">Largohu nga kanali</string>
+    <string name="channel_leave_title">Të largoheni nga kanali?</string>
+    <string name="channel_leave_text">Largohet nga bisedat tuaja. Për t\'u kthyer, kërkoni SKAM te bisedat.</string>
+    <string name="channel_failed">Nuk funksionoi. Kontrolloni lidhjen dhe provoni përsëri.</string>
+    <string name="channel_replay">Riluaj animacionin</string>
+    <string name="channel_menu">Menyja e kanalit</string>
+    <string name="channel_news_notices">Lajmet e SKAM</string>
+</resources>

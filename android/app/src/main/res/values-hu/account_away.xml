@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">A fiók törlése a weboldalon. Kód: %1$s. Ha nem te voltál, ne tegyél semmit: kód nélkül a fiók nem törlődik.</string>
+    <string name="system_delete_ended">Ez a törlési kód már nem érvényes.</string>
+    <string name="system_preview_delete">Kód a fiók törléséhez</string>
+    <string name="sec_away">Törlés, ha nem vagyok itt</string>
+    <string name="sec_away_1">1 hónap</string>
+    <string name="sec_away_3">3 hónap</string>
+    <string name="sec_away_6">6 hónap</string>
+</resources>

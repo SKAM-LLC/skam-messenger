@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Radering av kontot på webbplatsen. Kod: %1$s. Om det inte var du, gör ingenting: utan koden raderas inte kontot.</string>
+    <string name="system_delete_ended">Den här raderingskoden fungerar inte längre.</string>
+    <string name="system_preview_delete">Kod för att radera kontot</string>
+    <string name="sec_away">Radera vid frånvaro</string>
+    <string name="sec_away_1">1 månad</string>
+    <string name="sec_away_3">3 månader</string>
+    <string name="sec_away_6">6 månader</string>
+</resources>

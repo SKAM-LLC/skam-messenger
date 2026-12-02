@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grenades in group chats (QA builds): the radio card a thrown grenade shows and the menu opened by "/". -->
+<resources>
+    <string name="chats_nade_smoke_name">Smoke</string>
+    <string name="chats_nade_flash_name">Flashbang</string>
+    <string name="chats_nade_he_name">HE grenade</string>
+    <string name="chats_nade_smoke_hint">hides the messages in smoke</string>
+    <string name="chats_nade_flash_hint">blinds everyone watching the chat</string>
+    <string name="chats_nade_he_hint">blows up a random message</string>
+    <string name="panel_nades">Grenades</string>
+    <string name="nades_on">Grenades in this group</string>
+    <string name="nades_how_often">How often each one may throw</string>
+    <string name="nades_own">Your own time…</string>
+    <string name="nades_own_value">Your own: %s</string>
+    <string name="nades_own_title">Once every</string>
+    <string name="nades_own_bad">From 5 seconds to 24 hours</string>
+    <string name="nades_h">h</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d h</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Who may throw</string>
+    <string name="nades_who_note">The owner and the admins always. Members: the ones you allow.</string>
+    <string name="nades_nobody">The owner and the admins always. There are no other members yet.</string>
+    <string name="nades_note">Grenades are the /smoke, /flash and /he commands in the group chat. While they are off, nobody can throw them.</string>
+    <string name="group_nade_allow">Allow grenades</string>
+    <string name="group_nade_deny">Stop grenades</string>
+    <string name="chats_nade_off">Grenades are off in this group</string>
+    <string name="chats_nade_not_yours">You are not allowed to throw grenades in this group</string>
+    <string name="chats_nade_wait">Next grenade in %s</string>
+</resources>

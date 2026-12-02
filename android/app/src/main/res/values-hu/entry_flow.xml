@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">A SKAM közvetlenül a telefonján titkosítja a beszélgetéseit. Nincs regisztráció: csak egy névre van szükség.</string>
+    <string name="entry2_create">Fiók létrehozása</string>
+    <string name="entry2_have">Már van fiókom</string>
+    <string name="entry2_name_title">Mi a neve?</string>
+    <string name="entry2_name_hint">Név</string>
+    <string name="entry2_agree">Elfogadom a következőket: %1$s és %2$s</string>
+    <string name="entry2_terms_link">Felhasználási feltételek</string>
+    <string name="entry2_privacy_link">Adatvédelmi irányelvek</string>
+    <string name="entry2_name_empty">Adjon meg egy nevet</string>
+    <string name="entry2_agree_needed">Először fogadja el a feltételeket</string>
+    <string name="entry2_lock_title">Kapcsolja be a képernyőzárat</string>
+    <string name="entry2_lock_text">Különben bárki, aki kézbe veszi a telefont, megnyitja a SKAM-ot, és elolvassa a beszélgetéseit.</string>
+    <string name="entry2_lock_settings">Beállítások megnyitása</string>
+    <string name="entry2_lock_skip">Folytatás zár nélkül</string>
+    <string name="entry2_ret_title">Bejelentkezés a fiókjába</string>
+    <string name="entry2_ret_sub">Hogyan hozzuk át erre a telefonra?</string>
+    <string name="entry2_ret_words">Helyreállítási kifejezéssel</string>
+    <string name="entry2_ret_words_sub">A felírt 12 vagy 24 szó</string>
+    <string name="entry2_ret_link">Másik telefonról</string>
+    <string name="entry2_ret_link_sub">Ha a SKAM nyitva van a régi telefonon, a QR-kódjával</string>
+    <string name="entry2_ret_note">Nincs kifejezés és nincs régi telefon? Akkor a fiók nem állítható helyre: még nekünk sincsenek meg a kulcsai.</string>
+    <string name="entry2_ret_new">Új fiók létrehozása</string>
+    <string name="entry2_make_new_s">A kulcsok ezen a telefonon maradnak.</string>
+    <string name="entry2_make_words_s">A kulcsokat a kifejezésből számoljuk ki közvetlenül a telefonon.</string>
+    <string name="entry2_make_link_t">Fiók átvitele…</string>
+    <string name="entry2_make_link_s">A kulcsok titkosítva mennek telefonról telefonra.</string>
+    <string name="entry2_skip">Kihagyás</string>
+    <string name="entry2_next">Tovább</string>
+    <string name="entry2_write">Kifejezés felírása</string>
+    <string name="entry2_tut1_t">Privát</string>
+    <string name="entry2_tut1_x">Az üzenetek, hívások és fájlok titkosítva vannak a telefonján. Csak az olvashatja el őket, akivel beszél. Még mi sem.</string>
+    <string name="entry2_tut_server">a szerver ezt látja</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Nyolckor találkozunk?</item>
+        <item>Az ajtókód 4127</item>
+        <item>10 perc múlva ott vagyok</item>
+    </string-array>
+    <string name="entry2_tut2_t">Offline</string>
+    <string name="entry2_tut2_x">Nincs internet? Az üzenetek Wi-Fi-n és Bluetoothon mennek, ugyanúgy titkosítva.</string>
+    <string name="entry2_tut2_hint">Kapcsolja be előre a névjegy profiljában.</string>
+    <string name="entry2_tut3_t">Csak az Öné</string>
+    <string name="entry2_tut3_x">A fiók kulcsait csak ez a telefon őrzi. A fiók QR-kóddal költözik a régi telefonról; anélkül csak a helyreállítási kifejezéssel. Írja fel.</string>
+    <string name="entry2_phrase_t">Helyreállítási kifejezés</string>
+    <string name="entry2_phrase_s">A szavak sorrendben. Írja fel őket papírra — ez a fiók és a pénztárca közös kifejezése.</string>
+    <string name="entry2_phrase_show">Szavak megjelenítése</string>
+    <string name="entry2_phrase_wrote">Felírtam</string>
+    <string name="entry2_check_t">Ellenőrizzük</string>
+    <string name="entry2_check_s">Válassza ki a szavakat ezen számok alatt.</string>
+    <string name="entry2_check_wrong">A(z) %1$d. szó más. Ellenőrizze a jegyzetét.</string>
+    <string name="entry2_check_done">Kész</string>
+    <string name="entry2_pin_t">Védje a belépést</string>
+    <string name="entry2_pin_x">A SKAM most kód nélkül nyílik meg — csak a telefon képernyőzára védi. PIN-kóddal senki más nem nyitja meg a beszélgetéseit, a helyreállítási kifejezés és a pénztárca pedig csak vele nyílik meg.</string>
+    <string name="entry2_pin_hint">Később is bekapcsolhatja: Beállítások → Biztonság.</string>
+    <string name="entry2_pin_go">PIN-kód beállítása</string>
+    <string name="entry2_pin_finger">PIN-kód és ujjlenyomat</string>
+    <string name="entry2_pin_later">Később</string>
+    <string name="entry2_done_new">Üdvözöljük!</string>
+    <string name="entry2_done_back">Üdv újra!</string>
+    <string name="entry2_done_open">Beszélgetések megnyitása</string>
+    <string name="entry2_words_s">Adja meg a kifejezés szavait sorrendben: 12-t az újabb, 24-et a korábban létrehozott fiókoknál. Ezeket ezen a telefonon ellenőrizzük, és sehová sem küldjük el.</string>
+    <string name="entry2_words_go">Bejelentkezés</string>
+    <string name="entry2_words_count">Megadva: %1$d / %2$d</string>
+    <string name="entry2_words_need">%1$d szó kell, most %2$d van.</string>
+    <string name="entry2_words_unknown">A(z) %1$d. szó nincs a kifejezés szólistájában. Ellenőrizze a helyesírást.</string>
+    <string name="entry2_words_checksum">A kifejezés nem stimmel: ellenőrizze a szavakat és a sorrendjüket.</string>
+    <string name="entry2_link_ttl">A kód 5 percig érvényes</string>
+    <string name="entry2_words_12">12 szó</string>
+    <string name="entry2_words_24">24 szó</string>
+    <string name="entry2_phrase_s24">24 szó sorrendben. Írja fel őket papírra.</string>
+    <string name="entry2_words_checksum12">A szavak nem stimmelnek: ellenőrizze mindegyiket és a sorrendjüket. Ha a kifejezése 24 szóból áll, válassza a «24 szó» lehetőséget.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Russian first; this English default stands in until the language pass. -->
+<resources>
+    <string name="entry_delete_confirm_title">Delete for good?</string>
+    <string name="entry_delete_confirm_text">The account “%1$s” and all its messages will be deleted on the server and from this phone. They cannot be brought back.</string>
+    <string name="entry_delete_confirm_code">Enter your SKAM code to confirm the deletion.</string>
+    <string name="entry_delete_confirm_check">I understand this cannot be undone</string>
+    <string name="entry_delete_confirm_button">Delete for good</string>
+    <string name="entry_delete_wrong_code">Wrong code</string>
+    <string name="entry_delete_backoff">Too many attempts. Wait and try again.</string>
+    <string name="entry_delete_confirm_ok">Confirm</string>
+</resources>

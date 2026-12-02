@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- A QR code: three finder squares and a few cells, in the tone icons' stroke. -->
+    <path android:pathData="M5.6,4.4 H9.2 Q10.4,4.4 10.4,5.6 V9.2 Q10.4,10.4 9.2,10.4 H5.6 Q4.4,10.4 4.4,9.2 V5.6 Q4.4,4.4 5.6,4.4 Z" android:fillColor="@android:color/transparent" android:strokeColor="#F3F3F5" android:strokeWidth="1.65" android:strokeLineJoin="round"/>
+    <path android:pathData="M14.8,4.4 H18.4 Q19.6,4.4 19.6,5.6 V9.2 Q19.6,10.4 18.4,10.4 H14.8 Q13.6,10.4 13.6,9.2 V5.6 Q13.6,4.4 14.8,4.4 Z" android:fillColor="@android:color/transparent" android:strokeColor="#F3F3F5" android:strokeWidth="1.65" android:strokeLineJoin="round"/>
+    <path android:pathData="M5.6,13.6 H9.2 Q10.4,13.6 10.4,14.8 V18.4 Q10.4,19.6 9.2,19.6 H5.6 Q4.4,19.6 4.4,18.4 V14.8 Q4.4,13.6 5.6,13.6 Z" android:fillColor="@android:color/transparent" android:strokeColor="#F3F3F5" android:strokeWidth="1.65" android:strokeLineJoin="round"/>
+    <path android:pathData="M13.6,13.6 h2.2 v2.2 h-2.2 Z M17.4,13.6 h2.2 v2.2 h-2.2 Z M15.5,15.6 h2.2 v2.2 h-2.2 Z M13.6,17.4 h2.2 v2.2 h-2.2 Z M17.4,17.4 h2.2 v2.2 h-2.2 Z" android:fillColor="#F3F3F5"/>
+</vector>

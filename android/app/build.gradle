@@ -1,0 +1,191 @@
+apply plugin: 'com.android.application'
+def skamQa = providers.gradleProperty('skamQa').orNull == 'true'
+// A store build that starts without the page (NativeSession) for everyone.
+def skamNoPage = providers.gradleProperty('skamNoPage').orNull == 'true'
+def skamDeviceTests = providers.gradleProperty('skamDeviceTests').orNull == 'true'
+// The Play build - a
+// release task outside QA - ships no Russian resources and offers no Russian; test and QA builds keep it. -PskamNoRu overrides.
+def skamNoRuProperty = providers.gradleProperty('skamNoRu').orNull
+def skamNoRu = skamNoRuProperty != null ? skamNoRuProperty == 'true' : (!skamQa && gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') })
+if (skamDeviceTests && !skamQa) throw new GradleException('Device tests require isolated QA mode')
+
+def skamQaRemote = providers.gradleProperty('skamQaRemote').orNull == 'true'
+def skamQaNoAuth = providers.gradleProperty('skamQaNoAuth').orNull == 'true'
+if (skamQaNoAuth && (!skamQa || !skamDeviceTests || skamQaRemote)) throw new GradleException('Open QA access requires isolated local device tests')
+if (skamDeviceTests && skamQaRemote) throw new GradleException('Instrumented test app cannot use remote QA')
+if (skamQaRemote && !skamQa) throw new GradleException('Remote QA requires the isolated QA application ID')
+def skamQaLocalTls = providers.gradleProperty('skamQaLocalTls').orNull == 'true'
+if (skamQaLocalTls && (!skamQa || skamQaRemote || skamDeviceTests)) throw new GradleException('Local TLS QA is the plain QA app only')
+def skamQaEndpoint = skamQaRemote ? 'wss://app.skammessenger.com:8443' : (skamQaLocalTls ? 'wss://127.0.0.1:18152' : 'ws://127.0.0.1:18151')
+apply plugin: 'kotlin-android'
+apply from: rootProject.file('native-sodium.gradle')
+apply from: rootProject.file('wallet-core.gradle')
+apply from: rootProject.file('ratchet-core.gradle')
+
+android {
+    namespace "com.skammessenger"
+    compileSdk rootProject.ext.compileSdkVersion
+    // Device/group certificate timestamps also run on Android 7 (API 24/25).
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        applicationId skamDeviceTests ? "com.skammessenger.securitytest" : (skamQa ? "com.skammessenger.qa" : "com.skammessenger.app")
+        buildConfigField "boolean", "QA_BUILD", skamQa.toString()
+        buildConfigField "boolean", "LOCALE_RU", (!skamNoRu).toString()
+        if (skamNoRu) resourceConfigurations += ['en', 'be', 'bg', 'bs', 'ca', 'cs', 'da', 'de', 'es', 'et', 'fi', 'fr', 'hr', 'hu', 'it',
+            'lt', 'lv', 'mk', 'nb', 'nl', 'pl', 'pt', 'ro', 'sk', 'sl', 'sq', 'sr', 'sv', 'uk']
+        // Security audit 2026-11-23 (finding 6): the QA intake receiver exists, enabled and exported, in QA builds only.
+        manifestPlaceholders += [skamQaReceiver: skamQa.toString()]
+        buildConfigField "boolean", "NO_PAGE", skamNoPage.toString()
+        buildConfigField "boolean", "QA_NO_AUTH", skamQaNoAuth.toString()
+        // Public Reown application identifier; contains no wallet or account secret.
+        buildConfigField "String", "REOWN_PROJECT_ID", '"0b54af021e6d224234f804034ce722ae"'
+        buildConfigField "String", "QA_SERVER_URL", '"' + skamQaEndpoint + '"'
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        // Every supported ABI must have WebRTC, JNA and the patched sodium core.
+        ndk { abiFilters.addAll(skamQa ? ['arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'] : ['arm64-v8a', 'armeabi-v7a']) }
+        versionCode skamQa ? (skamQaNoAuth ? 117 : 114) : providers.gradleProperty("skamVersionCode").orElse("122").get().toInteger()
+        versionName skamQa ? (skamQaNoAuth ? "1.54.33-open-test" : "1.54.31-wallet-preview") : providers.gradleProperty("skamVersionName").orElse("1.54.38-preview").get()
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Kotlin compiles to the same bytecode level as Java in this module (compileOptions: VERSION_17); a mismatch fails
+    // the build.
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    // AGP 8.2 cannot guarantee 16 KB ZIP alignment for directly mapped .so files.
+    // Android's documented compatibility path extracts compressed JNI libraries.
+    // Each 64-bit ELF must still be built with 16 KB LOAD alignment.
+    packagingOptions {
+        // JVM OSGi module manifests are unused by Android and collide across dependencies.
+        resources.excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+    // No page any more. The app carries only the documents its native screens show (NativeDocumentViewer,
+    // WalletTermsUi), taken from the site's own sources at build time (copySkamDocuments).
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/skam-documents')
+    // Public deterministic legacy ciphertexts only; never account/user data.
+    sourceSets.androidTest.assets.srcDir rootProject.file('../scripts/fixtures')
+    buildTypes {
+        // Keep the existing signing identity while disabling debug access in the main APK.
+        debug {
+            // Remote QA can contain real funds; debugging is explicit and local-only.
+            debuggable skamDeviceTests && !skamQaRemote
+            // -PskamMinify=true: the QA app shrunk and renamed by R8 with the Play build's rules, to try them on a phone
+            // before a Play build (Play Console 2026-11-17).
+            if (providers.gradleProperty('skamMinify').orNull == 'true') {
+                minifyEnabled true
+                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            }
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+apply from: rootProject.file('release-signing.gradle')
+
+def copySkamDocuments = tasks.register('copySkamDocuments', Sync) {
+    from(rootProject.file('../public')) {
+        include 'privacy.html', 'terms.html', 'child-safety.html', 'rules.html', 'account-deletion.html', 'wallet-terms.html', 'legal/wallet-terms.json'
+    }
+    into layout.buildDirectory.dir('generated/skam-documents/public')
+}
+tasks.named('preBuild') { dependsOn copySkamDocuments }
+
+repositories {
+    flatDir{
+        dirs 'libs'
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+    // The versions the app ran with while the Reown SDK pulled them in. Constraints only
+    // raise libraries the app still has to those exact versions; they add nothing new.
+    constraints {
+        ["androidx.activity:activity:1.10.1","androidx.annotation:annotation:1.9.1","androidx.appcompat:appcompat:1.7.1",
+         "androidx.appcompat:appcompat-resources:1.7.1","androidx.arch.core:core-common:2.2.0","androidx.arch.core:core-runtime:2.2.0",
+         "androidx.core:core:1.13.1","androidx.core:core-ktx:1.13.1","androidx.emoji2:emoji2:1.3.0","androidx.emoji2:emoji2-views-helper:1.3.0",
+         "androidx.fragment:fragment:1.8.8","androidx.lifecycle:lifecycle-common:2.9.0","androidx.lifecycle:lifecycle-livedata:2.9.0",
+         "androidx.lifecycle:lifecycle-livedata-core:2.9.0","androidx.lifecycle:lifecycle-process:2.9.0","androidx.lifecycle:lifecycle-runtime:2.9.0",
+         "androidx.lifecycle:lifecycle-service:2.9.0","androidx.lifecycle:lifecycle-viewmodel:2.9.0","androidx.lifecycle:lifecycle-viewmodel-savedstate:2.9.0",
+         "androidx.savedstate:savedstate:1.3.0","androidx.sqlite:sqlite:2.4.0","androidx.sqlite:sqlite-framework:2.4.0","androidx.startup:startup-runtime:1.2.0",
+         "com.google.android.datatransport:transport-api:3.1.0","com.google.android.datatransport:transport-backend-cct:3.1.9",
+         "com.google.android.datatransport:transport-runtime:3.1.9","com.google.android.gms:play-services-cloud-messaging:17.2.0",
+         "com.google.errorprone:error_prone_annotations:2.26.0","com.google.firebase:firebase-common:21.0.0","com.google.firebase:firebase-common-ktx:21.0.0",
+         "com.google.firebase:firebase-components:18.0.0","com.google.firebase:firebase-datatransport:18.2.0","com.google.firebase:firebase-installations:18.0.0",
+         "com.google.firebase:firebase-messaging:24.0.1","com.squareup.okhttp3:okhttp:5.1.0","com.squareup.okio:okio:3.15.0",
+         "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2","org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2",
+         "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2"].each { implementation(it) }
+    }
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    // TECH-AUDIT-2026-11-24 C: the chat list on RecyclerView + DiffUtil (the version the notices already name).
+    implementation "androidx.recyclerview:recyclerview:1.1.0"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    // The Play build's frame shop - make-play-build.cjs added it to each copy before. No ads.
+    implementation "com.android.billingclient:billing:8.3.0"
+    // РќСѓР¶РµРЅ РЅР°РїСЂСЏРјСѓСЋ (РЅРµ С‚РѕР»СЊРєРѕ С‚СЂР°РЅР·РёС‚РёРІРЅРѕ С‡РµСЂРµР· РїР»Р°РіРёРЅ push-notifications,
+    // implementation-Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РїР»Р°РіРёРЅР° РјРѕРґСѓР»СЋ app РЅРµ РІРёРґРЅС‹) вЂ” CallMessagingService
+    // СЂР°СЃС€РёСЂСЏРµС‚ FirebaseMessagingService, С‡С‚РѕР±С‹ Сѓ РІС…РѕРґСЏС‰РµРіРѕ Р·РІРѕРЅРєР° Р±С‹Р»Р°
+    // СЃРѕР±СЃС‚РІРµРЅРЅР°СЏ РїР»Р°С€РєР° СЃ РєРЅРѕРїРєР°РјРё "РїСЂРёРЅСЏС‚СЊ"/"РѕС‚РєР»РѕРЅРёС‚СЊ" (СЃРј. РµС‘ javadoc).
+    implementation "com.google.firebase:firebase-messaging:23.3.1"
+    // РќР°С‚РёРІРЅС‹Р№ WebRTC вЂ” Р·РІРѕРЅРєРё РІРµРґС‘С‚ РїРѕР»РЅРѕСЃС‚СЊСЋ СЃРІРѕР№ Java-РєРѕРґ (СЃРј.
+    // CallRtcPlugin.java), РІ РѕР±С…РѕРґ WebView: С‚РѕРіРґР° Р·РІСѓРєРѕРј СѓРїСЂР°РІР»СЏРµС‚ СЂРѕРІРЅРѕ
+    // РѕРґРёРЅ Р°СѓРґРёРѕ-РґРІРёР¶РѕРє (СЃР°Рј WebRTC SDK), Р° РЅРµ РґРІР° РѕРґРЅРѕРІСЂРµРјРµРЅРЅРѕ
+    // (WebView-РјРµРґРёР° + РЅР°С€ AudioManager), С‡С‚Рѕ Рё СЂРІР°Р»Рѕ Р·РІСѓРє СЂР°РЅСЊС€Рµ.
+    implementation "io.github.webrtc-sdk:android:144.7559.09"
+    // libsodium РІ РЅР°С‚РёРІРЅРѕРј РІРёРґРµ. РљСЂРёРїС‚РѕРіСЂР°С„РёСЏ РїРµСЂРµРµР·Р¶Р°РµС‚ РёР· WebView СЃСЋРґР°,
+    // С‡С‚РѕР±С‹ РїСЂРёРІР°С‚РЅС‹Р№ РєР»СЋС‡ Р¶РёР» РІ РЅР°С‚РёРІРЅРѕР№ РїР°РјСЏС‚Рё Рё СЃС‚СЂР°РЅРёС†Р° РµРіРѕ РЅРµ РІРёРґРµР»Р°.
+    // Р­С‚Рѕ РўРђ Р–Р• Р±РёР±Р»РёРѕС‚РµРєР°, С‡С‚Рѕ Рё РІ Р±СЂР°СѓР·РµСЂРЅРѕР№ РІРµСЂСЃРёРё (libsodium-wrappers) вЂ”
+    // РѕС‚СЃСЋРґР° С‚СЂРµР±РѕРІР°РЅРёРµ РїРѕР±Р°Р№С‚РѕРІРѕР№ СЃРѕРІРјРµСЃС‚РёРјРѕСЃС‚Рё: СЃС‚Р°СЂС‹Рµ Р°РєРєР°СѓРЅС‚С‹, РёСЃС‚РѕСЂРёСЏ Рё
+    // СЂРµР·РµСЂРІРЅС‹Рµ РєРѕРїРёРё РґРѕР»Р¶РЅС‹ РѕС‚РєСЂС‹РІР°С‚СЊСЃСЏ РїРѕСЃР»Рµ РїРµСЂРµРµР·РґР° Р±РµР· РёР·РјРµРЅРµРЅРёР№.
+    // WebSocket РІ РЅР°С‚РёРІРЅРѕРј РєРѕРґРµ: СЃРІСЏР·СЊ СЃ СЃРµСЂРІРµСЂРѕРј СѓС…РѕРґРёС‚ РёР· РІРµР±-СЃС‚СЂР°РЅРёС†С‹,
+    // С‡С‚РѕР±С‹ СЃС‚СЂР°РЅРёС†Р° РІРѕРѕР±С‰Рµ РЅРµ СѓРјРµР»Р° РѕС‚РєСЂС‹РІР°С‚СЊ СЃРµС‚РµРІС‹Рµ СЃРѕРµРґРёРЅРµРЅРёСЏ, Р° РІС…РѕРґ
+    // (РїРѕРґРїРёСЃСЊ РїСЂРёСЃР»Р°РЅРЅРѕР№ СЃРµСЂРІРµСЂРѕРј СЃС‚СЂРѕРєРё) РїСЂРѕРёСЃС…РѕРґРёР» С‚Р°Рј Р¶Рµ, РіРґРµ Р»РµР¶РёС‚ РєР»СЋС‡.
+    implementation "com.squareup.okhttp3:okhttp:4.12.0"
+    // Links without the internet: Bluetooth / Wi-Fi Direct / a shared network, chosen by Nearby.
+    implementation "com.google.android.gms:play-services-nearby:19.3.0"
+    sodiumAndroidWrapper "com.goterl:lazysodium-android:5.2.0@aar"
+    implementation files(tasks.named('preparePatchedSodiumAar'))
+    implementation "net.java.dev.jna:jna:5.17.0@aar"
+    testImplementation "junit:junit:$junitVersion"
+    // The JVM unit tests use org.json, which android.jar only stubs ("not mocked"); the app itself keeps Android's own.
+    testImplementation "org.json:json:20231013"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+try {
+    def servicesJSON = file('google-services.json')
+    def appId = android.defaultConfig.applicationId
+    // The plugin fails a build whose application ID has no client in the file; such a build goes without push notifications.
+    if (!skamQa && servicesJSON.text =~ /"package_name":\s*"${java.util.regex.Pattern.quote(appId)}"/) {
+        apply plugin: 'com.google.gms.google-services'
+    } else if (!skamQa) {
+        logger.warn("google-services.json has no client for ${appId}: built without push notifications")
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
+
+apply from: rootProject.file("qa-isolation.gradle")
+
+// The runner shares its desugared-library classes with the target application.
+apply from: rootProject.file("test-desugaring.gradle")

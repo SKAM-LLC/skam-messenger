@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Изтриване на акаунта в сайта. Код: %1$s. Ако не сте вие, не правете нищо: без кода акаунтът няма да бъде изтрит.</string>
+    <string name="system_delete_ended">Този код за изтриване вече не важи.</string>
+    <string name="system_preview_delete">Код за изтриване на акаунта</string>
+    <string name="sec_away">Изтрий, ако ме няма</string>
+    <string name="sec_away_1">1 месец</string>
+    <string name="sec_away_3">3 месеца</string>
+    <string name="sec_away_6">6 месеца</string>
+</resources>

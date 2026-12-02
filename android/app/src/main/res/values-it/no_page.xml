@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chats_reply_to">Rispondi a %1$s</string>
+    <string name="chats_reply_to_self">Rispondi a se stessi</string>
+    <string name="doc_deletion_on_site">Invii una richiesta di eliminazione sul sito</string>
+    <string name="doc_unavailable">Questo documento non è nell’app. Apra app.skammessenger.com.</string>
+    <string name="forward_search_hint">Cerca…</string>
+    <string name="no_page_copy_failed">Impossibile mostrare la copia. Riprovi.</string>
+    <string name="no_page_create_failed">Impossibile avviare la creazione dell’account. Riapra SKAM.</string>
+    <string name="no_page_delete_failed">Impossibile aprire l’eliminazione. Riprovi.</string>
+    <string name="no_page_deleted_text">Questo account è stato eliminato e non può più essere aperto.</string>
+    <string name="no_page_deleted_title">Account eliminato</string>
+    <string name="no_page_frame_offline">Nessuna connessione. La cornice non è cambiata.</string>
+    <string name="no_page_no">No</string>
+    <string name="no_page_offline">Nessuna connessione al server. Controlli internet e riprovi</string>
+    <string name="no_page_phrase_failed">Impossibile aprire la frase di recupero</string>
+    <string name="no_page_report_data">Cosa viene raccolto:\n• la versione di SKAM, la versione di Android e il modello del telefono;\n• la dimensione dello schermo e il fuso orario;\n• se al momento dell’errore c’era una connessione e una chiamata;\n• il log tecnico dell’app e il punto in cui si è bloccata.\n\nCosa non viene mai raccolto:\n• i testi dei messaggi, le foto, i messaggi vocali e i file;\n• nomi, username e contatti;\n• chiavi, frase di recupero, codici e PIN. Al posto delle chiavi il log contiene una breve impronta da cui non è possibile risalire ad esse.\n\nPerché: solo per trovare e correggere gli errori. Una segnalazione viene conservata per 30 giorni e non viene data a nessuno.\n\nIl consenso può essere revocato in qualsiasi momento: Impostazioni → Aiuto.</string>
+    <string name="no_page_reports_title">Acconsente all’invio delle segnalazioni di errore dell’app?</string>
+    <string name="no_page_restore_again">Inserisca di nuovo la frase.</string>
+    <string name="no_page_restore_failed">Impossibile avviare il recupero. Riapra SKAM.</string>
+    <string name="no_page_restore_phone">Accedi da un altro telefono</string>
+    <string name="no_page_restore_window_failed">Impossibile aprire la finestra della frase</string>
+    <string name="no_page_restore_words">Inserisci la frase</string>
+    <string name="no_page_revoked_unconfirmed">Il server non accetta questo telefono, ma non è stato possibile confermare che sia stato rimosso. Riprovi più tardi.</string>
+    <string name="no_page_setup_stopped">Creazione dell’account interrotta. Riapra SKAM.</string>
+    <string name="no_page_sign_out_failed">Impossibile uscire. Riprovi.</string>
+    <string name="no_page_start_failed">Impossibile aprire SKAM. Riprovi.</string>
+    <string name="no_page_suspended_kept">I messaggi su questo telefono non sono stati eliminati.</string>
+    <string name="no_page_suspended_text">Account bloccato dal team di SKAM. Finché il blocco non verrà revocato, questo account non può accedere, scrivere né chiamare.</string>
+    <string name="no_page_suspended_title">Account bloccato</string>
+    <string name="no_page_terms_accept">Accetta e continua</string>
+    <string name="no_page_terms_title">Prima di usare SKAM</string>
+    <string name="no_page_update_play">Apri Google Play</string>
+    <string name="no_page_update_text">Questa versione di SKAM non si connette più al server. L’account e i messaggi restano sul telefono: l’aggiornamento si installa sopra l’app.</string>
+    <string name="no_page_update_title">Aggiorni l’app</string>
+    <string name="no_page_voice_failed">Impossibile entrare nel canale vocale. Riprovi.</string>
+    <string name="sec_device_forget">Rimuovi dall’elenco</string>
+    <string name="sec_sign_out_here">Esci su questo telefono</string>
+    <string name="no_page_restore_not_found">Nessun account usa queste parole. Controlli ogni parola e riprovi.</string>
+    <string name="no_page_restore_offline">Impossibile verificare la frase: nessuna connessione al server. Riprovi.</string>
+    <string name="entry_prep_offline">Nessuna connessione al server SKAM. Controlli internet: SKAM riprova da solo.</string>
+    <string name="entry_prep_close_app">Chiudi SKAM</string>
+    <string name="wallet_still_closing">Il portafoglio si sta ancora chiudendo — un attimo…</string>
+</resources>

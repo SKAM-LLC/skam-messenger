@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «S.K.A.M - news», канал SKAM. Посты приходят с сервера (official_posts). -->
+<resources>
+    <plurals name="channel_members">
+        <item quantity="one">%1$s участник</item>
+        <item quantity="few">%1$s участника</item>
+        <item quantity="many">%1$s участников</item>
+        <item quantity="other">%1$s участника</item>
+    </plurals>
+    <string name="channel_join">Вступить</string>
+    <string name="channel_notify_on">Включить уведомления</string>
+    <string name="channel_notify_off">Выключить уведомления</string>
+    <string name="channel_leave">Покинуть канал</string>
+    <string name="channel_leave_title">Покинуть канал?</string>
+    <string name="channel_leave_text">Канал пропадёт из чатов. Вернуться можно через поиск: наберите SKAM.</string>
+    <string name="channel_failed">Не получилось. Проверьте связь и попробуйте ещё раз.</string>
+    <string name="channel_replay">Повторить анимацию</string>
+    <string name="channel_menu">Меню канала</string>
+    <string name="channel_news_notices">Новости SKAM</string>
+</resources>

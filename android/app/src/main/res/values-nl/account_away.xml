@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Het account verwijderen op de website. Code: %1$s. Was jij dit niet, doe dan niets: zonder de code wordt het account niet verwijderd.</string>
+    <string name="system_delete_ended">Deze verwijdercode werkt niet meer.</string>
+    <string name="system_preview_delete">Code om het account te verwijderen</string>
+    <string name="sec_away">Verwijderen bij afwezigheid</string>
+    <string name="sec_away_1">1 maand</string>
+    <string name="sec_away_3">3 maanden</string>
+    <string name="sec_away_6">6 maanden</string>
+</resources>

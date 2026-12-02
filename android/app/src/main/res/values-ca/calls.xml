@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Trucada entrant</string>
+    <string name="call_encrypted">SKAM · xifratge d’extrem a extrem</string>
+    <string name="call_decline_description">Rebutja la trucada</string>
+    <string name="call_decline">Rebutja</string>
+    <string name="call_accept_description">Respon a la trucada</string>
+    <string name="call_accept">Respon</string>
+    <string name="call_channel_incoming">Trucades entrants</string>
+    <string name="call_channel_background">Trucades entrants en segon pla</string>
+    <string name="call_channel_description">Trucades entrants a SKAM</string>
+    <string name="call_channel_sound">To de trucades entrants a SKAM</string>
+    <string name="call_notification_title">SKAM · Trucada entrant</string>
+    <string name="call_notification_open">Toqueu per obrir</string>
+    <string name="call_notification_return">Toqueu per tornar a la trucada</string>
+    <string name="call_channel">Trucades</string>
+    <string name="call_peer">Contacte</string>
+    <string name="call_active_title">Trucada: %1$s</string>
+    <string name="msg_channel">Missatges</string>
+    <string name="msg_new">Missatge nou</string>
+    <string name="msg_new_many">Missatges nous</string>
+    <string name="msg_new_from">%1$s: missatge nou</string>
+    <string name="msg_new_many_from">%1$s: missatges nous</string>
+    <string name="msg_group">Missatge en un grup</string>
+    <string name="msg_from_new_peer">D’un contacte nou</string>
+    <string name="msg_open_to_check">Obriu SKAM per consultar els missatges</string>
+    <string name="share_photo">Comparteix la foto</string>
+    <string name="biometric_enter_code">Introdueix el codi</string>
+    <string name="wallet_open_title">Obre la cartera</string>
+</resources>

@@ -1,0 +1,818 @@
+{
+ "VS": "attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }",
+ "HEAD": "\n#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform vec2 uRes; uniform float uT, uAv, uGap, uH, uDpr, uLight, uSeed;\nuniform vec4 uP; uniform vec3 uC1, uC2, uC3;\nuniform float uStill;\n#define PI 3.14159265\n#define TAU 6.28318531\nvec2 P(){ return gl_FragCoord.xy - 0.5 * uRes; }\n// Without sin: mobile GPUs lose its precision on large arguments and the noise turns flat (a white fire on the phones).\nfloat h11(float n){ n = fract(n * 0.1031); n *= n + 33.33; n *= n + n; return fract(n); }\nfloat h21(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }\nvec2 g2(vec2 i){ float a = h21(i) * TAU; return vec2(cos(a), sin(a)); }\n// Градиентный шум, периодичный по x с периодом per (чтобы не было шва вокруг круга).\nfloat gnP(vec2 p, float per){\n  vec2 i = floor(p), f = fract(p);\n  vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);\n  float x0 = mod(i.x, per), x1 = mod(i.x + 1.0, per);\n  float a = dot(g2(vec2(x0, i.y)), f);\n  float b = dot(g2(vec2(x1, i.y)), f - vec2(1.0, 0.0));\n  float c = dot(g2(vec2(x0, i.y + 1.0)), f - vec2(0.0, 1.0));\n  float d = dot(g2(vec2(x1, i.y + 1.0)), f - vec2(1.0, 1.0));\n  return 0.5 + 0.7 * mix(mix(a, b, u.x), mix(c, d, u.x), u.y);\n}\nfloat fbmP(vec2 p, float per){\n  float s = 0.0, a = 0.5;\n  for (int i = 0; i < 4; i++) { s += a * gnP(p, per); p = p * 2.0 + vec2(0.0, 7.3); per *= 2.0; a *= 0.5; }\n  return s / 0.9375;\n}\nfloat ang(vec2 p){ float a = atan(p.y, p.x); return a < 0.0 ? a + TAU : a; }\nfloat angd(float a, float b){ return abs(mod(a - b + PI, TAU) - PI); }\nvec4 outc(vec3 c, float a){ a = clamp(a, 0.0, 1.0); return vec4(c * a, a); }\n",
+ "TAIL": "\nvoid main(){\n  mainF();\n  float b = length(P()) - uAv - uGap;\n  gl_FragColor *= 1.0 - smoothstep(uH + 0.5 * uDpr, uH + 2.8 * uDpr, b);\n}",
+ "FS": {
+  "wave": "void main(){\n    vec2 p = P(); float R0 = uAv + uGap;\n    float N = uP.w, th0 = ang(p);\n    float k = floor(th0 / TAU * N + 0.5), th = k / N * TAU;\n    vec2 dir = vec2(cos(th), sin(th));\n    float x = dot(p, dir), y = dot(p, vec2(-dir.y, dir.x));\n    float t = uT;\n    float w1 = 0.5 + 0.5 * sin(th * 2.0 + t * 1.7);\n    float w2 = 0.5 + 0.5 * sin(th * 3.0 - t * 0.9 + 1.7);\n    float wv = pow(w1, 2.4) * 0.78 + w2 * 0.22;\n    float fp = h11(mod(k, N) + uSeed * 7.31);\n    float L = mix(uP.x, uP.y, clamp(wv * 0.92 + (fp - 0.5) * 0.3, 0.0, 1.0));\n    float hw = uP.z * 0.5;\n    float cx = clamp(x, R0 + hw, R0 + max(L, uP.z) - hw);\n    float d = length(vec2(x - cx, y)) - hw;\n    gl_FragColor = outc(uC1, clamp(0.5 - d, 0.0, 1.0) * (0.5 + 0.5 * wv));\n  }",
+  "live": "float vn(float k, float t){\n    float i = mod(floor(t), 997.0), f = fract(t);\n    f = f * f * (3.0 - 2.0 * f);\n    return mix(h11(k * 17.13 + i * 1.731), h11(k * 17.13 + (i + 1.0) * 1.731), f);\n  }\n  void main(){\n    vec2 p = P(); float R0 = uAv + uGap;\n    float N = uP.w, th0 = ang(p);\n    float k = floor(th0 / TAU * N + 0.5), th = k / N * TAU, kk = mod(k, N);\n    vec2 dir = vec2(cos(th), sin(th));\n    float x = dot(p, dir), y = dot(p, vec2(-dir.y, dir.x));\n    float hs = h11(kk * 3.1 + uSeed * 5.0);\n    float n1 = vn(kk, uT * (2.2 + 2.8 * hs) + hs * 40.0);\n    float n2 = vn(kk + 211.0, uT * (6.0 + 3.0 * hs));\n    float g = gnP(vec2(th / TAU * 6.0, uT * 0.55 + uSeed * 3.0), 6.0);\n    float bt = uT / 1.35 + uSeed;\n    float beat = exp(-fract(bt) * 6.0) * (0.55 + 0.45 * h11(mod(floor(bt), 997.0) + kk * 0.37));\n    float wv = clamp((n1 * 0.62 + n2 * 0.16 + g * 0.42 - 0.6 + beat * 0.32) * 1.45 + 0.42, 0.0, 1.0);\n    wv = wv * wv * (3.0 - 2.0 * wv);\n    float L = mix(uP.x, uP.y, wv);\n    float hw = uP.z * 0.5;\n    float cx = clamp(x, R0 + hw, R0 + max(L, uP.z) - hw);\n    float d = length(vec2(x - cx, y)) - hw;\n    gl_FragColor = outc(uC1, clamp(0.5 - d, 0.0, 1.0) * (0.42 + 0.58 * wv));\n  }",
+  "fire": "void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float up = p.y / max(r, 0.001);\n    float H = uH * mix(0.6, 1.0, smoothstep(-0.8, 0.9, up));\n    float t = uT * uP.y + uSeed * 17.0, per = 15.0;\n    float h = clamp(band / H, 0.0, 1.2);\n    float a0 = ang(p);\n    float as = a0 - 0.42 * h * cos(a0);\n    float ax = as / TAU, rr = r / uAv;\n    float w = fbmP(vec2(ax * 7.0, rr * 1.2 - t * 0.55), 7.0);\n    float n = fbmP(vec2(ax * per + (w - 0.5) * 2.2, rr * 1.25 - t * 1.5 + w * 0.5), per);\n    float nn = smoothstep(0.28, 0.78, n);\n    float f = nn * 1.08 - h - 0.02;\n    float shape = smoothstep(0.0, 0.2, f) * smoothstep(-0.8 * uDpr, 1.2 * uDpr, band);\n    float base = exp(-pow(band / (1.2 * uDpr), 2.0));\n    float heat = clamp(f * 1.6 + 0.15, 0.0, 1.0) * (1.0 - h * 0.4);\n    heat = max(heat, base * 0.75);\n    vec3 c = mix(uC1, uC2, smoothstep(0.05, 0.45, heat));\n    c = mix(c, uC3, smoothstep(0.6, 1.0, heat));\n    float al = clamp(max(shape * (0.4 + 0.6 * (1.0 - h)), base * 0.9) * uP.z, 0.0, 1.0);\n    float glow = exp(-max(band, 0.0) / (uH * 0.3)) * 0.16 * uP.z * (1.0 - uLight) * smoothstep(-1.0, 2.0 * uDpr, band);\n    float A = al + glow * (1.0 - al);\n    gl_FragColor = vec4(c * al + uC2 * glow * (1.0 - al), A);\n  }",
+  "furious": "void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float up = p.y / max(r, 0.001);\n    float H = uH * 0.8 * mix(0.48, 1.15, smoothstep(-0.8, 0.95, up));\n    float t = uT * 1.9 + uSeed * 17.0, per = 18.0;\n    float flick = 0.88 + 0.12 * gnP(vec2(uT * 7.0, uSeed * 9.0), 1000.0);\n    float h = clamp(band / H, 0.0, 1.3);\n    float a0 = ang(p);\n    float as = a0 - 0.55 * h * cos(a0);\n    float ax = as / TAU, rr = r / uAv;\n    float w = fbmP(vec2(ax * 9.0, rr * 1.4 - t * 0.7), 9.0);\n    float n = fbmP(vec2(ax * per + (w - 0.5) * 2.8, rr * 1.35 - t * 1.6 + w * 0.6), per);\n    float n2 = gnP(vec2(ax * 36.0 + w * 3.0, rr * 3.2 - t * 3.4), 36.0);\n    float nn = smoothstep(0.26, 0.8, n * 0.82 + n2 * 0.24);\n    float f = nn * 1.14 * flick - h - 0.02;\n    float shape = smoothstep(0.0, 0.15, f) * smoothstep(-0.8 * uDpr, 1.2 * uDpr, band);\n    float base = exp(-pow(band / (1.4 * uDpr), 2.0));\n    float heat = clamp(f * 1.8 + 0.25, 0.0, 1.0) * (1.0 - h * 0.35);\n    heat = max(heat, base * 0.9);\n    vec3 c = mix(uC1, uC2, smoothstep(0.04, 0.42, heat));\n    c = mix(c, uC3, smoothstep(0.5, 0.95, heat));\n    float al = max(shape * (0.45 + 0.55 * (1.0 - h)), base * 0.95);\n    float sp = 0.0;\n    for (int i = 0; i < 24; i++) {\n      float fi = float(i);\n      float life = fract(uT * (0.5 + 0.35 * h11(fi * 3.1 + uSeed)) + h11(fi * 7.7 + uSeed * 3.0));\n      float sa = PI * 0.5 + (h11(fi * 13.1 + uSeed) - 0.5) * PI * 1.25;\n      vec2 o = vec2(cos(sa), sin(sa)) * (R0 + uH * 0.22);\n      vec2 s2 = o + vec2(sin(life * 6.0 + fi) * uH * 0.12, life * uH * 1.15);\n      float d = length(p - s2);\n      float sz = (1.0 + 0.9 * h11(fi * 5.9 + uSeed)) * uDpr;\n      sp += exp(-pow(d / sz, 2.0)) * (1.0 - life) * (1.0 - life) * 1.3 * step(R0 + 2.0 * uDpr, length(s2));\n    }\n    sp = clamp(sp * (1.0 - uLight * 0.25), 0.0, 1.0);\n    float glow = exp(-max(band, 0.0) / (uH * 0.32)) * 0.24 * (1.0 - uLight) * smoothstep(-1.0, 2.0 * uDpr, band);\n    float A = clamp(al + glow * (1.0 - al), 0.0, 1.0);\n    vec3 pm = c * al + uC2 * glow * (1.0 - al);\n    pm = mix(uC2, uC3, 0.65) * sp + pm * (1.0 - sp);\n    A = sp + A * (1.0 - sp);\n    gl_FragColor = vec4(min(pm, vec3(A)), A);\n  }",
+  "lush": "void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float up = p.y / max(r, 0.001);\n    float t = uT * 0.8 + uSeed * 11.0;\n    float a0 = ang(p), rr = r / uAv;\n    float inner = smoothstep(-0.8 * uDpr, 1.2 * uDpr, band);\n    float H1 = uH * 0.86 * mix(0.64, 1.06, smoothstep(-0.8, 0.9, up));\n    float h1 = clamp(band / H1, 0.0, 1.3);\n    float as1 = a0 - 0.5 * h1 * cos(a0);\n    float w1 = fbmP(vec2(as1 / TAU * 6.0, rr * 0.9 - t * 0.45), 6.0);\n    float n1 = fbmP(vec2(as1 / TAU * 8.0 + (w1 - 0.5) * 2.4, rr * 0.8 - t * 0.85 + w1 * 0.8), 8.0);\n    float f1 = smoothstep(0.22, 0.74, n1) * 1.15 - h1;\n    float s1 = smoothstep(-0.04, 0.36, f1) * inner;\n    float H2 = H1 * 0.66, h2 = clamp(band / H2, 0.0, 1.3);\n    float as2 = a0 - 0.4 * h2 * cos(a0);\n    float n2 = fbmP(vec2(as2 / TAU * 11.0 + (w1 - 0.5) * 1.8, rr * 1.15 - t * 1.2), 11.0);\n    float f2 = smoothstep(0.28, 0.8, n2) * 1.12 - h2;\n    float s2 = smoothstep(0.0, 0.24, f2) * inner;\n    vec3 back = mix(uC1, uC2, 0.3 + 0.5 * clamp(f1 * 1.5, 0.0, 1.0));\n    vec3 front = mix(uC2, uC3, smoothstep(0.1, 0.85, f2 * 1.6 + 0.2));\n    float a1 = s1 * (0.5 + 0.35 * (1.0 - h1));\n    float a2 = s2 * (0.72 + 0.28 * (1.0 - h2));\n    float base = exp(-pow(band / (1.4 * uDpr), 2.0)) * inner;\n    vec3 pm = back * a1; float A = a1;\n    pm = front * a2 + pm * (1.0 - a2); A = a2 + A * (1.0 - a2);\n    pm = uC3 * base * 0.8 + pm * (1.0 - base * 0.8); A = base * 0.8 + A * (1.0 - base * 0.8);\n    float bloom = exp(-max(band, 0.0) / (uH * 0.5)) * 0.34 * (1.0 - uLight * 0.6) * inner * (1.0 - smoothstep(uH * 0.55, uH * 0.98, band));\n    pm += uC2 * bloom * (1.0 - A); A += bloom * (1.0 - A);\n    gl_FragColor = vec4(min(pm, vec3(A)), A);\n  }",
+  "neon": "vec4 neonI(vec2 q, float R0){\n    float r = length(q), th = ang(q);\n    float w = max(1.05 * uDpr, uH * 0.05);\n    float d1 = abs(r - (R0 + uH * 0.3));\n    float pc = exp(-pow(d1 / w, 2.0));\n    float pg = exp(-d1 / (uH * 0.1)) * 0.5 + exp(-d1 / (uH * 0.32)) * 0.2;\n    float Rc = R0 + uH * 0.68, d2 = r - Rc;\n    float u = th / TAU * 22.0 + uT * 0.18, fx = fract(u) - 0.5;\n    float cw = TAU * Rc / 22.0;\n    float along = max(abs(fx) * cw - 0.26 * cw, 0.0);\n    float dd = length(vec2(along, d2));\n    float cc = exp(-pow(dd / (w * 0.85), 2.0));\n    float cg = exp(-dd / (uH * 0.09)) * 0.42;\n    return vec4(pc, pg, cc, cg);\n  }\n  vec3 neonC(vec4 I, float f1, float f2){\n    vec3 pink = uC1 * I.y + mix(mix(uC1, vec3(1.0), 0.6), uC1, uLight) * I.x;\n    vec3 cyan = uC2 * I.w + mix(mix(uC2, vec3(1.0), 0.55), uC2, uLight) * I.z;\n    return pink * f1 + cyan * f2;\n  }\n  void main(){\n    vec2 p = P(); float R0 = uAv + uGap, r0 = length(p);\n    if (r0 - R0 < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float t = uT + uSeed * 9.0;\n    float gw = step(fract(t * 0.2), 0.05) * (1.0 - uStill);\n    float fr = floor(t * 24.0);\n    float row = floor(p.y / (2.5 * uDpr * (1.0 + 2.0 * h11(fr))));\n    float sh = gw * (h11(row * 1.7 + fr) - 0.5) * uH * 0.7 * step(0.55, h11(row * 3.1 + fr * 0.7));\n    vec2 q = p + vec2(sh, 0.0);\n    float sp = gw * 1.6 * uDpr;\n    float buzz = 0.94 + 0.06 * sin(t * 47.0);\n    float f1 = mix(buzz * (1.0 - 0.65 * step(0.962, h11(floor(t * 15.0)))), 1.0, uStill);\n    float f2 = mix(buzz * (1.0 - 0.75 * step(0.955, h11(floor(t * 13.0) + 40.0))), 1.0, uStill);\n    vec3 c0 = neonC(neonI(q, R0), f1, f2);\n    vec3 cr = neonC(neonI(q + vec2(sp, 0.0), R0), f1, f2);\n    vec3 cb = neonC(neonI(q - vec2(sp, 0.0), R0), f1, f2);\n    vec3 col = vec3(cr.r, c0.g, cb.b);\n    col *= 1.0 - gw * 0.35 * step(0.5, fract(p.y / (2.0 * uDpr)));\n    col *= smoothstep(R0 - 0.5 * uDpr, R0 + 0.8 * uDpr, r0);\n    float A = clamp(max(col.r, max(col.g, col.b)), 0.0, 1.0);\n    gl_FragColor = vec4(min(col, vec3(A)), A);\n  }",
+  "sakura": "void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float S = uH * 0.44;\n    float inner = smoothstep(-1.0 * uDpr, 1.0 * uDpr, band);\n    float glow = exp(-max(band, 0.0) / (uH * 0.28)) * 0.2 * inner * (1.0 - uLight * 0.4);\n    float ring = exp(-pow((band - 0.7 * uDpr) / (0.8 * uDpr), 2.0)) * 0.75;\n    vec3 pm = uC2 * glow; float A = glow;\n    pm = uC2 * ring + pm * (1.0 - ring); A = ring + A * (1.0 - ring);\n    // Три цветка сидят на кольце и медленно поворачиваются.\n    for (int i = 0; i < 3; i++) {\n      float fi = float(i);\n      float ba = 2.2 + fi * 2.25 + uSeed * 2.0;\n      float Sf = uH * (0.7 - 0.1 * fi);\n      vec2 d = p - vec2(cos(ba), sin(ba)) * (R0 + Sf * 0.58);\n      if (dot(d, d) > Sf * Sf) continue;\n      float rot = uT * 0.25 * (fi == 1.0 ? -1.0 : 1.0) + fi;\n      float fd = 1e5;\n      for (int j = 0; j < 5; j++) {\n        float aj = rot + float(j) * TAU / 5.0;\n        vec2 pc = vec2(cos(aj), sin(aj)) * Sf * 0.3;\n        vec2 dl = d - pc;\n        float lp = dot(dl, vec2(cos(aj), sin(aj))), lt = dot(dl, vec2(-sin(aj), cos(aj)));\n        float pd = length(vec2(lt * 1.15, lp)) - Sf * 0.27;\n        pd = max(pd, Sf * 0.07 - length(vec2(lt, lp - Sf * 0.27)));\n        fd = min(fd, pd);\n      }\n      float m = clamp(0.5 - fd / uDpr, 0.0, 1.0);\n      float rc = length(d) / Sf;\n      vec3 col = mix(uC1 * 0.95, uC3, smoothstep(0.08, 0.45, rc));\n      col = mix(col, vec3(1.0, 0.86, 0.45), exp(-pow(rc / 0.08, 2.0)) * 0.9);\n      col = mix(col, uC1 * 0.7, uLight * exp(-pow(fd / (0.7 * uDpr), 2.0)) * 0.8);\n      float al = m * 0.97;\n      pm = col * al + pm * (1.0 - al); A = al + A * (1.0 - al);\n    }\n    for (int i = 0; i < 18; i++) {\n      float fi = float(i);\n      float h1 = h11(fi * 3.17 + uSeed * 7.0), h2 = h11(fi * 5.41 + 2.0), h3 = h11(fi * 9.13 + 4.0);\n      float a = fi / 18.0 * TAU + h1 * 0.4 - uT * (0.2 + 0.08 * h2);\n      float rr = R0 + S * 0.62 + (uH - S * 1.24) * (0.5 + 0.5 * sin(uT * (0.45 + 0.4 * h3) + fi * 2.1));\n      vec2 d = p - vec2(cos(a), sin(a)) * rr;\n      if (dot(d, d) > S * S * 0.36) continue;\n      float rot = uT * (0.5 + 0.8 * h2) * (h3 > 0.5 ? 1.0 : -1.0) + fi * 1.3;\n      float cr = cos(rot), sr = sin(rot);\n      vec2 q = vec2(cr * d.x + sr * d.y, -sr * d.x + cr * d.y) / S;\n      float flip = 0.45 + 0.55 * abs(cos(uT * (0.9 + 0.8 * h1) + fi * 2.3));\n      q.x /= flip;\n      float wy = 0.1 + 0.2 * smoothstep(-0.5, 0.22, q.y);\n      float e = length(vec2(q.x / wy, q.y / 0.5));\n      float sd = (e - 1.0) * min(wy, 0.5) * flip;\n      sd = max(sd, (0.12 - length(q - vec2(0.0, 0.52))) * flip);\n      float m = clamp(0.5 - sd * S / uDpr, 0.0, 1.0);\n      if (m <= 0.0) continue;\n      vec3 col = mix(uC3, uC1, smoothstep(-0.5, 0.35, q.y));\n      col *= 0.78 + 0.22 * flip;\n      col = mix(col, uC1 * 0.75, uLight * exp(-pow(sd * S / (0.7 * uDpr), 2.0)) * 0.8);\n      float al = m * 0.96;\n      pm = col * al + pm * (1.0 - al); A = al + A * (1.0 - al);\n    }\n    gl_FragColor = vec4(min(pm, vec3(A)), A);\n  }",
+  "lightning": "float sgd(vec2 p, vec2 a, vec2 b){\n    vec2 pa = p - a, ba = b - a;\n    return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0));\n  }\n  vec2 bpt(float a0, float span, float s, float R0, float lift, float k, float fr){\n    float env = sin(s * PI);\n    float j = (h11(k * 31.7 + s * 71.3) - 0.5) + (h11(fr * 3.7 + s * 53.9 + k) - 0.5) * 0.5;\n    float rr = R0 + uDpr + env * lift + j * uH * 0.24 * sqrt(env);\n    float aa = a0 + span * s + (h11(k * 5.1 + s * 33.3) - 0.5) * span * 0.05 * env;\n    return vec2(cos(aa), sin(aa)) * rr;\n  }\n  void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float th = ang(p), fr = floor(uT * 14.0);\n    float core = 0.0, glow = 0.0, flash = 0.0;\n    for (int i = 0; i < 5; i++) {\n      float fi = float(i);\n      float cyc = uT * (0.42 + 0.3 * h11(fi * 3.7 + uSeed)) + h11(fi * 1.3 + uSeed * 5.0);\n      float ph = fract(cyc);\n      if (uStill > 0.5) ph = i == 0 ? 0.05 : i == 1 ? 0.16 : 1.0;\n      if (ph > 0.42) continue;\n      float k = floor(cyc) * 5.0 + fi + floor(uSeed * 50.0);\n      float env = pow(1.0 - ph / 0.42, 0.9) * (0.55 + 0.45 * step(0.3, h11(fr * 1.7 + fi)));\n      flash += env;\n      float span = 0.75 + 0.75 * h11(k * 3.3);\n      float a0 = h11(k * 7.1) * TAU;\n      if (angd(th, a0 + span * 0.5) > span * 0.5 + 0.45) continue;\n      float lift = uH * (0.3 + 0.32 * h11(k * 9.9));\n      vec2 a = bpt(a0, span, 0.0, R0, lift, k, fr);\n      float di = 1e5;\n      for (int j = 1; j <= 12; j++) {\n        vec2 b = bpt(a0, span, float(j) / 12.0, R0, lift, k, fr);\n        di = min(di, sgd(p, a, b));\n        a = b;\n      }\n      vec2 m = bpt(a0, span, 0.4, R0, lift, k, fr);\n      float ea = a0 + span * (0.4 + (h11(k * 2.7) > 0.5 ? 0.22 : -0.22));\n      vec2 e = vec2(cos(ea), sin(ea)) * (R0 + uDpr);\n      vec2 nrm = normalize(vec2(-(e - m).y, (e - m).x));\n      vec2 a2 = m;\n      for (int j = 1; j <= 5; j++) {\n        float s = float(j) / 5.0;\n        vec2 b = mix(m, e, s) + nrm * (h11(k * 13.1 + s * 9.7 + fr * 0.3) - 0.5) * uH * 0.16 * sin(s * PI);\n        di = min(di, sgd(p, a2, b) + 0.35 * uDpr * s);\n        a2 = b;\n      }\n      core = max(core, exp(-pow(di / (0.85 * uDpr), 2.0)) * env);\n      glow += (exp(-di / (2.2 * uDpr)) * 0.55 + exp(-di / (7.0 * uDpr)) * 0.3) * env;\n    }\n    float crawl = pow(gnP(vec2(th / TAU * 20.0, uT * 4.0), 20.0), 2.0) * 1.5;\n    float rc = exp(-pow((band - 0.9 * uDpr) / (0.85 * uDpr), 2.0)) * (0.5 + 0.6 * crawl);\n    float rg = exp(-max(band, 0.0) / (uH * 0.18)) * smoothstep(-1.0 * uDpr, 1.0 * uDpr, band) * (0.22 + 0.35 * min(flash, 1.0) + 0.15 * crawl);\n    float Ic = clamp(core + rc * 0.9, 0.0, 1.0);\n    float Ig = clamp(glow + rg, 0.0, 1.0) * (1.0 - uLight * 0.3);\n    vec3 pm = uC3 * Ic + mix(uC1, uC2, 0.55) * Ig * (1.0 - Ic);\n    float A = Ic + Ig * (1.0 - Ic);\n    gl_FragColor = vec4(min(pm, vec3(A)), A);\n  }",
+  "ice": "vec4 spike(vec2 p, float r, float R0, float N, float off, float hMin, float hMax, float wf, float sd){\n    float u = ang(p) / TAU * N + off, k = floor(u), x = u - k - 0.5;\n    float X = x * TAU * r / N, b = r - R0;\n    float hk = h11(mod(k, N) * 1.37 + sd);\n    float ac = (k + 0.5 - off) / N * TAU;\n    float gw = 0.5 + 0.5 * sin(ac * 2.0 - uT * 1.5 + uSeed * 6.0);\n    float Hs = uH * mix(hMin, hMax, hk * hk) * (0.74 + 0.26 * gw * gw) * (0.96 + 0.04 * sin(uT * 2.3 + k * 1.7));\n    float hw = TAU * r / N * wf * (0.65 + 0.35 * hk);\n    float d = (abs(X) * Hs + b * hw - hw * Hs) / sqrt(Hs * Hs + hw * hw);\n    float m = clamp(0.5 - d / uDpr, 0.0, 1.0) * clamp(b / uDpr + 1.0, 0.0, 1.0);\n    return vec4(m, X, clamp(b / Hs, 0.0, 1.0), d);\n  }\n  void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float th = ang(p);\n    float shim = pow(max(0.0, cos(th - uT * 0.95 - uSeed * 4.0)), 22.0) + 0.7 * pow(max(0.0, cos(th + uT * 0.6 + 2.0)), 30.0);\n    float gwv = 0.5 + 0.5 * sin(th * 2.0 - uT * 1.5 + uSeed * 6.0);\n    vec4 B = spike(p, r, R0, 37.0, 0.5, 0.35, 1.0, 0.44, uSeed * 3.0);\n    vec4 F = spike(p, r, R0, 23.0, 0.0, 0.2, 0.62, 0.48, uSeed * 7.0 + 1.0);\n    vec3 edgeC = mix(uC3, uC1 * 0.7, uLight);\n    float mist = exp(-max(band, 0.0) / (uH * 0.35)) * 0.2 * smoothstep(-1.0 * uDpr, 1.0 * uDpr, band) * (1.0 - uLight * 0.5);\n    vec3 pm = uC1 * mist; float A = mist;\n    float sb = B.y < 0.0 ? 1.0 : 0.55;\n    vec3 cb = mix(uC1 * 0.85, uC2, 0.25 + 0.35 * sb + 0.25 * B.z) + edgeC * exp(-pow(B.w / (0.5 * uDpr), 2.0)) * 0.35;\n    cb += uC3 * shim * 0.35 * (1.0 - uLight);\n    float ab = B.x * 0.62;\n    pm = cb * ab + pm * (1.0 - ab); A = ab + A * (1.0 - ab);\n    float sf = F.y < 0.0 ? 1.0 : 0.6;\n    vec3 cf = mix(uC1, uC2, 0.3 + 0.45 * sf - 0.15 * F.z);\n    cf = mix(cf, uC3, exp(-abs(F.y) / (0.55 * uDpr)) * (1.0 - F.z) * 0.7 * (1.0 - uLight * 0.5));\n    cf += edgeC * exp(-pow(F.w / (0.5 * uDpr), 2.0)) * 0.55;\n    cf += uC3 * (shim * 0.85 + gwv * gwv * 0.18) * (1.0 - uLight * 0.6);\n    vec2 gc = floor(p / (3.0 * uDpr));\n    float spk = step(0.93, h21(gc + uSeed * 11.0)) * pow(0.5 + 0.5 * sin(uT * 4.5 + h21(gc) * 40.0), 6.0);\n    cf += uC3 * spk * 0.9 * (1.0 - uLight);\n    float af = F.x * 0.94;\n    pm = cf * af + pm * (1.0 - af); A = af + A * (1.0 - af);\n    float base = exp(-pow((band - 0.8 * uDpr) / (1.0 * uDpr), 2.0)) * 0.85;\n    pm = mix(uC2, uC3, 0.5) * base + pm * (1.0 - base); A = base + A * (1.0 - base);\n    float sn = 0.0;\n    for (int i = 0; i < 16; i++) {\n      float fi = float(i);\n      float hh = h11(fi * 4.7 + uSeed * 3.0);\n      float life = fract(uT * 0.17 * (0.7 + 0.6 * hh) + h11(fi * 8.3));\n      float a = h11(fi * 2.9 + 1.0) * TAU;\n      vec2 sp = vec2(cos(a), sin(a)) * (R0 + uH * (0.25 + 0.6 * hh)) + vec2(sin(uT * 0.8 + fi) * uH * 0.12, -life * uH * 0.8);\n      float d = length(p - sp);\n      sn += exp(-pow(d / ((0.7 + 0.6 * hh) * uDpr), 2.0)) * sin(life * PI) * smoothstep(R0, R0 + 2.0 * uDpr, length(sp));\n    }\n    sn = clamp(sn, 0.0, 1.0) * (1.0 - uLight * 0.4);\n    pm = mix(uC3, uC1, uLight) * sn + pm * (1.0 - sn); A = sn + A * (1.0 - sn);\n    gl_FragColor = vec4(min(pm, vec3(A)), A);\n  }",
+  "galaxy": "void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float th = ang(p), u = max(band, 0.0) / uH;\n    float sw = th + uT * 0.14 + uSeed * 3.0 - log(1.0 + 3.0 * u) * 1.6;\n    float n1 = fbmP(vec2(sw / TAU * 5.0, u * 3.0 - uT * 0.05), 5.0);\n    float n2 = fbmP(vec2(sw / TAU * 13.0 + n1 * 1.5, u * 7.0 + uT * 0.04), 13.0);\n    float arms = 0.5 + 0.5 * cos(2.0 * sw);\n    float inner = smoothstep(-0.5 * uDpr, 1.5 * uDpr, band);\n    float prof = inner * (1.0 - smoothstep(0.2, 0.95, u + (n1 - 0.5) * 0.45));\n    float dens = smoothstep(0.32, 0.88, n1 * 0.55 + n2 * 0.38 + arms * 0.28) * prof;\n    vec3 neb = mix(uC1, uC2, smoothstep(0.35, 0.8, n2 * 0.8 + arms * 0.3));\n    neb = mix(neb, mix(uC3, uC2, 0.3), smoothstep(0.6, 1.0, dens) * 0.55);\n    float an = dens * 0.88;\n    float core = exp(-max(band, 0.0) / (uH * 0.1)) * inner * 0.6;\n    vec3 pm = neb * an; float A = an;\n    pm = mix(uC2, uC3, 0.6) * core + pm * (1.0 - core); A = core + A * (1.0 - core);\n    float ca = uT * 0.06 + uSeed;\n    vec2 q = mat2(cos(ca), sin(ca), -sin(ca), cos(ca)) * p;\n    float cs = 5.0 * uDpr;\n    vec2 ci = floor(q / cs);\n    float st = 0.0;\n    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {\n      vec2 c = ci + vec2(float(x), float(y));\n      float hs = h21(c + uSeed * 13.0);\n      if (hs < 0.88) continue;\n      vec2 sp = (c + 0.2 + 0.6 * vec2(h21(c + 3.1), h21(c + 7.7))) * cs;\n      vec2 dv = q - sp;\n      float tw = 0.5 + 0.5 * sin(uT * (1.5 + 3.0 * hs) + hs * 40.0);\n      st += exp(-dot(dv, dv) / pow(0.55 * uDpr, 2.0)) * (0.5 + 0.5 * tw);\n      if (hs > 0.975) st += (exp(-abs(dv.x) / (0.35 * uDpr) - abs(dv.y) / (2.2 * uDpr)) + exp(-abs(dv.y) / (0.35 * uDpr) - abs(dv.x) / (2.2 * uDpr))) * tw * 0.8;\n    }\n    st = clamp(st, 0.0, 1.0) * smoothstep(1.5 * uDpr, 3.0 * uDpr, band) * (1.0 - smoothstep(0.75, 1.0, u)) * (1.0 - uLight * 0.3);\n    vec3 sc = mix(vec3(1.0), uC1, uLight);\n    pm = sc * st + pm * (1.0 - st); A = st + A * (1.0 - st);\n    gl_FragColor = vec4(min(pm, vec3(A)), A);\n  }",
+  "blackhole": "float fb3(vec2 p, float per){\n    float s = 0.0, a = 0.5;\n    for (int i = 0; i < 3; i++) { s += a * gnP(p, per); p = p * 2.0 + vec2(0.0, 5.1); per *= 2.0; a *= 0.5; }\n    return s / 0.875;\n  }\n  // Прожилки вдоль орбит. Чтобы закрутка не копилась бесконечно, два слоя по очереди\n  // начинают заново и плавно сменяют друг друга (контраст при смене сохраняется).\n  float disk(float rd, float phi){\n    float om = 0.95 * pow(rd, -1.5);\n    float T = 7.0, q = uT / T + uSeed;\n    float p1 = fract(q), p2 = fract(q + 0.5);\n    float w = 1.0 - abs(2.0 * p1 - 1.0);\n    float a1 = phi + om * p1 * T, a2 = phi + om * p2 * T;\n    float n1 = fb3(vec2(a1 / TAU * 9.0, rd * 11.0 + floor(q) * 3.7), 9.0);\n    float n2 = fb3(vec2(a2 / TAU * 9.0, rd * 11.0 + floor(q + 0.5) * 3.7 + 1.9), 9.0);\n    float n = (w * (n1 - 0.5) + (1.0 - w) * (n2 - 0.5)) / sqrt(w * w + (1.0 - w) * (1.0 - w)) + 0.5;\n    return smoothstep(0.18, 0.86, n);\n  }\n  void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float outA = smoothstep(-0.6 * uDpr, 0.8 * uDpr, band);\n    vec2 q = p / R0;\n    float Hn = uH / R0, rin = 1.12, rout = 1.0 + Hn;\n    float e = 0.0;\n    // прямое изображение диска: наклон почти с ребра\n    vec2 dq = vec2(q.x, q.y / 0.16);\n    float rd = length(dq), phi = atan(dq.y, dq.x);\n    float dm = smoothstep(rin, rin + 0.1, rd) * (1.0 - smoothstep(rin + (rout - rin) * 0.4, rout, rd));\n    if (dm > 0.001) {\n      float beam = 1.0 - 0.6 * cos(phi);\n      e += dm * pow(rin / rd, 2.6) * (0.35 + 0.65 * disk(rd, phi)) * beam * 1.5;\n    }\n    // мягкое свечение вокруг диска\n    float gd = length(vec2(q.x, q.y / 0.42));\n    e += exp(-max(gd - rin, 0.0) / (Hn * 0.35)) * smoothstep(rout + 0.05, rin, gd) * 0.12 * (1.0 - 0.4 * sign(q.x)) * (1.0 - uLight * 0.5);\n    // дальняя часть диска, изогнутая вокруг тени: сверху шире, снизу уже\n    float th = ang(p);\n    float sv = smoothstep(-0.85, 0.95, sin(th));\n    float wt = Hn * (0.14 + 0.34 * sv);\n    float u = band / R0 / wt;\n    float lm = (1.0 - smoothstep(0.35, 1.0, u)) * step(0.0, u);\n    if (lm > 0.001) {\n      float rl = rin + clamp(u, 0.0, 1.0) * (rout - rin) * 0.7;\n      float beam = 1.0 - 0.5 * cos(th);\n      e += lm * pow(rin / rl, 2.4) * (0.4 + 0.6 * disk(rl, th + 1.3)) * beam * (0.7 + 0.5 * sv);\n    }\n    float ph = exp(-pow((band - 0.7 * uDpr) / (0.65 * uDpr), 2.0)) * (0.75 - 0.2 * cos(th));\n    float halo = exp(-max(band, 0.0) / (uH * 0.3)) * 0.12 * (1.0 - uLight * 0.5);\n    float E = e + ph + halo;\n    vec3 col = mix(uC1, uC2, smoothstep(0.04, 0.5, E));\n    col = mix(col, uC3, smoothstep(0.55, 1.25, E));\n    float A = clamp(E * 1.3, 0.0, 1.0) * outA;\n    gl_FragColor = vec4(min(col * A, vec3(A)), A);\n  }",
+  "corona": "void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float th = ang(p), t = uT * 0.22 + uSeed * 3.0;\n    float n1 = fbmP(vec2(th / TAU * 7.0, t), 7.0);\n    float n2 = gnP(vec2(th / TAU * 38.0, t * 2.3), 38.0);\n    float len = uH * (0.12 + 0.88 * pow(n1, 2.2)) * (0.6 + 0.8 * n2);\n    float cor = exp(-max(band, 0.0) / (len * 0.5 + uDpr)) * smoothstep(-1.0 * uDpr, 1.0 * uDpr, band);\n    float streak = gnP(vec2(th / TAU * 120.0, t * 3.0), 120.0);\n    cor *= (0.35 + 0.65 * smoothstep(0.3, 0.8, streak)) * (1.0 - uLight * 0.3);\n    float ring = exp(-pow(band / (1.1 * uDpr), 2.0));\n    // Без блика-«бриллианта», который обходил кольцо.\n    float I = cor * 1.05 + ring * 0.85;\n    vec3 c = mix(uC1, uC2, smoothstep(0.0, 0.6, I));\n    c = mix(c, uC3, smoothstep(0.75, 1.4, I));\n    gl_FragColor = outc(c, I);\n  }",
+  "prism": "void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap;\n    float w = uP.x, d = r - (R0 + w * 0.5), th = ang(p);\n    float m = clamp(w * 0.5 + 0.5 - abs(d), 0.0, 1.0);\n    float x = clamp(d / (w * 0.5), -1.0, 1.0);\n    float hue = th / TAU + uT * 0.05 + x * 0.14;\n    vec3 spec = 0.5 + 0.5 * cos(TAU * (hue + vec3(0.0, 0.333, 0.667)));\n    vec3 glass = mix(mix(vec3(1.0), spec, 0.62), spec * 0.78, uLight);\n    float sweep = -uT * 0.7;\n    float hl = pow(max(0.0, cos(th - sweep)), 40.0) + 0.5 * pow(max(0.0, cos(th - sweep - PI)), 60.0);\n    float rim = pow(abs(x), 6.0) * 0.55;\n    vec3 col = glass * (0.62 + 0.38 * (1.0 - x * x)) + vec3(rim + hl * 1.1) * (1.0 - uLight * 0.6);\n    float al = m * (0.86 + 0.14 * hl);\n    float out1 = max(d - w * 0.5, 0.0);\n    float halo = exp(-out1 / (uH * 0.32)) * smoothstep(-1.0, 1.0, d - w * 0.5 + 1.0) * (0.12 + 0.3 * hl) * (1.0 - uLight * 0.5);\n    float hh = halo * (1.0 - al);\n    vec3 pm = min(col * al, vec3(al)) + spec * hh;\n    gl_FragColor = vec4(pm, al + hh);\n  }",
+  "radar": "void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float th = ang(p), s = -uT * 1.5 + uSeed * 4.0;\n    float da = mod(th - s, TAU);\n    float inB = smoothstep(-0.5, 1.0 * uDpr, band) * (1.0 - smoothstep(uH * 0.7, uH, band));\n    float sweep = exp(-da * 1.5) * inB * 0.55 * (1.0 - clamp(band / uH, 0.0, 1.0) * 0.55);\n    float beam = exp(-pow(min(da, TAU - da) * r / (1.0 * uDpr), 2.0)) * inB;\n    float ring = clamp(0.75 * uDpr - abs(band - 0.6 * uDpr) + 0.5, 0.0, 1.0);\n    float N = 60.0, u = th / TAU * N, k = floor(u + 0.5);\n    float dk = (u - k) / N * TAU * r;\n    float tl = (mod(k, 5.0) < 0.5 ? 0.3 : 0.16) * uH;\n    float tick = clamp(0.55 * uDpr - abs(dk) + 0.5, 0.0, 1.0) * step(2.2 * uDpr, band) * step(band, 2.2 * uDpr + tl);\n    tick *= 0.22 + 0.78 * exp(-mod(k / N * TAU - s, TAU) * 2.2);\n    float blip = 0.0;\n    for (int i = 0; i < 3; i++) {\n      float fi = float(i);\n      float ba = h11(fi + uSeed * 3.0) * TAU, br = R0 + (0.38 + 0.4 * h11(fi * 7.0 + uSeed)) * uH;\n      vec2 bp = vec2(cos(ba), sin(ba)) * br;\n      blip += exp(-pow(length(p - bp) / (1.5 * uDpr), 2.0)) * exp(-mod(ba - s, TAU) * 1.1);\n    }\n    float I = sweep + beam * 0.85 + ring * 0.8 + tick * 0.9 + blip;\n    gl_FragColor = outc(mix(uC1, uC2, smoothstep(0.55, 1.2, I)), I);\n  }",
+  "shield": "vec4 hexc(vec2 p){\n    const vec2 s = vec2(1.0, 1.7320508);\n    vec4 hC = floor(vec4(p, p - vec2(0.5, 1.0)) / s.xyxy) + 0.5;\n    vec4 h = vec4(p - hC.xy * s, p - (hC.zw + 0.5) * s);\n    return dot(h.xy, h.xy) < dot(h.zw, h.zw) ? vec4(h.xy, hC.xy) : vec4(h.zw, hC.zw + 0.5);\n  }\n  void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float cell = uP.x;\n    vec4 h = hexc(p / cell);\n    float e = 0.5 - max(dot(abs(h.xy), vec2(0.5, 0.8660254)), abs(h.x));\n    vec2 cc = (p / cell - h.xy) * cell;\n    float ca = ang(cc), cb = length(cc) - R0;\n    float wave = pow(0.5 + 0.5 * sin(ca * 2.0 + uT * 1.8), 5.0);\n    float sp = step(0.962, h21(h.zw + floor(uT * 2.5) + uSeed));\n    float lit = wave * 0.9 + sp * 0.7;\n    float fadeOut = 1.0 - smoothstep(uH * 0.4, uH, cb);\n    float m = smoothstep(-0.3 * uDpr, 1.6 * uDpr, band) * fadeOut * step(-cell * 0.3, cb);\n    float line = clamp(1.0 - e / (0.9 * uDpr / cell), 0.0, 1.0);\n    float I = m * (line * (0.25 + 0.75 * lit) + lit * 0.2);\n    I += exp(-pow(band / (1.0 * uDpr), 2.0)) * 0.75;\n    gl_FragColor = outc(mix(uC1, uC2, smoothstep(0.5, 1.1, I)), I);\n  }",
+  "pulse": "void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float T = 1.9, t = uT + uSeed * 2.0, ph = mod(t, T);\n    float beat = exp(-pow(ph / 0.07, 2.0)) + exp(-pow((ph - T) / 0.07, 2.0)) + 0.7 * exp(-pow((ph - 0.26) / 0.08, 2.0));\n    float b0 = band - 0.8 * uDpr;\n    float ring = clamp(1.0 * uDpr - abs(b0) + 0.5, 0.0, 1.0);\n    float I = ring * (0.62 + 0.38 * beat) + exp(-pow(b0 / (2.6 * uDpr), 2.0)) * 0.4 * beat;\n    for (int j = 0; j < 2; j++) {\n      float off = j == 0 ? 0.0 : 0.26, amp = j == 0 ? 0.95 : 0.55;\n      float age = mod(t - off, T) / T;\n      float rr = R0 + 0.8 * uDpr + age * uH;\n      float wd = (0.9 + age * 2.2) * uDpr;\n      I += exp(-pow((r - rr) / wd, 2.0)) * pow(clamp(1.0 - age * 1.12, 0.0, 1.0), 2.0) * amp;\n    }\n    I *= smoothstep(-1.5 * uDpr, 0.0, band);\n    gl_FragColor = outc(mix(uC1, uC2, clamp(beat * 0.7 + smoothstep(0.7, 1.2, I) * 0.5, 0.0, 1.0)), I);\n  }",
+  "halo": "void main(){\n    vec2 p = P(); float r = length(p), R0 = uAv + uGap, band = r - R0;\n    if (band < -2.0 * uDpr) { gl_FragColor = vec4(0.0); return; }\n    float th = ang(p), t = uT * 0.5 + uSeed;\n    float f = fbmP(vec2(th / TAU * 5.0, t * 0.6), 5.0);\n    float flick = 0.86 + 0.14 * gnP(vec2(uT * 5.0, uSeed * 3.0), 1000.0);\n    float arc = 0.5 + 0.5 * cos(th + uT * 0.5);\n    float len = uH * (0.42 + 0.58 * f) * (0.7 + 0.3 * arc);\n    float glow = exp(-max(band, 0.0) / (len * 0.5)) * smoothstep(-1.0 * uDpr, 1.5 * uDpr, band);\n    float b0 = band - 0.7 * uDpr;\n    float ring = clamp(0.9 * uDpr - abs(b0) + 0.5, 0.0, 1.0);\n    float I = (glow * (0.78 - uLight * 0.18) + ring * 0.8) * flick * (0.6 + 0.4 * arc);\n    gl_FragColor = outc(mix(uC1, uC2, smoothstep(0.35, 1.0, I)), I);\n  }",
+  "ears": "\n  // White cat ears. Drawn live at\n  // an avatar's size their hairs - a couple of pixels thick at any size - stood out as spikes;\n  // so each ear is baked once at the 4K picture's density and made small\n  // (scripts/frames/ears-white.glsl, bake-ears.html, the texture TEX.ears), and here it is only moved - leaning, turning\n  // aside, pricked up (longer), its tip trailing a moment behind. The motion is the first drawing's (The\n  // first ears' animation on these, with fewer twitches): never quite still, now and then a flick that settles - once,\n  // smaller and slower than the first's - one ear turning quickly to a sound and listening (narrower as it turns), both\n  // pricking up with a small dip first; no spring's shake after a turn or the pricking up, the tip's trail held small.\n  // An ear turning aside turns as the hairy ones did - not only narrower: each of its slices turns\n  // like a drum's, the pink hollow sliding to the outer edge and narrowing, more of the fur of the inner side showing.\n  uniform sampler2D uTex;\n  float ease(float x){ x = clamp(x, 0.0, 1.0); return x*x*(3.0 - 2.0*x); }\n  float behind(float r, float R0){ return smoothstep(R0 - 0.5*uDpr, R0 + 0.8*uDpr, r); }\n  // What an ear is doing at a moment (sd: 1 the right ear, 5 the left): x - how far it leans outward (radians), y - how\n  // far it is turned aside (0..1), z - how pricked up (-0.2..1). Things happen at their own times, never twice the same way.\n  vec3 pose(float tt, float sd){\n    float lean = 0.05*(gnP(vec2(tt*0.5 + sd*3.0, 0.5), 1000.0) - 0.5);\n    float T = 5.6 + 0.3*sd, k = floor(tt/T), x = tt - (k + 0.1 + 0.45*h11(k*7.7 + sd))*T;      // now and then it flicks\n    float on = step(0.5, h11(k*3.1 + sd*2.0));\n    lean += x > 0.0 ? 0.12*on*exp(-x*6.0)*sin(x*22.0) : 0.0;\n    T = 6.3; k = floor(tt/T); x = tt - (k + 0.15 + 0.3*h11(k*4.9 + 2.0))*T;                     // one ear turns to a sound and listens\n    float who = h11(k*9.7 + 4.0), mine = who < 0.38 ? step(sd, 3.0) : who < 0.76 ? step(3.0, sd) : 0.0;\n    float hold = 0.8 + 1.1*h11(k*2.3 + 1.0);\n    float turn = x > 0.0 ? ease(x/0.16)*(1.0 - ease((x - hold)/0.32)) + 0.06*exp(-x*9.0)*sin(x*16.0) : 0.0;\n    T = 10.7; k = floor(tt/T); x = tt - (k + 0.55 + 0.2*h11(k*6.1 + 3.0))*T;                    // both prick up: a dip, up, held, down\n    float y = max(x - 0.12, 0.0);\n    float up = x > 0.0 ? -0.2*ease(x/0.12)*(1.0 - ease((x - 0.12)/0.1)) + ease(y/0.2)*(1.0 - ease((x - 1.5)/0.5)) + 0.06*exp(-y*8.0)*sin(y*18.0)*step(0.12, x) : 0.0;\n    return vec3(lean, turn*mine, up);\n  }\n  // The bake's window in an ear's own frame at rest (scripts/frames/bake-ears.html: X0, Y0, RANGE).\n  const float TX0 = -0.87, TY0 = -0.45, TR = 1.7;\n  vec4 ear(vec4 acc, vec2 p, float s, float R0, vec3 ps, vec3 was){\n    float lean = ps.x, turn = clamp(ps.y, 0.0, 1.2), up = ps.z;\n    float vel = clamp((ps.x - was.x) + 0.5*(ps.y - was.y), -0.05, 0.05);         // which way it has just moved: the tip trails the other way, a little\n    float ax = 0.33 + lean + 0.22*turn - 0.1*max(up, 0.0) - 0.12*min(up, 0.0);\n    vec2 q0 = p - vec2(s*sin(0.56), cos(0.56))*(R0 - uH*0.3);\n    vec2 dir = vec2(s*sin(ax), cos(ax)), out2 = vec2(s*cos(ax), -sin(ax));\n    vec2 e = vec2(dot(q0, out2), dot(q0, dir))/uH;                                // the ear's own frame: x to its outer side, y up it; one is uH\n    float L = 1.1*(1.0 + 0.08*up - 0.05*turn), W = 0.62*(1.0 - 0.34*turn - 0.04*up);\n    float uc = clamp(e.y/L, 0.0, 1.0);\n    vec2 r = vec2((e.x + vel*2.4*uc*uc)*0.62/W, e.y*1.1/L);                       // where that is on the ear at rest\n    // Turned aside: the slice at this height turns like a drum round the ear's middle line, its hollow coming out as far\n    // as the hairy ears' did (a fifth of the ear's width, less toward the tip); the drum is wider than the ear with its\n    // halo, so nothing of the ear is cut where it ends.\n    float hw0 = 0.62*pow(1.0 - uc, 0.64)*(1.0 + 0.06*sin(PI*uc)) + 0.062*pow(1.0 - uc, 4.0), Rs = hw0 + 0.22;\n    float th = asin(clamp(0.124*turn*(1.0 - 0.3*uc)/Rs, 0.0, 0.9)), du = clamp(r.x/Rs, -1.0, 1.0);\n    if (abs(r.x) < Rs) r.x = Rs*(du*cos(th) - sqrt(1.0 - du*du)*sin(th));\n    vec2 uv = (r - vec2(TX0, TY0))/TR;\n    float inside = step(0.0, uv.x)*step(uv.x, 1.0)*step(0.0, uv.y)*step(uv.y, 1.0);\n    uv = clamp(uv, 0.0, 1.0);\n    vec4 c = texture2D(uTex, vec2((uv.x + (s > 0.0 ? 0.0 : 1.0))*0.5, 1.0 - uv.y))*inside;   // (premultiplied: the right ear left, the left ear right)\n    return c + acc*(1.0 - c.a);\n  }\n  void main(){\n    vec2 p = P(); float R0 = uAv + uGap, r = length(p); float t = uT + uSeed*9.0, live = 1.0 - uStill;\n    vec4 acc = vec4(0.0);\n    acc = ear(acc, p, 1.0, R0, pose(t, 1.0)*live, pose(t - 0.07, 1.0)*live);\n    acc = ear(acc, p, -1.0, R0, pose(t, 5.0)*live, pose(t - 0.07, 5.0)*live);\n    acc *= behind(r, R0);\n    gl_FragColor = acc;\n  }",
+  "neko": "\n  vec4 put(vec4 acc, vec3 c, float a){ a = clamp(a, 0.0, 1.0); return vec4(c*a + acc.rgb*(1.0 - a), a + acc.a*(1.0 - a)); }\n  float fill(float d){ return clamp(0.5 - d/(0.9*uDpr), 0.0, 1.0); }\n  vec2 rot(vec2 p, float a){ float c = cos(a), s = sin(a); return vec2(c*p.x - s*p.y, s*p.x + c*p.y); }\n  float sdSeg(vec2 p, vec2 a, vec2 b){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba)/dot(ba, ba), 0.0, 1.0); return length(pa - ba*h); }\n  float sdTaper(vec2 p, vec2 a, vec2 b, float ra, float rb){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba)/dot(ba, ba), 0.0, 1.0); return length(pa - ba*h) - mix(ra, rb, h); }\n  float sdEll(vec2 p, vec2 r){ float k0 = length(p/r), k1 = length(p/(r*r)); return k0*(k0 - 1.0)/max(k1, 0.0001); }\n  float sdBox(vec2 p, vec2 b){ vec2 d = abs(p) - b; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }\n  float smin(float a, float b, float k){ float h = clamp(0.5 + 0.5*(b - a)/k, 0.0, 1.0); return mix(b, a, h) - k*h*(1.0 - h); }\n  float triSd(vec2 p, vec2 p0, vec2 p1, vec2 p2){\n    vec2 e0 = p1 - p0, e1 = p2 - p1, e2 = p0 - p2;\n    vec2 v0 = p - p0, v1 = p - p1, v2 = p - p2;\n    vec2 q0 = v0 - e0*clamp(dot(v0, e0)/dot(e0, e0), 0.0, 1.0);\n    vec2 q1 = v1 - e1*clamp(dot(v1, e1)/dot(e1, e1), 0.0, 1.0);\n    vec2 q2 = v2 - e2*clamp(dot(v2, e2)/dot(e2, e2), 0.0, 1.0);\n    float s = sign(e0.x*e2.y - e0.y*e2.x);\n    vec2 d = min(min(vec2(dot(q0, q0), s*(v0.x*e0.y - v0.y*e0.x)), vec2(dot(q1, q1), s*(v1.x*e1.y - v1.y*e1.x))), vec2(dot(q2, q2), s*(v2.x*e2.y - v2.y*e2.x)));\n    return -sqrt(d.x)*sign(d.y);\n  }\n  float flick(float t, float period, float off){ float ph = mod(t + off, period); return exp(-ph*4.0)*sin(ph*26.0); }\n  float behind(float r, float R0){ return smoothstep(R0 - 0.5*uDpr, R0 + 0.8*uDpr, r); }\n  vec2 bez(vec2 a, vec2 b, vec2 c, float t){ return mix(mix(a, b, t), mix(b, c, t), t); }\n\n  float arch(vec2 l, float hw, float L, float r){\n    hw -= r; L -= r;\n    float c = (hw*hw - L*L)/(2.0*hw);\n    float R = hw - c;\n    return max(length(l - vec2(c, 0.0)) - R, length(l + vec2(c, 0.0)) - R) - r;\n  }\n  float pulse(float t, float period, float off, float hold){ float ph = mod(t + off, period); return smoothstep(0.0, 0.22, ph)*(1.0 - smoothstep(hold, hold + 0.45, ph)); }\n\n  vec2 taperH(vec2 p, vec2 a, vec2 b, float ra, float rb){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba)/dot(ba, ba), 0.0, 1.0); return vec2(length(pa - ba*h) - mix(ra, rb, h), h); }\n\n  // Anime ears: drawn, not grown.\n  // The way a cel is painted: a line round the shape, flat colour, ONE hard shadow and one hard light, a tuft of white\n  // locks in the hollow. And they act the way drawn ears act - held poses and sudden changes, on a drawn film's uneven\n  // clock: they flutter when pleased; at a surprise they duck and shoot straight up, with the little strokes over the\n  // head that a drawing uses for «!»; one folds over, sad, and springs back.\n  float sq(float x){ return x*x; }\n  float ease(float x){ x = clamp(x, 0.0, 1.0); return x*x*(3.0 - 2.0*x); }\n  float back(float x){ x = clamp(x, 0.0, 1.0) - 1.0; return 1.0 + 2.7*x*x*x + 1.7*x*x; }       // there, and a little past, and back\n  // What an ear is doing: x - leaning outward (radians), y - stretched (+ tall, - ducked), z - folded over (0..1), w - the «!» strokes (0..1)\n  // The same moves, softer - laid low and up again over\n  // a third of a second, not one or two frames; springs smaller and slower; a turn is a lean, never the ear seen edge-on.\n  vec4 pose(float t, float s){\n    float lean = 0.0, st = 0.025*sin(t*2.2), fold = 0.0, mark = 0.0;\n    float T = 5.4, k = floor(t/T), x = t - (k + 0.1 + 0.2*h11(k*7.7 + 1.0))*T;                              // pleased: a flutter\n    float env = x > 0.0 ? ease(x/0.25)*(1.0 - ease((x - 0.75)/0.35)) : 0.0;\n    lean += env*0.12*sin(x*16.0 + (s > 0.0 ? 0.0 : 1.3)); st += env*0.04;\n    T = 8.6; k = floor(t/T); x = t - (k + 0.55 + 0.2*h11(k*6.1 + 3.0))*T;                                   // surprised\n    float y = max(x - 0.2, 0.0), up = x > 0.0 ? back(y/0.35)*(1.0 - ease((x - 1.1)/0.4)) : 0.0;\n    st += x > 0.0 ? -0.08*ease(x/0.2)*(1.0 - ease(y/0.2)) + 0.15*up : 0.0;\n    lean -= 0.12*up;\n    mark = x > 0.2 ? ease(y/0.2)*(1.0 - ease((x - 0.8)/0.35)) : 0.0;\n    T = 11.0; k = floor(t/T); x = t - (k + 0.15 + 0.2*h11(k*5.3 + 2.0))*T;                                  // sad: one folds over\n    float mine = (h11(k*9.1 + 4.0) < 0.5 ? 1.0 : -1.0)*s > 0.0 ? 1.0 : 0.0; y = max(x - 1.4, 0.0);\n    fold = 0.0;                                                                 // (the ear folding over read as the ear coming off)\n    return vec4(lean, st, fold, mark);\n  }\n  // The ear's outline in its own frame (one is uH): x - how far a point is from it, y - how far up the ear (0..1), z - across it (-1..1)\n  vec3 shape(vec2 e, float L, float W){\n    float u = e.y/L, uc = clamp(u, 0.0, 1.0);\n    float hw = W*pow(1.0 - uc, 0.66)*(1.0 + 0.08*sin(PI*uc)) + W*0.08*sq(sq(1.0 - uc));\n    float dx = e.x - W*0.16*sin(PI*uc);\n    float d = u < 1.0 ? (abs(dx) - hw)*0.86 : length(vec2(dx, e.y - L));\n    return vec3(max(d, -e.y - 0.03), uc, clamp(dx/max(hw, 0.05), -1.5, 1.5));\n  }\n  float hard(float v){ return smoothstep(-0.012, 0.012, v); }\n  // One piece of an ear, painted: the part below the fold (cut = 1) or the part above it, bent over (cut = -1; 'turned': we see its back)\n  vec4 paint(vec4 acc, vec2 e, vec2 dir, vec2 out2, float L, float W, float cut, float fy, float turned, float wig){\n    vec3 sh = shape(e, L, W); float d0 = sh.x, u = sh.y, nx = sh.z, lw = max(0.022, 1.1*uDpr/uH);\n    float clip = cut*(e.y - fy) - 0.012*max(cut, 0.0), d = max(d0, clip);                                  // (the lower piece runs a hair past the fold, under the upper)\n    if (d > lw + 0.02) return acc;\n    float li = dot(out2*nx*0.9 + dir*(u - 0.4)*0.6, normalize(vec2(-0.55, 0.8)));\n    vec3 col = mix(uC1, vec3(1.0), 0.2*u);\n    col = mix(col, mix(uC1, uC3, 0.3), hard(-0.14 - li));                                                   // the shadow side\n    col = mix(col, vec3(1.0), 0.85*hard(li - 0.42)*hard(-0.055 - d0)*hard(d0 + 0.1)*hard(0.82 - u));       // one streak of light\n    // the hollow, and its own shadow at the foot\n    vec2 ei = e - vec2(-W*0.03, 0.15); vec3 si = shape(ei, L*0.7, W*0.6);\n    float front = 1.0 - smoothstep(0.08, 0.3, turned);\n    vec3 inn = mix(uC2, mix(uC2, uC3, 0.36), hard(0.36 - si.y + 0.16*si.z));\n    col = mix(col, inn, hard(-si.x)*front);\n    col = mix(col, uC3, hard(0.012 - abs(si.x))*0.5*front);\n    // the tuft: three locks of white fur out of the hollow's inner corner, fanned - one up the edge, one across, one between\n    for (int k = 0; k < 3; k++) {\n      float fk = float(k);\n      vec2 a0 = vec2(-W*0.5 + 0.03*fk, 0.1 - 0.02*fk);\n      vec2 a2 = a0 + vec2(W*(0.1 + 0.42*fk) + wig, L*(0.5 - 0.15*fk));\n      vec2 a1 = mix(a0, a2, 0.55) + vec2(0.07 + 0.02*fk, -0.06 - 0.03*fk);\n      float dk = 9000.0, side = 0.0; vec2 prev = a0;\n      for (int j = 1; j <= 5; j++) { float w = float(j)/5.0, w0 = float(j - 1)/5.0; vec2 cur = bez(a0, a1, a2, w);\n        float dj = sdTaper(e, prev, cur, 0.115*(1.0 - w0) + 0.004, 0.115*(1.0 - w) + 0.004);\n        if (dj < dk) { dk = dj; vec2 tn = cur - prev; side = (tn.x*(e.y - prev.y) - tn.y*(e.x - prev.x))/length(tn); }\n        prev = cur; }\n      float inside = hard(-d0 - 0.02)*front*step(e.y*cut, fy*cut + 0.2*(1.0 - cut));\n      col = mix(col, mix(vec3(1.0), mix(uC1, uC3, 0.14), hard(-side - 0.012)*0.6), hard(-dk)*inside);\n      col = mix(col, uC3, hard(0.011 - abs(dk))*0.5*inside);\n    }\n    acc = put(acc, col, fill(d*uH));\n    acc = put(acc, uC3, fill((abs(d0) - lw)*uH)*fill((clip - lw)*uH));                                      // the line round it\n    return put(acc, uC3, fill((abs(clip) - lw*0.8)*uH)*fill(d0*uH)*smoothstep(0.06, 0.2, abs(turned))*step(cut, 0.0));   // and the crease, when it is folded\n  }\n  vec4 ear(vec4 acc, vec2 p, float s, float R0, vec4 ps, float wig){\n    float ax = 0.44 + ps.x;\n    vec2 q = p - vec2(s*sin(0.62), cos(0.62))*(R0 - uH*0.26);\n    vec2 dir = vec2(s*sin(ax), cos(ax)), out2 = vec2(s*cos(ax), -sin(ax));\n    vec2 e = vec2(dot(q, out2), dot(q, dir))/uH;\n    float L = 0.98*(1.0 + ps.y), W = 0.6*(1.0 - 0.6*ps.y), fy = 0.52*L;\n    vec2 fp = vec2(W*0.16, fy);\n    acc = paint(acc, e, dir, out2, L, W, 1.0, fy, 0.0, wig);\n    return paint(acc, rot(e - fp, 2.1*ps.z) + fp, dir, out2, L, W, -1.0, fy, ps.z, wig);\n  }\n  void main(){\n    vec2 p = P(); float R0 = uAv + uGap, r = length(p); float live = 1.0 - uStill;\n    float t = floor((uT + uSeed*9.0)*14.0)/14.0;                                                            // a drawn film's clock: fourteen pictures a second\n    vec4 acc = vec4(0.0);\n    vec4 pr = pose(t, 1.0)*live, pl = pose(t, -1.0)*live;\n    acc = ear(acc, p, 1.0, R0, pr, (pose(t - 0.1, 1.0).x*live - pr.x)*0.5);\n    acc = ear(acc, p, -1.0, R0, pl, (pose(t - 0.1, -1.0).x*live - pl.x)*0.5);\n    acc *= behind(r, R0);\n    // the «!»: three strokes over the head, thrown out and gone\n    float m = pr.w;\n    for (int j = 0; j < 3; j++) {\n      float a = (float(j) - 1.0)*0.24; vec2 dv = vec2(sin(a), cos(a));\n      float r0 = R0 + uH*(0.1 + 0.28*m), ds = sdSeg(p, dv*r0, dv*(r0 + uH*(0.26 - 0.07*abs(float(j) - 1.0)))) - uH*0.03;\n      acc = put(acc, uC3, fill(ds - 1.3*uDpr)*m);\n      acc = put(acc, vec3(1.0, 0.95, 0.6), fill(ds)*m);\n    }\n    gl_FragColor = acc;\n  }",
+  "fox": "\n  vec4 put(vec4 acc, vec3 c, float a){ a = clamp(a, 0.0, 1.0); return vec4(c*a + acc.rgb*(1.0 - a), a + acc.a*(1.0 - a)); }\n  float fill(float d){ return clamp(0.5 - d/(0.9*uDpr), 0.0, 1.0); }\n  vec2 rot(vec2 p, float a){ float c = cos(a), s = sin(a); return vec2(c*p.x - s*p.y, s*p.x + c*p.y); }\n  float sdSeg(vec2 p, vec2 a, vec2 b){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba)/dot(ba, ba), 0.0, 1.0); return length(pa - ba*h); }\n  float sdTaper(vec2 p, vec2 a, vec2 b, float ra, float rb){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba)/dot(ba, ba), 0.0, 1.0); return length(pa - ba*h) - mix(ra, rb, h); }\n  float sdEll(vec2 p, vec2 r){ float k0 = length(p/r), k1 = length(p/(r*r)); return k0*(k0 - 1.0)/max(k1, 0.0001); }\n  float sdBox(vec2 p, vec2 b){ vec2 d = abs(p) - b; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }\n  float smin(float a, float b, float k){ float h = clamp(0.5 + 0.5*(b - a)/k, 0.0, 1.0); return mix(b, a, h) - k*h*(1.0 - h); }\n  float triSd(vec2 p, vec2 p0, vec2 p1, vec2 p2){\n    vec2 e0 = p1 - p0, e1 = p2 - p1, e2 = p0 - p2;\n    vec2 v0 = p - p0, v1 = p - p1, v2 = p - p2;\n    vec2 q0 = v0 - e0*clamp(dot(v0, e0)/dot(e0, e0), 0.0, 1.0);\n    vec2 q1 = v1 - e1*clamp(dot(v1, e1)/dot(e1, e1), 0.0, 1.0);\n    vec2 q2 = v2 - e2*clamp(dot(v2, e2)/dot(e2, e2), 0.0, 1.0);\n    float s = sign(e0.x*e2.y - e0.y*e2.x);\n    vec2 d = min(min(vec2(dot(q0, q0), s*(v0.x*e0.y - v0.y*e0.x)), vec2(dot(q1, q1), s*(v1.x*e1.y - v1.y*e1.x))), vec2(dot(q2, q2), s*(v2.x*e2.y - v2.y*e2.x)));\n    return -sqrt(d.x)*sign(d.y);\n  }\n  float flick(float t, float period, float off){ float ph = mod(t + off, period); return exp(-ph*4.0)*sin(ph*26.0); }\n  float behind(float r, float R0){ return smoothstep(R0 - 0.5*uDpr, R0 + 0.8*uDpr, r); }\n  vec2 bez(vec2 a, vec2 b, vec2 c, float t){ return mix(mix(a, b, t), mix(b, c, t), t); }\n\n  float arch(vec2 l, float hw, float L, float r){\n    hw -= r; L -= r;\n    float c = (hw*hw - L*L)/(2.0*hw);\n    float R = hw - c;\n    return max(length(l - vec2(c, 0.0)) - R, length(l + vec2(c, 0.0)) - R) - r;\n  }\n  float pulse(float t, float period, float off, float hold){ float ph = mod(t + off, period); return smoothstep(0.0, 0.22, ph)*(1.0 - smoothstep(hold, hold + 0.45, ph)); }\n\n  vec2 taperH(vec2 p, vec2 a, vec2 b, float ra, float rb){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba)/dot(ba, ba), 0.0, 1.0); return vec2(length(pa - ba*h) - mix(ra, rb, h), h); }\n\n  // Fox ears. The cat's ears (ears.glsl) are the pattern - fur with a soft edge of hairs, no outline - but a fox's are\n  // tall and sharp, russet with dark tips and a dark edge down the back, and inside is not bare skin but long pale fur\n  // round a dusky hollow. And a fox LISTENS with them: each swings to a sound by itself, sharply and often, like a\n  // dish; now and then both go low and out, wary, and spring up again; the tips quiver.\n  float sq(float x){ return x*x; }\n  float ease(float x){ x = clamp(x, 0.0, 1.0); return x*x*(3.0 - 2.0*x); }\n  float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f);\n    return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }\n  // What an ear is doing at a moment: x - how far it leans outward (radians), y - how far it is turned aside (0..1),\n  // z - how pricked up (below nought: laid low).\n  // The same moves, softer - laid low and up again over\n  // a third of a second, not one or two frames; springs smaller and slower; a turn is a lean, never the ear seen edge-on.\n  vec3 pose(float t, float s){\n    float sd = s > 0.0 ? 1.0 : 5.0;\n    float lean = 0.04*(gnP(vec2(t*0.6 + sd*3.0, 0.5), 1000.0) - 0.5);\n    float T = 2.9 + 0.23*sd, k = floor(t/T), x = t - (k + 0.08 + 0.35*h11(k*7.7 + sd))*T;                 // the dish: to a sound, hold, back\n    float on = step(0.22, h11(k*3.1 + sd*2.0)), hold = 0.5 + 0.9*h11(k*2.3 + sd), amt = 0.3 + 0.3*h11(k*8.3 + sd);\n    float turn = x > 0.0 ? on*amt*(ease(x/0.35)*(1.0 - ease((x - hold)/0.45)) + 0.06*exp(-x*5.0)*sin(x*12.0)) : 0.0;\n    T = 9.4; k = floor(t/T); x = t - (k + 0.6 + 0.2*h11(k*6.1 + 3.0))*T;                                    // low and out, then up with a spring\n    float y = max(x - 1.1, 0.0);\n    float low = x > 0.0 ? ease(x/0.4)*(1.0 - ease(y/0.45)) : 0.0;\n    lean += 0.3*low;\n    float up = -0.35*low + (x > 1.1 ? 0.1*exp(-y*4.0)*sin(y*10.0) : 0.0);\n    T = 4.7; k = floor(t/T); x = t - (k + 0.3 + 0.4*h11(k*5.9 + sd))*T;                                     // the tips quiver\n    lean += x > 0.0 ? 0.02*exp(-x*3.0)*sin(x*20.0) : 0.0;\n    return vec3(lean, turn, up);\n  }\n  vec4 ear(vec4 acc, vec2 p, float s, float R0, vec3 ps, vec3 was){\n    float lean = ps.x, turn = clamp(ps.y, 0.0, 1.2), up = ps.z;\n    float vel = (ps.x - was.x) + 0.5*(ps.y - was.y);                              // which way it has just moved: what trails goes the other way\n    float ax = 0.2 + lean + 0.17*turn - 0.06*max(up, 0.0) - 0.3*min(up, 0.0);\n    vec2 q = p - vec2(s*sin(0.5), cos(0.5))*(R0 - uH*0.26);\n    vec2 dir = vec2(s*sin(ax), cos(ax)), out2 = vec2(s*cos(ax), -sin(ax));\n    vec2 e = vec2(dot(q, out2), dot(q, dir))/uH;                                  // the ear's own frame: x to its outer side, y up it; one is uH\n    float L = 1.04*(1.0 + 0.07*max(up, 0.0) + 0.16*min(up, 0.0) - 0.04*turn), W = 0.45*(1.0 - 0.14*turn - 0.04*up);\n    float u = e.y/L, uc = clamp(u, 0.0, 1.0), along = uc*L;\n    float xc = W*0.1*sin(PI*uc) - vel*2.6*uc*uc;                                 // bowed outward; the tip trails\n    float hw = W*pow(1.0 - uc, 0.8)*(1.0 + 0.16*sin(PI*uc)) + W*0.1*sq(sq(1.0 - uc));\n    float dx = e.x - xc, nx = clamp(dx/max(hw, 0.05), -2.0, 2.0);\n    float d = u < 1.0 ? (abs(dx) - hw)*0.84 : length(vec2(dx, e.y - L));\n    d = max(d, -e.y - 0.03);                                                      // (it ends at its foot, which is behind the head)\n    // the edge is hair: tufts and fine hairs standing out of it, lying toward the tip\n    float dp = max(d, -0.04), pc = L - along - 0.7*dp;\n    float F2 = min(64.0, uH/1.5), F3 = min(130.0, uH/0.8);                        // (no hair finer than the screen can show: finer, and they turn to stripes)\n    float f1 = vn(vec2(pc*11.0, nx*1.3 + 5.0 + s)), f2 = vn(vec2(pc*F2, nx*1.7 + 11.0 + s)), f3 = vn(vec2(pc*F3, nx*2.0 + 3.0));\n    float a = smoothstep(0.016, -0.022, d - 0.022*(f1 - 0.45) - 0.03*(f2 - 0.4) - 0.022*(f3 - 0.4));\n    if (a <= 0.0 && d > 0.12) return acc;\n    // the coat: lit from the upper left, in the head's shadow at its foot, the hairs lying up the ear\n    vec2 n2 = out2*clamp(nx, -1.0, 1.0)*0.9 + dir*(uc - 0.35)*0.7;\n    float lit = clamp(0.62 + 0.42*dot(n2, normalize(vec2(-0.5, 0.8))), 0.0, 1.0);\n    float wpx = hw*uH;                                                            // half the ear's width here, in pixels\n    float st = 0.5 + 0.6*(vn(vec2(nx*7.0 + 9.0*s, along*5.0)) - 0.5)*smoothstep(1.2, 2.4, wpx/7.0) + 0.4*(vn(vec2(nx*19.0, along*9.0 + 4.0)) - 0.5)*smoothstep(1.2, 2.4, wpx/19.0);\n    float lk = vn(vec2(nx*3.2 + 2.0*s, along*2.6 + 1.0));                           // and it lies in locks\n    float ao = smoothstep(-0.04, 0.3, (length(p) - R0)/uH);\n    vec3 shade = mix(uC3, vec3(1.0), 0.4);\n    float dark = clamp(smoothstep(0.52, 0.84, uc + 0.12*(st - 0.5)) + 0.8*smoothstep(0.45, 1.0, nx)*smoothstep(0.2, 0.55, uc), 0.0, 1.0);   // the tips, and the back edge\n    vec3 fur = mix(uC1, mix(uC3, uC1, 0.18)*1.25, dark)*mix(shade, vec3(1.0), lit*(0.6 + 0.4*ao))*(0.9 + 0.16*st)*(0.92 + 0.15*lk);\n    fur += uC1*0.22*smoothstep(-0.07, 0.0, d)*clamp(dot(n2, vec2(-0.5, 0.8)) + 0.3, 0.0, 1.0);        // the edge hairs catch the light\n    // the hollow: skin - deep and dusky at its foot, shaded under the rim, rosy and lit through where the ear is thin\n    float ui = clamp((u - 0.07)/0.74, 0.0, 1.0);\n    float xi = xc - W*0.06 + W*0.3*turn*(1.0 - 0.3*ui);                           // turned aside, the hollow slides to the outer edge and narrows\n    float hwi = W*(0.62 - 0.3*turn)*pow(1.0 - ui, 0.85)*(1.0 + 0.16*sin(PI*ui));\n    float di = max((abs(e.x - xi) - hwi)*0.84, (u - 0.81)*L);\n    float fi = 0.5*vn(vec2(along*min(50.0, uH/1.5), nx*3.0 + 2.0)) + 0.5*vn(vec2(along*min(110.0, uH/0.8), nx*4.0 + 6.0));\n    float ain = smoothstep(0.015, -0.06, di + 0.05*(fi - 0.5))*step(0.07, u);\n    float hollow = smoothstep(-0.05, -0.2, di)*(1.0 - smoothstep(0.1, 0.62, ui));\n    vec3 pale = uC2*mix(shade, vec3(1.0), 0.45 + 0.55*lit)*(0.9 + 0.14*st);\n    vec3 skin = mix(pale, mix(uC3, vec3(0.7, 0.42, 0.34), 0.6), 0.62*hollow);\n    vec3 col = mix(fur, skin, ain);\n    // the long pale hairs that fill it: from both edges inward and up; they come a moment after the ear\n    float FA = min(120.0, uH/1.3), FB = min(52.0, uH/1.8);\n    for (int j = 0; j < 2; j++) {\n      float sj = j == 0 ? 1.0 : -1.0;                                               // from the inner edge, then from the outer\n      vec2 hd = normalize(vec2(sj*(0.62 - 0.2*float(j)) - vel*7.0, 0.78)), hq = e - vec2(xi, 0.1);\n      float ha = dot(hq, vec2(-hd.y, hd.x)), hb = dot(hq, hd);\n      float sv = 0.55*vn(vec2(ha*FA + 13.0*float(j), hb*2.4 + 3.0)) + 0.45*vn(vec2(ha*FB + 5.0, hb*1.6 + 7.0*float(j))), wl = vn(vec2(ha*FB, 9.0 + float(j)));\n      float dens = (1.0 - smoothstep(-1.0, 0.5, sj*(e.x - xi)/max(hwi, 0.06)))*(1.0 - smoothstep(0.4, 0.95, ui));\n      col = mix(col, uC2*(0.84 + 0.18*lit)*(0.94 + 0.1*sv), smoothstep(0.38, 0.6, sv)*dens*0.9*step(0.07, u)*(1.0 - smoothstep(0.2 + 0.5*wl, 0.5 + 0.6*wl, hb))*smoothstep(0.06, -0.02, di));   // (they keep to the hollow: over the red coat they were stripes)\n    }\n    // (a soft shadow under it: nothing on a dark ground, and what parts white fur from a light one)\n    acc = put(acc, mix(uC3, vec3(0.0), 0.5), 0.3*smoothstep(0.1, -0.02, d)*(1.0 - a));\n    return put(acc, col, a);\n  }\n  void main(){\n    vec2 p = P(); float R0 = uAv + uGap, r = length(p); float t = uT + uSeed*9.0, live = 1.0 - uStill;\n    vec4 acc = vec4(0.0);\n    acc = ear(acc, p, 1.0, R0, pose(t, 1.0)*live, pose(t - 0.07, 1.0)*live);\n    acc = ear(acc, p, -1.0, R0, pose(t, -1.0)*live, pose(t - 0.07, -1.0)*live);\n    acc *= behind(r, R0);\n    gl_FragColor = acc;\n  }"
+ },
+ "PAL": {
+  "classic": {
+   "dark": [
+    [
+     0.592,
+     0.78,
+     0.694
+    ]
+   ],
+   "light": [
+    [
+     0.282,
+     0.455,
+     0.38
+    ]
+   ]
+  },
+  "wave": {
+   "dark": [
+    [
+     0.592,
+     0.78,
+     0.694
+    ]
+   ],
+   "light": [
+    [
+     0.282,
+     0.455,
+     0.38
+    ]
+   ]
+  },
+  "live": {
+   "dark": [
+    [
+     0.592,
+     0.78,
+     0.694
+    ]
+   ],
+   "light": [
+    [
+     0.282,
+     0.455,
+     0.38
+    ]
+   ]
+  },
+  "fire-neon": {
+   "dark": [
+    [
+     0.02,
+     0.32,
+     0.06
+    ],
+    [
+     0.42,
+     1,
+     0.2
+    ],
+    [
+     0.94,
+     1,
+     0.72
+    ]
+   ],
+   "light": [
+    [
+     0,
+     0.36,
+     0.08
+    ],
+    [
+     0.16,
+     0.66,
+     0.1
+    ],
+    [
+     0.6,
+     0.86,
+     0.12
+    ]
+   ]
+  },
+  "fire-sage": {
+   "dark": [
+    [
+     0.04,
+     0.2,
+     0.15
+    ],
+    [
+     0.5,
+     0.84,
+     0.68
+    ],
+    [
+     0.92,
+     1,
+     0.95
+    ]
+   ],
+   "light": [
+    [
+     0.08,
+     0.27,
+     0.2
+    ],
+    [
+     0.26,
+     0.52,
+     0.41
+    ],
+    [
+     0.5,
+     0.76,
+     0.58
+    ]
+   ]
+  },
+  "fire-ember": {
+   "dark": [
+    [
+     0.32,
+     0.04,
+     0
+    ],
+    [
+     1,
+     0.46,
+     0.08
+    ],
+    [
+     1,
+     0.94,
+     0.62
+    ]
+   ],
+   "light": [
+    [
+     0.42,
+     0.06,
+     0
+    ],
+    [
+     0.9,
+     0.32,
+     0.02
+    ],
+    [
+     0.98,
+     0.66,
+     0.1
+    ]
+   ]
+  },
+  "fire-soul": {
+   "dark": [
+    [
+     0.02,
+     0.08,
+     0.36
+    ],
+    [
+     0.2,
+     0.6,
+     1
+    ],
+    [
+     0.85,
+     0.97,
+     1
+    ]
+   ],
+   "light": [
+    [
+     0,
+     0.1,
+     0.4
+    ],
+    [
+     0.1,
+     0.4,
+     0.9
+    ],
+    [
+     0.3,
+     0.7,
+     1
+    ]
+   ]
+  },
+  "fire-amethyst": {
+   "dark": [
+    [
+     0.2,
+     0.02,
+     0.32
+    ],
+    [
+     0.72,
+     0.3,
+     1
+    ],
+    [
+     0.98,
+     0.85,
+     1
+    ]
+   ],
+   "light": [
+    [
+     0.25,
+     0.02,
+     0.4
+    ],
+    [
+     0.55,
+     0.18,
+     0.85
+    ],
+    [
+     0.8,
+     0.5,
+     1
+    ]
+   ]
+  },
+  "neon": {
+   "dark": [
+    [
+     1,
+     0.24,
+     0.65
+    ],
+    [
+     0.2,
+     0.9,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "light": [
+    [
+     0.88,
+     0.1,
+     0.5
+    ],
+    [
+     0,
+     0.58,
+     0.82
+    ],
+    [
+     0.9,
+     0.2,
+     0.6
+    ]
+   ]
+  },
+  "sakura": {
+   "dark": [
+    [
+     1,
+     0.55,
+     0.7
+    ],
+    [
+     1,
+     0.7,
+     0.82
+    ],
+    [
+     1,
+     0.93,
+     0.95
+    ]
+   ],
+   "light": [
+    [
+     0.93,
+     0.4,
+     0.58
+    ],
+    [
+     0.96,
+     0.58,
+     0.72
+    ],
+    [
+     1,
+     0.84,
+     0.89
+    ]
+   ]
+  },
+  "lightning": {
+   "dark": [
+    [
+     0.2,
+     0.35,
+     1
+    ],
+    [
+     0.55,
+     0.75,
+     1
+    ],
+    [
+     0.95,
+     0.97,
+     1
+    ]
+   ],
+   "light": [
+    [
+     0.12,
+     0.25,
+     0.85
+    ],
+    [
+     0.25,
+     0.45,
+     1
+    ],
+    [
+     0.1,
+     0.3,
+     0.95
+    ]
+   ]
+  },
+  "ice": {
+   "dark": [
+    [
+     0.3,
+     0.55,
+     0.85
+    ],
+    [
+     0.72,
+     0.9,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "light": [
+    [
+     0.2,
+     0.45,
+     0.72
+    ],
+    [
+     0.45,
+     0.7,
+     0.9
+    ],
+    [
+     0.9,
+     0.97,
+     1
+    ]
+   ]
+  },
+  "galaxy": {
+   "dark": [
+    [
+     0.32,
+     0.12,
+     0.7
+    ],
+    [
+     0.95,
+     0.35,
+     0.75
+    ],
+    [
+     0.75,
+     0.9,
+     1
+    ]
+   ],
+   "light": [
+    [
+     0.35,
+     0.15,
+     0.7
+    ],
+    [
+     0.85,
+     0.25,
+     0.62
+    ],
+    [
+     0.3,
+     0.45,
+     0.9
+    ]
+   ]
+  },
+  "blackhole": {
+   "dark": [
+    [
+     0.5,
+     0.13,
+     0.02
+    ],
+    [
+     1,
+     0.6,
+     0.22
+    ],
+    [
+     1,
+     0.95,
+     0.84
+    ]
+   ],
+   "light": [
+    [
+     0.5,
+     0.12,
+     0
+    ],
+    [
+     0.85,
+     0.42,
+     0.08
+    ],
+    [
+     0.95,
+     0.62,
+     0.2
+    ]
+   ]
+  },
+  "corona": {
+   "dark": [
+    [
+     0.7,
+     0.38,
+     0.08
+    ],
+    [
+     1,
+     0.8,
+     0.42
+    ],
+    [
+     1,
+     0.97,
+     0.88
+    ]
+   ],
+   "light": [
+    [
+     0.5,
+     0.28,
+     0.04
+    ],
+    [
+     0.76,
+     0.52,
+     0.13
+    ],
+    [
+     0.93,
+     0.72,
+     0.32
+    ]
+   ]
+  },
+  "prism": {
+   "dark": [
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "light": [
+    [
+     0.3,
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  "radar": {
+   "dark": [
+    [
+     0.36,
+     0.62,
+     1
+    ],
+    [
+     0.8,
+     0.9,
+     1
+    ]
+   ],
+   "light": [
+    [
+     0.13,
+     0.36,
+     0.78
+    ],
+    [
+     0.22,
+     0.5,
+     0.95
+    ]
+   ]
+  },
+  "shield": {
+   "dark": [
+    [
+     0.3,
+     0.72,
+     1
+    ],
+    [
+     0.82,
+     0.96,
+     1
+    ]
+   ],
+   "light": [
+    [
+     0.08,
+     0.4,
+     0.78
+    ],
+    [
+     0.16,
+     0.56,
+     0.92
+    ]
+   ]
+  },
+  "pulse": {
+   "dark": [
+    [
+     1,
+     0.52,
+     0.38
+    ],
+    [
+     1,
+     0.82,
+     0.62
+    ]
+   ],
+   "light": [
+    [
+     0.84,
+     0.32,
+     0.2
+    ],
+    [
+     0.95,
+     0.52,
+     0.3
+    ]
+   ]
+  },
+  "halo": {
+   "dark": [
+    [
+     1,
+     0.6,
+     0.28
+    ],
+    [
+     1,
+     0.88,
+     0.64
+    ]
+   ],
+   "light": [
+    [
+     0.8,
+     0.4,
+     0.1
+    ],
+    [
+     0.92,
+     0.6,
+     0.24
+    ]
+   ]
+  },
+  "ears": {
+   "dark": [
+    [
+     0.95,
+     0.94,
+     0.98
+    ],
+    [
+     1,
+     0.62,
+     0.74
+    ],
+    [
+     0.36,
+     0.33,
+     0.45
+    ]
+   ],
+   "light": [
+    [
+     0.95,
+     0.94,
+     0.98
+    ],
+    [
+     1,
+     0.62,
+     0.74
+    ],
+    [
+     0.36,
+     0.33,
+     0.45
+    ]
+   ]
+  },
+  "neko": {
+   "dark": [
+    [
+     1,
+     0.76,
+     0.85
+    ],
+    [
+     1,
+     0.46,
+     0.64
+    ],
+    [
+     0.45,
+     0.2,
+     0.4
+    ]
+   ],
+   "light": [
+    [
+     1,
+     0.76,
+     0.85
+    ],
+    [
+     1,
+     0.46,
+     0.64
+    ],
+    [
+     0.45,
+     0.2,
+     0.4
+    ]
+   ]
+  },
+  "fox": {
+   "dark": [
+    [
+     0.96,
+     0.5,
+     0.15
+    ],
+    [
+     1,
+     0.94,
+     0.84
+    ],
+    [
+     0.2,
+     0.11,
+     0.09
+    ]
+   ],
+   "light": [
+    [
+     0.96,
+     0.5,
+     0.15
+    ],
+    [
+     1,
+     0.94,
+     0.84
+    ],
+    [
+     0.2,
+     0.11,
+     0.09
+    ]
+   ]
+  }
+ },
+ "SPEED": {
+  "fire": 0.4,
+  "furious": 0.4,
+  "wave": 0.4,
+  "live": 0.4
+ },
+ "WAVE_LEVELS": [
+  [
+   0.035,
+   0.075
+  ],
+  [
+   0.05,
+   0.14
+  ],
+  [
+   0.06,
+   0.21
+  ],
+  [
+   0.07,
+   0.3
+  ]
+ ],
+ "FIRE_LEVELS": [
+  [
+   0.5,
+   0.55,
+   0.78
+  ],
+  [
+   0.78,
+   0.8,
+   0.9
+  ],
+  [
+   1,
+   1,
+   1
+  ],
+  [
+   1.28,
+   1.32,
+   1.08
+  ]
+ ],
+ "FIRES": [
+  "fire",
+  "furious",
+  "lush"
+ ],
+ "TIERS": {
+  "classic": "free",
+  "wave": "free",
+  "live": "free",
+  "neon": "rare",
+  "sakura": "rare",
+  "ice": "rare",
+  "furious": "epic",
+  "lush": "epic",
+  "lightning": "epic",
+  "galaxy": "epic",
+  "ears": "epic",
+  "corona": "epic",
+  "prism": "epic",
+  "shield": "epic",
+  "halo": "epic"
+ },
+ "EARS": [
+  "ears",
+  "neko",
+  "fox"
+ ],
+ "EARS_H": [
+  0.75,
+  0.85,
+  0.9
+ ],
+ "TEX": {
+  "ears": "ears-white"
+ }
+}

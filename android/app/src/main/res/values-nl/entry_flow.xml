@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM versleutelt je chats rechtstreeks op je telefoon. Aanmelden hoeft niet: een naam is genoeg.</string>
+    <string name="entry2_create">Account maken</string>
+    <string name="entry2_have">Ik heb al een account</string>
+    <string name="entry2_name_title">Hoe heet je?</string>
+    <string name="entry2_name_hint">Naam</string>
+    <string name="entry2_agree">Ik ga akkoord met de %1$s en het %2$s</string>
+    <string name="entry2_terms_link">Gebruiksvoorwaarden</string>
+    <string name="entry2_privacy_link">Privacybeleid</string>
+    <string name="entry2_name_empty">Voer een naam in</string>
+    <string name="entry2_agree_needed">Accepteer eerst de voorwaarden</string>
+    <string name="entry2_lock_title">Schermvergrendeling aanzetten</string>
+    <string name="entry2_lock_text">Anders opent iedereen die de telefoon pakt SKAM en leest je chats.</string>
+    <string name="entry2_lock_settings">Instellingen openen</string>
+    <string name="entry2_lock_skip">Doorgaan zonder vergrendeling</string>
+    <string name="entry2_ret_title">Inloggen op je account</string>
+    <string name="entry2_ret_sub">Hoe brengen we het naar deze telefoon?</string>
+    <string name="entry2_ret_words">Met de herstelzin</string>
+    <string name="entry2_ret_words_sub">De 12 of 24 woorden die je hebt opgeschreven</string>
+    <string name="entry2_ret_link">Vanaf een andere telefoon</string>
+    <string name="entry2_ret_link_sub">Als SKAM op de oude telefoon open is, met de QR-code</string>
+    <string name="entry2_ret_note">Geen zin en geen oude telefoon? Dan kan het account niet terugkomen: zelfs wij hebben de sleutels niet.</string>
+    <string name="entry2_ret_new">Een nieuw account maken</string>
+    <string name="entry2_make_new_s">De sleutels blijven op deze telefoon.</string>
+    <string name="entry2_make_words_s">De sleutels worden rechtstreeks op de telefoon uit de zin berekend.</string>
+    <string name="entry2_make_link_t">Account verplaatsen…</string>
+    <string name="entry2_make_link_s">De sleutels gaan versleuteld van telefoon naar telefoon.</string>
+    <string name="entry2_skip">Overslaan</string>
+    <string name="entry2_next">Volgende</string>
+    <string name="entry2_write">De zin opschrijven</string>
+    <string name="entry2_tut1_t">Privé</string>
+    <string name="entry2_tut1_x">Berichten, gesprekken en bestanden worden op je telefoon versleuteld. Alleen degene met wie je praat kan ze lezen. Zelfs wij niet.</string>
+    <string name="entry2_tut_server">de server ziet</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Zien we elkaar om 8 uur?</item>
+        <item>De code van de deur is 4127</item>
+        <item>Ben er over 10 minuten</item>
+    </string-array>
+    <string name="entry2_tut2_t">Offline</string>
+    <string name="entry2_tut2_x">Geen internet? Berichten gaan via Wi-Fi en Bluetooth, even goed versleuteld.</string>
+    <string name="entry2_tut2_hint">Zet het van tevoren aan in het profiel van het contact.</string>
+    <string name="entry2_tut3_t">Alleen van jou</string>
+    <string name="entry2_tut3_x">De sleutels van het account worden alleen op deze telefoon bewaard. Het account verhuist met een QR-code van de oude telefoon; zonder die alleen met de herstelzin. Schrijf hem op.</string>
+    <string name="entry2_phrase_t">Herstelzin</string>
+    <string name="entry2_phrase_s">De woorden op volgorde. Schrijf ze op papier op — het is de zin van zowel het account als de wallet.</string>
+    <string name="entry2_phrase_show">De woorden tonen</string>
+    <string name="entry2_phrase_wrote">Ik heb ze opgeschreven</string>
+    <string name="entry2_check_t">We controleren het</string>
+    <string name="entry2_check_s">Kies de woorden bij deze nummers.</string>
+    <string name="entry2_check_wrong">Woord nr. %1$d is anders. Controleer je notitie.</string>
+    <string name="entry2_check_done">Klaar</string>
+    <string name="entry2_pin_t">Beveilig de toegang</string>
+    <string name="entry2_pin_x">SKAM opent nu zonder code: alleen het telefoonscherm beschermt het. Met een pincode opent niemand anders je chats, en de herstelzin en de wallet openen alleen daarmee.</string>
+    <string name="entry2_pin_hint">Je kunt het ook later aanzetten: Instellingen → Beveiliging.</string>
+    <string name="entry2_pin_go">Pincode instellen</string>
+    <string name="entry2_pin_finger">Pincode en vingerafdruk</string>
+    <string name="entry2_pin_later">Later</string>
+    <string name="entry2_done_new">Welkom!</string>
+    <string name="entry2_done_back">Welkom terug!</string>
+    <string name="entry2_done_open">Chats openen</string>
+    <string name="entry2_words_s">Voer de woorden van de zin in volgorde in: 12 voor nieuwere accounts, 24 voor eerder gemaakte. Ze worden op deze telefoon gecontroleerd en nergens naartoe gestuurd.</string>
+    <string name="entry2_words_go">Inloggen</string>
+    <string name="entry2_words_count">Ingevoerd %1$d van %2$d</string>
+    <string name="entry2_words_need">Er zijn %1$d woorden nodig, er zijn er nu %2$d.</string>
+    <string name="entry2_words_unknown">Woord nr. %1$d staat niet in de woordenlijst. Controleer de spelling.</string>
+    <string name="entry2_words_checksum">De zin klopt niet: controleer de woorden en hun volgorde.</string>
+    <string name="entry2_link_ttl">De code is 5 minuten geldig</string>
+    <string name="entry2_words_12">12 woorden</string>
+    <string name="entry2_words_24">24 woorden</string>
+    <string name="entry2_phrase_s24">24 woorden op volgorde. Schrijf ze op papier op.</string>
+    <string name="entry2_words_checksum12">De woorden komen niet overeen: controleer elk woord en de volgorde. Als je zin 24 woorden heeft, kies dan «24 woorden».</string>
+</resources>

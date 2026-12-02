@@ -1,0 +1,7 @@
+# After each install the app ran uncompiled until the phone's
+# night-time compile (a cold start 2.9 s to the first screen, 0.15 s compiled). The app's own code and Capacitor are
+# compiled ahead of time from this profile (ProfileInstaller, already in the app through AndroidX, installs it).
+HSPLcom/skammessenger/**;->**(**)**
+Lcom/skammessenger/**;
+HSPLcom/getcapacitor/**;->**(**)**
+Lcom/getcapacitor/**;

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design B's deletion on the V2 erase screen (NativeAccountEraseScreen). -->
+<resources>
+    <string name="entry_delete_ask">Удалить аккаунт «%1$s»?</string>
+    <string name="entry_delete_irreversible">Это нельзя отменить.</string>
+    <string name="entry_delete_cons_server">Удалятся профиль, сообщения и файлы на сервере</string>
+    <string name="entry_delete_cons_groups">Закроются группы, которые вы создали</string>
+    <string name="entry_delete_cons_phrase">Фраза больше не вернёт этот аккаунт</string>
+    <string name="entry_delete_cons_sessions">Завершатся все сеансы</string>
+    <string name="entry_delete_small_print">Копии у собеседников и сохранённые ими файлы удалить нельзя. Кошелёк этого аккаунта сотрётся с телефона: деньги в блокчейне останутся, вернуть их можно только по фразе кошелька.</string>
+    <string name="entry_delete_small_print_play">Копии у собеседников и сохранённые ими файлы удалить нельзя.</string>
+    <string name="entry_delete_forever">Удалить навсегда</string>
+    <string name="entry_delete_running">Удаляем «%1$s»</string>
+    <string name="entry_delete_keep_open">Не закрывайте приложение</string>
+    <string name="entry_delete_step_server">Удаляем профиль и сообщения на сервере</string>
+    <string name="entry_delete_step_sessions">Завершаем все сеансы</string>
+    <string name="entry_delete_step_phone">Стираем ключи с этого телефона</string>
+    <string name="entry_delete_done">Аккаунт удалён</string>
+    <string name="entry_delete_done_both">С сервера и с этого телефона</string>
+    <string name="entry_delete_done_phone">С этого телефона</string>
+</resources>

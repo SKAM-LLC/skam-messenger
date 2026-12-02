@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Thirrje hyrëse</string>
+    <string name="call_encrypted">SKAM · enkriptuar nga skaji në skaj</string>
+    <string name="call_decline_description">Refuzoni thirrjen</string>
+    <string name="call_decline">Refuzoni</string>
+    <string name="call_accept_description">Përgjigjuni thirrjes</string>
+    <string name="call_accept">Përgjigjuni</string>
+    <string name="call_channel_incoming">Thirrje hyrëse</string>
+    <string name="call_channel_background">Thirrje hyrëse në sfond</string>
+    <string name="call_channel_description">Thirrje hyrëse në SKAM</string>
+    <string name="call_channel_sound">Toni i thirrjeve hyrëse në SKAM</string>
+    <string name="call_notification_title">SKAM · Thirrje hyrëse</string>
+    <string name="call_notification_open">Prekni për ta hapur</string>
+    <string name="call_notification_return">Prekni për t’u kthyer te thirrja</string>
+    <string name="call_channel">Thirrje</string>
+    <string name="call_peer">Kontakt</string>
+    <string name="call_active_title">Thirrje: %1$s</string>
+    <string name="msg_channel">Mesazhe</string>
+    <string name="msg_new">Mesazh i ri</string>
+    <string name="msg_new_many">Mesazhe të reja</string>
+    <string name="msg_new_from">%1$s: mesazh i ri</string>
+    <string name="msg_new_many_from">%1$s: mesazhe të reja</string>
+    <string name="msg_group">Mesazh në një grup</string>
+    <string name="msg_from_new_peer">Nga një kontakt i ri</string>
+    <string name="msg_open_to_check">Hapni SKAM për të kontrolluar mesazhet tuaja</string>
+    <string name="share_photo">Ndani foton</string>
+    <string name="biometric_enter_code">Futni kodin</string>
+    <string name="wallet_open_title">Hapni portofolin</string>
+</resources>

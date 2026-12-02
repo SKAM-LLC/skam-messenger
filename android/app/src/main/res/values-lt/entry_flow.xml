@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM užšifruoja jūsų pokalbius tiesiai telefone. Registracijos nėra: reikia tik vardo.</string>
+    <string name="entry2_create">Sukurti paskyrą</string>
+    <string name="entry2_have">Jau turiu paskyrą</string>
+    <string name="entry2_name_title">Koks jūsų vardas?</string>
+    <string name="entry2_name_hint">Vardas</string>
+    <string name="entry2_agree">Sutinku su %1$s ir %2$s</string>
+    <string name="entry2_terms_link">Naudojimo sąlygomis</string>
+    <string name="entry2_privacy_link">Privatumo politika</string>
+    <string name="entry2_name_empty">Įveskite vardą</string>
+    <string name="entry2_agree_needed">Pirmiausia sutikite su sąlygomis</string>
+    <string name="entry2_lock_title">Įjunkite ekrano užraktą</string>
+    <string name="entry2_lock_text">Kitaip bet kas, paėmęs telefoną, atidarys SKAM ir perskaitys jūsų pokalbius.</string>
+    <string name="entry2_lock_settings">Atidaryti nustatymus</string>
+    <string name="entry2_lock_skip">Tęsti be užrakto</string>
+    <string name="entry2_ret_title">Prisijunkite prie paskyros</string>
+    <string name="entry2_ret_sub">Kaip ją perkelti į šį telefoną?</string>
+    <string name="entry2_ret_words">Atkūrimo fraze</string>
+    <string name="entry2_ret_words_sub">12 ar 24 žodžiai, kuriuos užsirašėte</string>
+    <string name="entry2_ret_link">Iš kito telefono</string>
+    <string name="entry2_ret_link_sub">Jei SKAM atidarytas senajame – per jo QR kodą</string>
+    <string name="entry2_ret_note">Nėra frazės ir seno telefono? Tada paskyros atkurti nepavyks: net mes neturime jos raktų.</string>
+    <string name="entry2_ret_new">Sukurti naują paskyrą</string>
+    <string name="entry2_make_new_s">Raktai lieka šiame telefone.</string>
+    <string name="entry2_make_words_s">Raktai apskaičiuojami iš frazės tiesiai telefone.</string>
+    <string name="entry2_make_link_t">Paskyra perkeliama…</string>
+    <string name="entry2_make_link_s">Raktai keliauja iš telefono į telefoną užšifruoti.</string>
+    <string name="entry2_skip">Praleisti</string>
+    <string name="entry2_next">Toliau</string>
+    <string name="entry2_write">Užsirašyti frazę</string>
+    <string name="entry2_tut1_t">Privatu</string>
+    <string name="entry2_tut1_x">Žinutės, skambučiai ir failai užšifruojami jūsų telefone. Perskaityti jų gali tik žmogus, su kuriuo bendraujate. Net mes negalime.</string>
+    <string name="entry2_tut_server">serveris mato</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Pasimatysime 8 val.?</item>
+        <item>Durų kodas – 4127</item>
+        <item>Būsiu po 10 minučių</item>
+    </string-array>
+    <string name="entry2_tut2_t">Be tinklo</string>
+    <string name="entry2_tut2_x">Nėra interneto? Žinutės keliauja per Wi-Fi ir Bluetooth, taip pat užšifruotos.</string>
+    <string name="entry2_tut2_hint">Įjunkite iš anksto kontakto profilyje.</string>
+    <string name="entry2_tut3_t">Tik jūsų</string>
+    <string name="entry2_tut3_x">Paskyros raktai laikomi tik šiame telefone. Paskyra perkeliama QR kodu iš seno telefono; be jo – tik atkūrimo fraze. Užsirašykite ją.</string>
+    <string name="entry2_phrase_t">Atkūrimo frazė</string>
+    <string name="entry2_phrase_s">Žodžiai iš eilės. Užsirašykite juos ant popieriaus – tai ir paskyros, ir jos piniginės frazė.</string>
+    <string name="entry2_phrase_show">Rodyti žodžius</string>
+    <string name="entry2_phrase_wrote">Užsirašiau</string>
+    <string name="entry2_check_t">Patikrinkime</string>
+    <string name="entry2_check_s">Pasirinkite žodžius pagal šiuos numerius.</string>
+    <string name="entry2_check_wrong">Žodis Nr. %1$d kitoks. Patikrinkite savo užrašą.</string>
+    <string name="entry2_check_done">Atlikta</string>
+    <string name="entry2_pin_t">Apsaugokite įėjimą</string>
+    <string name="entry2_pin_x">SKAM dabar atsidaro be kodo – jį saugo tik telefono ekrano užraktas. Su PIN kodu niekas kitas neatidarys jūsų pokalbių, o atkūrimo frazė ir piniginė atsidaro tik su juo.</string>
+    <string name="entry2_pin_hint">Galite įjungti ir vėliau: Nustatymai → Saugumas.</string>
+    <string name="entry2_pin_go">Nustatyti PIN kodą</string>
+    <string name="entry2_pin_finger">PIN kodas ir piršto atspaudas</string>
+    <string name="entry2_pin_later">Vėliau</string>
+    <string name="entry2_done_new">Sveiki atvykę!</string>
+    <string name="entry2_done_back">Sveiki sugrįžę!</string>
+    <string name="entry2_done_open">Atidaryti pokalbius</string>
+    <string name="entry2_words_s">Įveskite frazės žodžius iš eilės: 12 naujesnėms paskyroms, 24 anksčiau sukurtoms. Jie tikrinami šiame telefone ir niekur nesiunčiami.</string>
+    <string name="entry2_words_go">Prisijungti</string>
+    <string name="entry2_words_count">Įvesta %1$d iš %2$d</string>
+    <string name="entry2_words_need">Reikia %1$d žodžių, dabar yra %2$d.</string>
+    <string name="entry2_words_unknown">Žodžio Nr. %1$d nėra frazės žodžių sąraše. Patikrinkite rašybą.</string>
+    <string name="entry2_words_checksum">Frazė nesutampa: patikrinkite žodžius ir jų eilės tvarką.</string>
+    <string name="entry2_link_ttl">Kodas galioja 5 minutes</string>
+    <string name="entry2_words_12">12 žodžių</string>
+    <string name="entry2_words_24">24 žodžiai</string>
+    <string name="entry2_phrase_s24">24 žodžiai iš eilės. Užsirašykite juos ant popieriaus.</string>
+    <string name="entry2_words_checksum12">Žodžiai nesutampa: patikrinkite kiekvieną ir jų eilės tvarką. Jei jūsų frazė turi 24 žodžius, pasirinkite „24 žodžiai“.</string>
+</resources>

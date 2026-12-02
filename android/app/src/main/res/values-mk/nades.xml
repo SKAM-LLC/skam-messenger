@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Чад</string>
+    <string name="chats_nade_flash_name">Заслепувачка</string>
+    <string name="chats_nade_he_name">Граната</string>
+    <string name="chats_nade_smoke_hint">ги крие пораките во чад</string>
+    <string name="chats_nade_flash_hint">ги заслепува сите што го гледаат разговорот</string>
+    <string name="chats_nade_he_hint">крши случајна порака</string>
+    <string name="panel_nades">Гранати</string>
+    <string name="nades_on">Гранати во групата</string>
+    <string name="nades_how_often">Колку често може да фрла секој</string>
+    <string name="nades_own">Свое време…</string>
+    <string name="nades_own_value">Свое време: %s</string>
+    <string name="nades_own_title">Еднаш на</string>
+    <string name="nades_own_bad">Од 5 секунди до 24 часа</string>
+    <string name="nades_h">ч</string>
+    <string name="nades_m">мин</string>
+    <string name="nades_s">с</string>
+    <string name="nades_hour">%d ч</string>
+    <string name="nades_min">%d мин</string>
+    <string name="nades_sec">%d с</string>
+    <string name="nades_who">Кој може да фрла</string>
+    <string name="nades_who_note">Сопственикот и администраторите — секогаш. Членовите — оние на кои ќе им дозволите.</string>
+    <string name="nades_nobody">Сопственикот и администраторите — секогаш. Други членови сè уште нема.</string>
+    <string name="nades_note">Гранатите се командите /чад, /заслепувачка и /граната во разговорот на групата. Додека се исклучени, никој не може да ги фрла.</string>
+    <string name="group_nade_allow">Дозволи гранати</string>
+    <string name="group_nade_deny">Забрани гранати</string>
+    <string name="chats_nade_off">Во оваа група гранатите се исклучени</string>
+    <string name="chats_nade_not_yours">Не ви е дозволено да фрлате гранати во оваа група</string>
+    <string name="chats_nade_wait">Следна граната за %s</string>
+</resources>

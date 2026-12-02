@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+
+    <!-- SKAM is dark only: a light phone no longer turns plain dialogs white (UI audit 2026-11-01); controls in SKAM's mint
+         until the theme's own overlay below is applied (MainActivity, SkamTheme.controls). -->
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <item name="colorAccent">#97C7B1</item>
+        <item name="colorControlActivated">#97C7B1</item>
+        <item name="colorControlNormal">#9D9DA4</item>
+        <item name="android:textColorHighlight">#6697C7B1</item>
+        <item name="android:alertDialogTheme">@style/SkamDialog.Mint</item>
+        <!-- Play Console 2026-11-17 (edge to edge, Android 15): the bars are see-through by the theme, never by
+             Window.setStatusBarColor / setNavigationBarColor in code; what stands under them is the window's own ground. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <!-- Switches, sliders, checkboxes, the cursor, its handles and the text selection in each theme's accent (they were AppCompat's teal in every theme). -->
+    <style name="SkamControls" />
+    <style name="SkamControls.Mint">
+        <item name="colorAccent">#97C7B1</item>
+        <item name="colorControlActivated">#97C7B1</item>
+        <item name="colorControlNormal">#9D9DA4</item>
+        <item name="android:textColorHighlight">#6697C7B1</item>
+        <item name="android:alertDialogTheme">@style/SkamDialog.Mint</item>
+    </style>
+    <style name="SkamControls.Blue">
+        <item name="colorAccent">#9AB0DB</item>
+        <item name="colorControlActivated">#9AB0DB</item>
+        <item name="colorControlNormal">#97A0AE</item>
+        <item name="android:textColorHighlight">#669AB0DB</item>
+        <item name="android:alertDialogTheme">@style/SkamDialog.Blue</item>
+    </style>
+    <style name="SkamControls.Violet">
+        <item name="colorAccent">#BFB2E4</item>
+        <item name="colorControlActivated">#BFB2E4</item>
+        <item name="colorControlNormal">#A19CAE</item>
+        <item name="android:textColorHighlight">#66BFB2E4</item>
+        <item name="android:alertDialogTheme">@style/SkamDialog.Violet</item>
+    </style>
+
+    <!-- Every
+         plain dialog on the theme's own card, rounded, in SKAM's font, its buttons in the accent and not in capitals. -->
+    <style name="SkamDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/skam_dialog_background</item>
+        <item name="android:fontFamily">@font/tone_golos_regular</item>
+        <item name="android:windowTitleStyle">@style/SkamDialogTitle</item>
+        <item name="android:buttonBarButtonStyle">@style/SkamDialogButton</item>
+        <item name="android:backgroundDimAmount">0.6</item>
+    </style>
+    <!-- As the system's own dialog title (one line), in SKAM's semibold (its Material parent is private). -->
+    <style name="SkamDialogTitle">
+        <item name="android:maxLines">1</item>
+        <item name="android:scrollHorizontally">true</item>
+        <item name="android:textAppearance">@style/SkamDialogTitleText</item>
+    </style>
+    <style name="SkamDialogTitleText" parent="@android:style/TextAppearance.Material.Title">
+        <item name="android:fontFamily">@font/tone_golos_semibold</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+    <style name="SkamDialogButton" parent="@android:style/Widget.Material.Button.Borderless.Colored">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/tone_golos_semibold</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="SkamDialog.Mint">
+        <item name="android:colorBackground">#18181A</item>
+        <item name="android:colorAccent">#97C7B1</item>
+        <item name="android:textColorPrimary">#F3F3F5</item>
+        <item name="android:textColorSecondary">#9D9DA4</item>
+        <item name="android:textColorAlertDialogListItem">#F3F3F5</item>
+    </style>
+    <style name="SkamDialog.Blue">
+        <item name="android:colorBackground">#1C212D</item>
+        <item name="android:colorAccent">#9AB0DB</item>
+        <item name="android:textColorPrimary">#EFF2F7</item>
+        <item name="android:textColorSecondary">#97A0AE</item>
+        <item name="android:textColorAlertDialogListItem">#EFF2F7</item>
+    </style>
+    <style name="SkamDialog.Orange">
+        <item name="android:colorBackground">#221B16</item>
+        <item name="android:colorAccent">#E8B38E</item>
+        <item name="android:textColorPrimary">#F7F1EA</item>
+        <item name="android:textColorSecondary">#ABA196</item>
+        <item name="android:textColorAlertDialogListItem">#F7F1EA</item>
+    </style>
+    <style name="SkamDialog.Sky">
+        <item name="android:colorBackground">#1A2226</item>
+        <item name="android:colorAccent">#A6D0E3</item>
+        <item name="android:textColorPrimary">#EEF4F7</item>
+        <item name="android:textColorSecondary">#95A3AA</item>
+        <item name="android:textColorAlertDialogListItem">#EEF4F7</item>
+    </style>
+    <style name="SkamDialog.Teal">
+        <item name="android:colorBackground">#192322</item>
+        <item name="android:colorAccent">#8DD0C4</item>
+        <item name="android:textColorPrimary">#EDF5F3</item>
+        <item name="android:textColorSecondary">#93A6A2</item>
+        <item name="android:textColorAlertDialogListItem">#EDF5F3</item>
+    </style>
+    <style name="SkamDialog.Violet">
+        <item name="android:colorBackground">#1F1C28</item>
+        <item name="android:colorAccent">#BFB2E4</item>
+        <item name="android:textColorPrimary">#F3F1F8</item>
+        <item name="android:textColorSecondary">#A19CAE</item>
+        <item name="android:textColorAlertDialogListItem">#F3F1F8</item>
+    </style>
+    <style name="SkamDialog.Hole">
+        <item name="android:colorBackground">#1E1712</item>
+        <item name="android:colorAccent">#E4B48A</item>
+        <item name="android:textColorPrimary">#F6ECE0</item>
+        <item name="android:textColorSecondary">#AC9D90</item>
+        <item name="android:textColorAlertDialogListItem">#F6ECE0</item>
+    </style>
+
+
+    <!-- This Activity has no splash installation; it needs an AppCompat theme. -->
+    <style name="AppTheme.IncomingCall" parent="AppTheme.NoActionBar">
+        <item name="android:windowBackground">#0B0C0C</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- A phone that never chose a theme starts in the green one, so the first splash
+         is green. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/skam_launch_mark</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+        <item name="android:windowBackground">@drawable/skam_launch_screen</item>
+    </style>
+    <!-- The splash in each theme's start colours
+         (SkamTheme.launchGround / launchInk; «Мята» is the style above). Android 13+ is told the chosen one (SkamTheme.splash). -->
+    <style name="AppTheme.NoActionBarLaunch.Mint">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/skam_launch_mark</item>
+    </style>
+    <style name="AppTheme.NoActionBarLaunch.Blue">
+        <item name="windowSplashScreenBackground">#0F1425</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/skam_launch_mark_blue</item>
+    </style>
+    <style name="AppTheme.NoActionBarLaunch.Violet">
+        <item name="windowSplashScreenBackground">#120F1E</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/skam_launch_mark_violet</item>
+    </style>
+    <!-- The restart after an account's erase: the start screen's green between the two processes (it was black). -->
+    <style name="AppTheme.Restart" parent="@android:style/Theme.NoTitleBar">
+        <item name="android:windowBackground">@color/ic_launcher_background</item>
+        <item name="android:statusBarColor">@color/ic_launcher_background</item>
+        <item name="android:navigationBarColor">@color/ic_launcher_background</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+    <!-- The restart into a theme: its window in that theme's start colours (RestartActivity.target). -->
+    <style name="AppTheme.Restart.Blue">
+        <item name="android:windowBackground">#0F1425</item>
+        <item name="android:statusBarColor">#0F1425</item>
+        <item name="android:navigationBarColor">#0F1425</item>
+    </style>
+    <style name="AppTheme.Restart.Violet">
+        <item name="android:windowBackground">#120F1E</item>
+        <item name="android:statusBarColor">#120F1E</item>
+        <item name="android:navigationBarColor">#120F1E</item>
+    </style>
+    <!-- Native sheets and the message spotlight: the way they leave (they come in by Motion). -->
+    <style name="SkamSheetWindow">
+        <item name="android:windowEnterAnimation">@null</item>
+        <item name="android:windowExitAnimation">@anim/skam_sheet_out</item>
+    </style>
+    <style name="SkamFadeWindow">
+        <item name="android:windowEnterAnimation">@null</item>
+        <item name="android:windowExitAnimation">@anim/skam_fade_out</item>
+    </style>
+    <!-- Account screens in windows of their own (NativeSecureWindow): in from the right and back out, as pushed screens. -->
+    <style name="SkamScreenWindow">
+        <item name="android:windowEnterAnimation">@anim/skam_screen_in</item>
+        <item name="android:windowExitAnimation">@anim/skam_screen_out</item>
+    </style>
+    <!-- The first screen after the start (welcome, accounts): appears and goes in place. -->
+    <style name="SkamFirstWindow">
+        <item name="android:windowEnterAnimation">@anim/skam_fade_in</item>
+        <item name="android:windowExitAnimation">@anim/skam_fade_out</item>
+    </style>
+</resources>

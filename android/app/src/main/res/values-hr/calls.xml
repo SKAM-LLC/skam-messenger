@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Dolazni poziv</string>
+    <string name="call_encrypted">SKAM · šifriranje s kraja na kraj</string>
+    <string name="call_decline_description">Odbij poziv</string>
+    <string name="call_decline">Odbij</string>
+    <string name="call_accept_description">Prihvati poziv</string>
+    <string name="call_accept">Prihvati</string>
+    <string name="call_channel_incoming">Dolazni pozivi</string>
+    <string name="call_channel_background">Dolazni pozivi u pozadini</string>
+    <string name="call_channel_description">Dolazni pozivi u SKAM</string>
+    <string name="call_channel_sound">Zvuk dolaznog poziva u SKAM</string>
+    <string name="call_notification_title">SKAM · Dolazni poziv</string>
+    <string name="call_notification_open">Dodirnite za otvaranje</string>
+    <string name="call_notification_return">Dodirnite za povratak na poziv</string>
+    <string name="call_channel">Pozivi</string>
+    <string name="call_peer">Kontakt</string>
+    <string name="call_active_title">Poziv: %1$s</string>
+    <string name="msg_channel">Poruke</string>
+    <string name="msg_new">Nova poruka</string>
+    <string name="msg_new_many">Nove poruke</string>
+    <string name="msg_new_from">%1$s: nova poruka</string>
+    <string name="msg_new_many_from">%1$s: nove poruke</string>
+    <string name="msg_group">Poruka u grupi</string>
+    <string name="msg_from_new_peer">Od novog kontakta</string>
+    <string name="msg_open_to_check">Otvorite SKAM za provjeru poruka</string>
+    <string name="share_photo">Podijeli fotografiju</string>
+    <string name="biometric_enter_code">Unesite kod</string>
+    <string name="wallet_open_title">Otvori novčanik</string>
+</resources>

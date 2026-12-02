@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM šifrē jūsu tērzēšanas tieši tālrunī. Reģistrācijas nav: vajag tikai vārdu.</string>
+    <string name="entry2_create">Izveidot kontu</string>
+    <string name="entry2_have">Man jau ir konts</string>
+    <string name="entry2_name_title">Kā jūs sauc?</string>
+    <string name="entry2_name_hint">Vārds</string>
+    <string name="entry2_agree">Piekrītu %1$s un %2$s</string>
+    <string name="entry2_terms_link">Lietošanas noteikumiem</string>
+    <string name="entry2_privacy_link">Privātuma politikai</string>
+    <string name="entry2_name_empty">Ievadiet vārdu</string>
+    <string name="entry2_agree_needed">Vispirms piekrītiet noteikumiem</string>
+    <string name="entry2_lock_title">Ieslēdziet ekrāna bloķēšanu</string>
+    <string name="entry2_lock_text">Citādi ikviens, kas paņems tālruni, atvērs SKAM un izlasīs jūsu tērzēšanas.</string>
+    <string name="entry2_lock_settings">Atvērt iestatījumus</string>
+    <string name="entry2_lock_skip">Turpināt bez bloķēšanas</string>
+    <string name="entry2_ret_title">Pierakstieties kontā</string>
+    <string name="entry2_ret_sub">Kā to pārnest uz šo tālruni?</string>
+    <string name="entry2_ret_words">Ar atkopšanas frāzi</string>
+    <string name="entry2_ret_words_sub">12 vai 24 vārdi, ko pierakstījāt</string>
+    <string name="entry2_ret_link">No cita tālruņa</string>
+    <string name="entry2_ret_link_sub">Ja SKAM ir atvērts vecajā – ar tā QR kodu</string>
+    <string name="entry2_ret_note">Nav ne frāzes, ne vecā tālruņa? Tad kontu atgūt nevar: pat mums nav tā atslēgu.</string>
+    <string name="entry2_ret_new">Izveidot jaunu kontu</string>
+    <string name="entry2_make_new_s">Atslēgas paliek šajā tālrunī.</string>
+    <string name="entry2_make_words_s">Atslēgas tiek aprēķinātas no frāzes tieši tālrunī.</string>
+    <string name="entry2_make_link_t">Konta pārnešana…</string>
+    <string name="entry2_make_link_s">Atslēgas iet no tālruņa uz tālruni šifrētas.</string>
+    <string name="entry2_skip">Izlaist</string>
+    <string name="entry2_next">Tālāk</string>
+    <string name="entry2_write">Pierakstīt frāzi</string>
+    <string name="entry2_tut1_t">Privāti</string>
+    <string name="entry2_tut1_x">Ziņas, zvani un faili tiek šifrēti jūsu tālrunī. Tos var izlasīt tikai cilvēks, ar kuru runājat. Pat mēs nevaram.</string>
+    <string name="entry2_tut_server">serveris redz</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Tiekamies plkst. 8?</item>
+        <item>Durvju kods ir 4127</item>
+        <item>Būšu pēc 10 minūtēm</item>
+    </string-array>
+    <string name="entry2_tut2_t">Bez tīkla</string>
+    <string name="entry2_tut2_x">Nav interneta? Ziņas iet caur Wi-Fi un Bluetooth, tāpat šifrētas.</string>
+    <string name="entry2_tut2_hint">Ieslēdziet to iepriekš kontakta profilā.</string>
+    <string name="entry2_tut3_t">Tikai jūsu</string>
+    <string name="entry2_tut3_x">Konta atslēgas tiek glabātas tikai šajā tālrunī. Konts pārceļas ar QR kodu no vecā tālruņa; bez tā – tikai ar atkopšanas frāzi. Pierakstiet to.</string>
+    <string name="entry2_phrase_t">Atkopšanas frāze</string>
+    <string name="entry2_phrase_s">Vārdi pēc kārtas. Pierakstiet tos uz papīra – tā ir gan konta, gan tā maka frāze.</string>
+    <string name="entry2_phrase_show">Rādīt vārdus</string>
+    <string name="entry2_phrase_wrote">Esmu pierakstījis</string>
+    <string name="entry2_check_t">Pārbaudīsim</string>
+    <string name="entry2_check_s">Izvēlieties vārdus pie šiem numuriem.</string>
+    <string name="entry2_check_wrong">Vārds Nr. %1$d ir citāds. Pārbaudiet savu pierakstu.</string>
+    <string name="entry2_check_done">Gatavs</string>
+    <string name="entry2_pin_t">Aizsargājiet ieeju</string>
+    <string name="entry2_pin_x">SKAM tagad atveras bez koda – to sargā tikai tālruņa ekrāna bloķēšana. Ar PIN kodu neviens cits neatvērs jūsu tērzēšanas, un atkopšanas frāze un maks atveras tikai ar to.</string>
+    <string name="entry2_pin_hint">Varat to ieslēgt arī vēlāk: Iestatījumi → Drošība.</string>
+    <string name="entry2_pin_go">Iestatīt PIN kodu</string>
+    <string name="entry2_pin_finger">PIN kods un pirkstu nospiedums</string>
+    <string name="entry2_pin_later">Vēlāk</string>
+    <string name="entry2_done_new">Laipni lūdzam!</string>
+    <string name="entry2_done_back">Laipni lūdzam atpakaļ!</string>
+    <string name="entry2_done_open">Atvērt tērzēšanas</string>
+    <string name="entry2_words_s">Ievadiet frāzes vārdus pēc kārtas: 12 jaunākiem kontiem, 24 agrāk izveidotiem. Tie tiek pārbaudīti šajā tālrunī un nekur netiek sūtīti.</string>
+    <string name="entry2_words_go">Pierakstīties</string>
+    <string name="entry2_words_count">Ievadīts %1$d no %2$d</string>
+    <string name="entry2_words_need">Vajag %1$d vārdus, tagad ir %2$d.</string>
+    <string name="entry2_words_unknown">Vārda Nr. %1$d nav frāzes vārdu sarakstā. Pārbaudiet pareizrakstību.</string>
+    <string name="entry2_words_checksum">Frāze nesakrīt: pārbaudiet vārdus un to secību.</string>
+    <string name="entry2_link_ttl">Kods ir derīgs 5 minūtes</string>
+    <string name="entry2_words_12">12 vārdi</string>
+    <string name="entry2_words_24">24 vārdi</string>
+    <string name="entry2_phrase_s24">24 vārdi pēc kārtas. Pierakstiet tos uz papīra.</string>
+    <string name="entry2_words_checksum12">Vārdi nesakrīt: pārbaudiet katru un to secību. Ja jūsu frāzei ir 24 vārdi, izvēlieties „24 vārdi“.</string>
+</resources>

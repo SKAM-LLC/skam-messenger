@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Пространства» v2: the texts of the canvas «SKAM — Пространства». -->
+<resources>
+    <string name="sp_loading">Загружаем пространства</string>
+    <string name="sp_gone">Этого пространства у вас больше нет.</string>
+    <string name="sp_empty_title">Своя команда в SKAM</string>
+    <string name="sp_empty_text">Каналы, голос, роли и выплаты в одном месте. Позовите тех, кто уже есть в контактах.</string>
+    <string name="sp_empty_hint">Если вас пригласят, пространство появится здесь</string>
+    <string name="sp_close">Закрыть</string>
+    <string name="sp_step">%1$d из %2$d</string>
+    <string name="sp_letter_note">Пока нет фото — будет буква</string>
+    <string name="sp_name_note">Видно всем участникам. Можно поменять потом.</string>
+    <string name="sp_next">Далее</string>
+    <string name="sp_next_n">Далее · %1$d</string>
+    <string name="sp_skip">Пропустить</string>
+    <string name="sp_search_contacts">Поиск в контактах</string>
+    <string name="sp_in_skam">Контакты в SKAM</string>
+    <string name="sp_unpick">Убрать: %1$s</string>
+    <string name="sp_nobody_title">Некого позвать</string>
+    <string name="sp_nobody_text">В контактах пока нет людей из SKAM. Добавите их позже — в «Участниках» пространства.</string>
+    <string name="sp_general_channel">общий</string>
+    <string name="sp_general_sub">Текстовый канал для всех</string>
+    <string name="sp_invited">Приглашения отправлены</string>
+    <string name="sp_e2e">Сквозное шифрование</string>
+    <string name="sp_e2e_sub">Сервер не видит сообщения и голос</string>
+    <string name="sp_channel">Канал</string>
+    <string name="sp_open">Открыть</string>
+    <string name="sp_menu_of">Меню пространства %1$s</string>
+    <string name="sp_you_in">вы в «%1$s»</string>
+    <string name="sp_you_role">Ваша роль: %1$s</string>
+    <string name="sp_fold">Раздел</string>
+    <string name="sp_no_fold">Без раздела</string>
+    <string name="sp_fold_open">раскрыт</string>
+    <string name="sp_fold_shut">свёрнут, %1$s</string>
+    <string name="sp_fold_pick_a11y">Раздел: %1$s. Изменить</string>
+    <string name="sp_add_to_fold">Добавить канал в раздел %1$s</string>
+    <string name="sp_no_channels">Вам пока не открыт ни один канал.</string>
+    <string name="sp_text_channel_a11y">Канал %1$s</string>
+    <string name="sp_voice_channel_a11y">Голосовой канал %1$s</string>
+    <string name="sp_read_only">Только чтение</string>
+    <string name="sp_listen_later">Голос по слову ещё в работе: пока подключаются только те, кто говорит</string>
+    <string name="sp_invite">Пригласить</string>
+    <string name="sp_rename">Переименовать</string>
+    <string name="sp_rename_space">Название пространства</string>
+    <string name="sp_rename_fold">Название раздела</string>
+    <string name="sp_rename_channel">Название канала</string>
+    <string name="sp_kind_text">Текст</string>
+    <string name="sp_kind_voice">Голос</string>
+    <string name="sp_voice_limit">До 8 человек одновременно</string>
+    <string name="sp_who_sees">Кто видит</string>
+    <string name="sp_all_members">Все участники</string>
+    <string name="sp_only_roles">Только роли</string>
+    <string name="sp_pick_role">Выберите хотя бы одну роль</string>
+    <string name="sp_channel_made">Канал «%1$s» создан</string>
+    <string name="sp_new_fold">Новый раздел</string>
+    <string name="sp_fold_name">Название раздела</string>
+    <string name="sp_fold_note">Например «Продажи» или «Дизайн». Раздел сворачивается, а роль можно скрыть от него целиком.</string>
+    <string name="sp_fold_needed">Введите название раздела</string>
+    <string name="sp_fold_made">Раздел «%1$s» создан</string>
+    <string name="sp_too_many_folds">Больше разделов добавить нельзя</string>
+    <string name="sp_fold_remove">Удалить раздел</string>
+    <string name="sp_fold_remove_q">Удалить раздел «%1$s»?</string>
+    <string name="sp_fold_remove_text">Его каналы останутся — над разделами. Кто их видел, тот и будет видеть.</string>
+    <string name="sp_remove_short">Удалить</string>
+    <string name="sp_move_to_fold">Перенести в раздел</string>
+    <string name="sp_channel_remove">Убрать из пространства</string>
+    <string name="sp_channel_remove_q">Убрать канал «%1$s»?</string>
+    <string name="sp_channel_remove_text">Канал уйдёт из пространства. Его группа и переписка останутся у вас.</string>
+    <string name="sp_reach_everyone">Хотя бы один канал должен быть виден всем участникам: через него приходят изменения пространства.</string>
+    <string name="sp_rights_later">Сохранено. Права в некоторых каналах применятся при следующем изменении.</string>
+    <string name="sp_write">Написать</string>
+    <string name="sp_role">Роль</string>
+    <string name="sp_change">Изменить</string>
+    <string name="sp_change_role">Изменить роль</string>
+    <string name="sp_only_you">Видите только вы</string>
+    <string name="sp_remove_q">Убрать: %1$s?</string>
+    <string name="sp_remove_text">Перестанет видеть каналы и новые сообщения. Выплаты больше не планируются. Прошлые сообщения останутся.</string>
+    <string name="sp_removed">%1$s больше не в пространстве</string>
+    <string name="sp_role_of">Роль: %1$s</string>
+    <string name="sp_role_set">%1$s — теперь «%2$s»</string>
+    <string name="sp_too_many_people">В пространстве уже максимум участников</string>
+    <string name="sp_with_role">С ролью</string>
+    <string name="sp_add_n">Добавить · %1$d</string>
+    <string name="sp_roles_note">Роль открывает каналы и даёт права. У каждого участника одна роль.</string>
+    <string name="sp_sees_of">видит %1$d из %2$d</string>
+    <string name="sp_salary_private">Оклады и проценты в ролях видите только вы. Участникам видны лишь названия ролей.</string>
+    <string name="sp_too_many_roles">Больше ролей добавить нельзя</string>
+    <string name="sp_done">Готово</string>
+    <string name="sp_role_color">Цвет роли</string>
+    <string name="sp_role_channels">Каналы · что видит и может роль</string>
+    <string name="sp_lv_hide">Скрыт</string>
+    <string name="sp_lv_read">Читает</string>
+    <string name="sp_lv_write">Пишет</string>
+    <string name="sp_lv_listen">Слушает</string>
+    <string name="sp_lv_speak">Говорит</string>
+    <string name="sp_as_channel">Как в канале</string>
+    <string name="sp_whole_fold">Раздел «%1$s»</string>
+    <string name="sp_role_sees_none">роль их не видит</string>
+    <string name="sp_levels_note">«Читает» — видит и ставит реакции, но не пишет. «Слушает» — без микрофона; поднять руку можно будет в следующем обновлении.</string>
+    <string name="sp_messages">Сообщения</string>
+    <string name="sp_p_delete_any">Удалять чужие</string>
+    <string name="sp_p_delete_any_hint">как админ в основном чате</string>
+    <string name="sp_p_restrict">Ограничивать участников</string>
+    <string name="sp_p_restrict_hint">запрещать писать в канале</string>
+    <string name="sp_pay_private">Зарплата · видите только вы</string>
+    <string name="sp_base_pay">Оклад</string>
+    <string name="sp_base_pay_sub">в месяц, каждому с ролью</string>
+    <string name="sp_with_this_role">С этой ролью · %1$d</string>
+    <string name="sp_role_remove">Удалить роль</string>
+    <string name="sp_role_remove_q">Удалить роль «%1$s»?</string>
+    <string name="sp_role_remove_text">Её участники получат роль «%1$s». Каналы, закрытые для них, останутся закрытыми.</string>
+    <string name="sp_role_removed">Роль удалена</string>
+    <string name="sp_role_saved">Роль сохранена</string>
+    <string name="sp_leave_title">Выйти без сохранения?</string>
+    <string name="sp_leave_text">Изменения роли не сохранятся.</string>
+    <string name="sp_leave">Не сохранять</string>
+    <plurals name="sp_people">
+        <item quantity="one">%1$d участник</item>
+        <item quantity="few">%1$d участника</item>
+        <item quantity="many">%1$d участников</item>
+        <item quantity="other">%1$d участника</item>
+    </plurals>
+    <plurals name="sp_channels_n">
+        <item quantity="one">%1$d канал</item>
+        <item quantity="few">%1$d канала</item>
+        <item quantity="many">%1$d каналов</item>
+        <item quantity="other">%1$d канала</item>
+    </plurals>
+    <string-array name="sp_color_names">
+        <item>Мятный</item>
+        <item>Синий</item>
+        <item>Янтарный</item>
+        <item>Сиреневый</item>
+        <item>Коралловый</item>
+        <item>Бирюзовый</item>
+        <item>Серый</item>
+    </string-array>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Suppression du compte sur le site. Code : %1$s. Si ce n\'était pas vous, ne faites rien : sans le code, le compte n\'est pas supprimé.</string>
+    <string name="system_delete_ended">Ce code de suppression n\'est plus valable.</string>
+    <string name="system_preview_delete">Code pour supprimer le compte</string>
+    <string name="sec_away">Supprimer en cas d\'absence</string>
+    <string name="sec_away_1">1 mois</string>
+    <string name="sec_away_3">3 mois</string>
+    <string name="sec_away_6">6 mois</string>
+</resources>

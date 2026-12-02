@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The website build. The Google Play build type (src/play) sets it true: no self-updater, no spaces, no keep-alive
+         channel, the system photo picker only (Store.kt). -->
+    <bool name="play_store">false</bool>
+    <!-- Read only in a Play build (Store.wallet): the website build always has the wallet. -->
+    <bool name="play_wallet">true</bool>
+    <!-- The Play-like test build («SKAM test») shows the
+         Nile pots and test coins while staying a Play build otherwise (no «Пространства»); scripts/make-play-build.cjs test
+         sets it true there. Never true in a Play release. -->
+    <bool name="test_pots">false</bool>
+</resources>

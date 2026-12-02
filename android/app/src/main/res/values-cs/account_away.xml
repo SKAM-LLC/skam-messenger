@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Smazání účtu na webu. Kód: %1$s. Pokud jste to nebyli vy, nic nedělejte: bez kódu se účet nesmaže.</string>
+    <string name="system_delete_ended">Tento kód pro smazání už neplatí.</string>
+    <string name="system_preview_delete">Kód pro smazání účtu</string>
+    <string name="sec_away">Smazat, pokud tu nebudu</string>
+    <string name="sec_away_1">1 měsíc</string>
+    <string name="sec_away_3">3 měsíce</string>
+    <string name="sec_away_6">6 měsíců</string>
+</resources>

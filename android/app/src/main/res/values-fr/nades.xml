@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Fumigène</string>
+    <string name="chats_nade_flash_name">Grenade flash</string>
+    <string name="chats_nade_he_name">Grenade explosive</string>
+    <string name="chats_nade_smoke_hint">cache les messages dans la fumée</string>
+    <string name="chats_nade_flash_hint">aveugle tous ceux qui regardent le chat</string>
+    <string name="chats_nade_he_hint">fait exploser un message au hasard</string>
+    <string name="panel_nades">Grenades</string>
+    <string name="nades_on">Grenades dans ce groupe</string>
+    <string name="nades_how_often">Fréquence de lancer pour chacune</string>
+    <string name="nades_own">Votre durée…</string>
+    <string name="nades_own_value">Votre durée : %s</string>
+    <string name="nades_own_title">Une fois toutes les</string>
+    <string name="nades_own_bad">De 5 secondes à 24 heures</string>
+    <string name="nades_h">h</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d h</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Qui peut lancer</string>
+    <string name="nades_who_note">Le propriétaire et les admins, toujours. Les membres : ceux que vous autorisez.</string>
+    <string name="nades_nobody">Le propriétaire et les admins, toujours. Il n’y a pas encore d’autres membres.</string>
+    <string name="nades_note">Les grenades sont les commandes /smoke, /flash et /he dans le chat du groupe. Tant qu’elles sont désactivées, personne ne peut en lancer.</string>
+    <string name="group_nade_allow">Autoriser les grenades</string>
+    <string name="group_nade_deny">Interdire les grenades</string>
+    <string name="chats_nade_off">Les grenades sont désactivées dans ce groupe</string>
+    <string name="chats_nade_not_yours">Vous n’êtes pas autorisé à lancer des grenades dans ce groupe</string>
+    <string name="chats_nade_wait">Prochaine grenade dans %s</string>
+</resources>

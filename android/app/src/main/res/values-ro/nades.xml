@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Grenadă fumigenă</string>
+    <string name="chats_nade_flash_name">Grenadă fulger</string>
+    <string name="chats_nade_he_name">Grenadă explozivă</string>
+    <string name="chats_nade_smoke_hint">ascunde mesajele în fum</string>
+    <string name="chats_nade_flash_hint">orbește pe toți cei care se uită la chat</string>
+    <string name="chats_nade_he_hint">aruncă în aer un mesaj la întâmplare</string>
+    <string name="panel_nades">Grenade</string>
+    <string name="nades_on">Grenade în acest grup</string>
+    <string name="nades_how_often">Cât de des poate arunca fiecare</string>
+    <string name="nades_own">Timp personalizat…</string>
+    <string name="nades_own_value">Personalizat: %s</string>
+    <string name="nades_own_title">O dată la</string>
+    <string name="nades_own_bad">De la 5 secunde la 24 de ore</string>
+    <string name="nades_h">h</string>
+    <string name="nades_m">min</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d h</string>
+    <string name="nades_min">%d min</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Cine poate arunca</string>
+    <string name="nades_who_note">Mereu proprietarul și administratorii. Membrii: cei pe care îi permiteți.</string>
+    <string name="nades_nobody">Mereu proprietarul și administratorii. Nu mai sunt alți membri încă.</string>
+    <string name="nades_note">Grenadele sunt comenzile /smoke, /flash și /he din chatul grupului. Cât timp sunt dezactivate, nimeni nu le poate arunca.</string>
+    <string name="group_nade_allow">Permiteți grenadele</string>
+    <string name="group_nade_deny">Opriți grenadele</string>
+    <string name="chats_nade_off">Grenadele sunt dezactivate în acest grup</string>
+    <string name="chats_nade_not_yours">Nu aveți voie să aruncați grenade în acest grup</string>
+    <string name="chats_nade_wait">Următoarea grenadă peste %s</string>
+</resources>

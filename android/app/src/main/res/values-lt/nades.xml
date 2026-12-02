@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chats_nade_smoke_name">Dūmai</string>
+    <string name="chats_nade_flash_name">Apakinimo granata</string>
+    <string name="chats_nade_he_name">Sprogstamoji granata</string>
+    <string name="chats_nade_smoke_hint">paslepia žinutes dūmuose</string>
+    <string name="chats_nade_flash_hint">apakina visus, kurie žiūri į pokalbį</string>
+    <string name="chats_nade_he_hint">susprogdina atsitiktinę žinutę</string>
+    <string name="panel_nades">Granatos</string>
+    <string name="nades_on">Granatos šioje grupėje</string>
+    <string name="nades_how_often">Kaip dažnai kiekvienas gali mesti</string>
+    <string name="nades_own">Savo laikas…</string>
+    <string name="nades_own_value">Savo: %s</string>
+    <string name="nades_own_title">Kartą per</string>
+    <string name="nades_own_bad">Nuo 5 sekundžių iki 24 valandų</string>
+    <string name="nades_h">val.</string>
+    <string name="nades_m">min.</string>
+    <string name="nades_s">s</string>
+    <string name="nades_hour">%d val.</string>
+    <string name="nades_min">%d min.</string>
+    <string name="nades_sec">%d s</string>
+    <string name="nades_who">Kas gali mesti</string>
+    <string name="nades_who_note">Savininkas ir administratoriai visada. Nariai: tie, kuriems leisite.</string>
+    <string name="nades_nobody">Savininkas ir administratoriai visada. Kitų narių dar nėra.</string>
+    <string name="nades_note">Granatos – tai komandos /smoke, /flash ir /he grupės pokalbyje. Kol jos išjungtos, niekas negali jų mesti.</string>
+    <string name="group_nade_allow">Leisti granatas</string>
+    <string name="group_nade_deny">Uždrausti granatas</string>
+    <string name="chats_nade_off">Šioje grupėje granatos išjungtos</string>
+    <string name="chats_nade_not_yours">Jums neleidžiama mesti granatų šioje grupėje</string>
+    <string name="chats_nade_wait">Kita granata po %s</string>
+</resources>

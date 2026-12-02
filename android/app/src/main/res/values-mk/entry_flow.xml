@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="entry2_lead">SKAM ги шифрира вашите разговори директно на телефонот. Нема регистрација: потребно е само име.</string>
+    <string name="entry2_create">Создај сметка</string>
+    <string name="entry2_have">Веќе имам сметка</string>
+    <string name="entry2_name_title">Како се викате?</string>
+    <string name="entry2_name_hint">Име</string>
+    <string name="entry2_agree">Се согласувам со %1$s и %2$s</string>
+    <string name="entry2_terms_link">условите за користење</string>
+    <string name="entry2_privacy_link">политиката за приватност</string>
+    <string name="entry2_name_empty">Внесете име</string>
+    <string name="entry2_agree_needed">Прво прифатете ги условите</string>
+    <string name="entry2_lock_title">Вклучете заклучување на екранот</string>
+    <string name="entry2_lock_text">Инаку секој што ќе го земе телефонот ќе го отвори SKAM и ќе ги прочита вашите разговори.</string>
+    <string name="entry2_lock_settings">Отвори поставки</string>
+    <string name="entry2_lock_skip">Продолжи без заклучување</string>
+    <string name="entry2_ret_title">Најава во сметката</string>
+    <string name="entry2_ret_sub">Како да ја вратиме на овој телефон?</string>
+    <string name="entry2_ret_words">Со фраза за обновување</string>
+    <string name="entry2_ret_words_sub">12 или 24 зборови што сте ги запишале</string>
+    <string name="entry2_ret_link">Од друг телефон</string>
+    <string name="entry2_ret_link_sub">Ако SKAM е отворен на стариот — преку QR-код</string>
+    <string name="entry2_ret_note">Немате ни фраза, ни стар телефон? Тогаш сметката не може да се врати: нејзините клучеви ги нема ни кај нас.</string>
+    <string name="entry2_ret_new">Создај нова сметка</string>
+    <string name="entry2_make_new_s">Клучевите остануваат на овој телефон.</string>
+    <string name="entry2_make_words_s">Клучевите се пресметуваат од фразата директно на телефонот.</string>
+    <string name="entry2_make_link_t">Се префрла сметката…</string>
+    <string name="entry2_make_link_s">Клучевите одат од телефон на телефон шифрирани.</string>
+    <string name="entry2_skip">Прескокни</string>
+    <string name="entry2_next">Следно</string>
+    <string name="entry2_write">Запишете ја фразата</string>
+    <string name="entry2_tut1_t">Приватно</string>
+    <string name="entry2_tut1_x">Пораките, повиците и датотеките се шифрираат на вашиот телефон. Само соговорникот може да ги прочита. Ни ние не можеме.</string>
+    <string name="entry2_tut_server">серверот гледа</string>
+    <string-array name="entry2_tut_msgs">
+        <item>Ќе се видиме во 8?</item>
+        <item>Кодот на вратата е 4127</item>
+        <item>Ќе бидам таму за 10 минути</item>
+    </string-array>
+    <string name="entry2_tut2_t">Офлајн</string>
+    <string name="entry2_tut2_x">Нема интернет? Пораките ќе одат преку Wi-Fi и Bluetooth, исто така шифрирани.</string>
+    <string name="entry2_tut2_hint">Вклучете го однапред во профилот на контактот.</string>
+    <string name="entry2_tut3_t">Само ваше</string>
+    <string name="entry2_tut3_x">Клучевите на сметката се чуваат само на овој телефон. Сметката се префрла со QR-код од стариот телефон, а без него — само со фразата за обновување. Запишете ја.</string>
+    <string name="entry2_phrase_t">Фраза за обновување</string>
+    <string name="entry2_phrase_s">Зборовите по ред. Запишете ги на хартија — тоа е фразата и на сметката и на нејзиниот паричник.</string>
+    <string name="entry2_phrase_show">Прикажи ги зборовите</string>
+    <string name="entry2_phrase_wrote">Ги запишав</string>
+    <string name="entry2_check_t">Да провериме</string>
+    <string name="entry2_check_s">Изберете ги зборовите под овие броеви.</string>
+    <string name="entry2_check_wrong">Зборот бр. %1$d е поинаков. Споредете со вашата белешка.</string>
+    <string name="entry2_check_done">Готово</string>
+    <string name="entry2_pin_t">Заштитете го влезот</string>
+    <string name="entry2_pin_x">Сега SKAM се отвора без код — го чува само заклучувањето на екранот. Со ПИН-код туѓи раце нема да ги отворат вашите разговори, а фразата за обновување и паричникот се отвораат само со него.</string>
+    <string name="entry2_pin_hint">Може да го вклучите и подоцна: Поставки → Безбедност.</string>
+    <string name="entry2_pin_go">Постави ПИН-код</string>
+    <string name="entry2_pin_finger">ПИН-код и отпечаток</string>
+    <string name="entry2_pin_later">Подоцна</string>
+    <string name="entry2_done_new">Добре дојдовте!</string>
+    <string name="entry2_done_back">Добре дојдовте повторно!</string>
+    <string name="entry2_done_open">Отвори разговори</string>
+    <string name="entry2_words_s">Внесете ги зборовите на фразата по ред: 12 кај поновите сметки, 24 кај претходно создадените. Се проверуваат на овој телефон и не се праќаат никаде.</string>
+    <string name="entry2_words_go">Најави се</string>
+    <string name="entry2_words_count">Внесени %1$d од %2$d</string>
+    <string name="entry2_words_need">Потребни се %1$d зборови, внесени се %2$d.</string>
+    <string name="entry2_words_unknown">Зборот бр. %1$d го нема во списокот со зборови на фразата. Проверете го правописот.</string>
+    <string name="entry2_words_checksum">Фразата не излегува: проверете ги зборовите и нивниот редослед.</string>
+    <string name="entry2_link_ttl">Кодот важи 5 минути</string>
+    <string name="entry2_words_12">12 зборови</string>
+    <string name="entry2_words_24">24 зборови</string>
+    <string name="entry2_phrase_s24">24 зборови по ред. Запишете ги на хартија.</string>
+    <string name="entry2_words_checksum12">Зборовите не се совпаѓаат: проверете го секој и редоследот. Ако вашата фраза има 24 зборови, изберете „24 зборови“.</string>
+</resources>

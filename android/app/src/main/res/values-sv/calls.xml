@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_incoming">Inkommande samtal</string>
+    <string name="call_encrypted">SKAM · totalsträckskrypterat</string>
+    <string name="call_decline_description">Avböj samtal</string>
+    <string name="call_decline">Avböj</string>
+    <string name="call_accept_description">Svara på samtal</string>
+    <string name="call_accept">Svara</string>
+    <string name="call_channel_incoming">Inkommande samtal</string>
+    <string name="call_channel_background">Inkommande samtal i bakgrunden</string>
+    <string name="call_channel_description">Inkommande samtal i SKAM</string>
+    <string name="call_channel_sound">Ringsignal för inkommande samtal i SKAM</string>
+    <string name="call_notification_title">SKAM · Inkommande samtal</string>
+    <string name="call_notification_open">Tryck för att öppna</string>
+    <string name="call_notification_return">Tryck för att återgå till samtalet</string>
+    <string name="call_channel">Samtal</string>
+    <string name="call_peer">Kontakt</string>
+    <string name="call_active_title">Samtal: %1$s</string>
+    <string name="msg_channel">Meddelanden</string>
+    <string name="msg_new">Nytt meddelande</string>
+    <string name="msg_new_many">Nya meddelanden</string>
+    <string name="msg_new_from">%1$s: nytt meddelande</string>
+    <string name="msg_new_many_from">%1$s: nya meddelanden</string>
+    <string name="msg_group">Meddelande i en grupp</string>
+    <string name="msg_from_new_peer">Från en ny kontakt</string>
+    <string name="msg_open_to_check">Öppna SKAM för att läsa dina meddelanden</string>
+    <string name="share_photo">Dela foto</string>
+    <string name="biometric_enter_code">Ange kod</string>
+    <string name="wallet_open_title">Öppna plånboken</string>
+</resources>

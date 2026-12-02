@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_delete_code">Бришење на сметката на сајтот. Код: %1$s. Ако не сте вие, не правете ништо: без кодот сметката нема да се избрише.</string>
+    <string name="system_delete_ended">Овој код за бришење повеќе не важи.</string>
+    <string name="system_preview_delete">Код за бришење на сметката</string>
+    <string name="sec_away">Избриши ако ме нема</string>
+    <string name="sec_away_1">1 месец</string>
+    <string name="sec_away_3">3 месеци</string>
+    <string name="sec_away_6">6 месеци</string>
+</resources>
